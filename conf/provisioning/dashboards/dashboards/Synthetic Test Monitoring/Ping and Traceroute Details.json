@@ -1,0 +1,919 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 324,
+  "iteration": 1725719422246,
+  "links": [],
+  "panels": [
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "unit": "ms"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/pkt_loss/"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 9,
+        "w": 9,
+        "x": 0,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 2,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 1,
+      "points": true,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "$$hashKey": "object:167",
+          "alias": "/pkt_loss/",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_url}}-rtt",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:67",
+              "fake": true,
+              "field": "i_url",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:68",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:65",
+              "field": "i_rtt",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "i_url:$destination",
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "{{i_url}}-pkt_loss",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:73",
+              "fake": true,
+              "field": "i_url",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "4",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:74",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:71",
+              "field": "i_pkt_loss",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "i_url:$destination",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Ping Stats - Trend",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:174",
+          "format": "ms",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:175",
+          "decimals": 0,
+          "format": "none",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-link_trace",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 15,
+        "x": 9,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "endField": "Bucket Script",
+        "experiments": {
+          "enabled": true,
+          "lockToExtents": true,
+          "relativeXAxis": true
+        },
+        "labelFields": ["i_hop"],
+        "sortBy": "startTime",
+        "sortOrder": "asc",
+        "startField": "Max ts",
+        "textField": "i_node_ip"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:883",
+              "fake": true,
+              "field": "i_uid",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "7",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:884",
+              "fake": true,
+              "field": "i_hop",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "asc",
+                "orderBy": "7",
+                "size": "30"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:885",
+              "fake": true,
+              "field": "i_node_ip",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "asc",
+                "orderBy": "7",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:875",
+              "field": "i_hop_time_us",
+              "id": "1",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:876",
+              "field": "i_hop",
+              "id": "7",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:877",
+              "field": "ts",
+              "id": "8",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:878",
+              "field": "select field",
+              "id": "9",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var1",
+                  "pipelineAgg": "1"
+                },
+                {
+                  "name": "var2",
+                  "pipelineAgg": "8"
+                }
+              ],
+              "settings": {
+                "script": "(params.var1/1000)+params.var2"
+              },
+              "type": "bucket_script"
+            }
+          ],
+          "query": "i_uid:$trace_id AND i_url:$destination",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Trace Route",
+      "type": "marcusolsson-gantt-panel"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-link_trace",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "max_hop_time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/max_hop_time/"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 10,
+        "w": 9,
+        "x": 0,
+        "y": 9
+      },
+      "hiddenSeries": false,
+      "id": 3,
+      "legend": {
+        "alignAsTable": false,
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "rightSide": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "maxDataPoints": 100,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "$$hashKey": "object:463",
+          "alias": "/max_hop_time/",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "max_hop_time",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:388",
+              "fake": true,
+              "field": "i_url",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:389",
+              "fake": true,
+              "field": "ts",
+              "id": "5",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:386",
+              "field": "i_hop_time_us",
+              "id": "1",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "i_url:$destination",
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "#hops",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:394",
+              "fake": true,
+              "field": "i_url",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "7",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:395",
+              "fake": true,
+              "field": "ts",
+              "id": "5",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:392",
+              "field": "i_hop",
+              "id": "7",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "i_url:$destination",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [
+        {
+          "$$hashKey": "object:1668",
+          "colorMode": "critical",
+          "fill": true,
+          "line": true,
+          "op": "gt",
+          "value": 30,
+          "yaxis": "left"
+        }
+      ],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Trace Route Stats - Trend",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:470",
+          "decimals": 0,
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:471",
+          "decimals": 0,
+          "format": "µs",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-link_trace",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 15,
+        "x": 9,
+        "y": 9
+      },
+      "id": 6,
+      "options": {
+        "aggregationType": "service",
+        "baselineRtUpper": "threshold",
+        "dataMapping": {
+          "aggregationType": "i_dst_node_name",
+          "baselineRtUpper": "0.001",
+          "errorRateAlias": "Pkt Loss",
+          "errorRateColumn": "Max i_pkt_loss",
+          "errorRateOutgoingColumn": "",
+          "extOrigin": "i_node_name",
+          "extTarget": "i_dst_node_name",
+          "requestRateAlias": "Hop Number",
+          "requestRateColumn": "Max i_hop",
+          "requestRateOutgoingColumn": "",
+          "responseTimeColumn": "",
+          "responseTimeOutgoingColumn": "Max i_sub_hop_time_us",
+          "showDummyData": false,
+          "sourceColumn": "i_node_name",
+          "targetColumn": "i_dst_node_name",
+          "type": ""
+        },
+        "drillDownLink": "",
+        "dummyDataSwitch": {
+          "aggregationType": "service",
+          "baselineRtUpper": "threshold",
+          "errorRateAlias": "Errors",
+          "errorRateColumn": "error-rate",
+          "errorRateOutgoingColumn": "error-rate-out",
+          "extOrigin": "external_origin",
+          "extTarget": "external_target",
+          "namespaceColumn": "namespace",
+          "namespaceDelimiter": ".",
+          "requestRateAlias": "Requests",
+          "requestRateColumn": "request-rate",
+          "requestRateOutgoingColumn": "request-rate-out",
+          "responseTimeColumn": "response-time",
+          "responseTimeOutgoingColumn": "response-time-out",
+          "showDummyData": false,
+          "sourceColumn": "origin_service",
+          "targetColumn": "target_service",
+          "type": "type"
+        },
+        "errorRateAlias": "Errors",
+        "errorRateColumn": "error-rate",
+        "errorRateOutgoingColumn": "error-rate-out",
+        "externalIconMapping": [
+          {
+            "filename": "web",
+            "pattern": "web"
+          },
+          {
+            "filename": "message",
+            "pattern": "jms"
+          },
+          {
+            "filename": "database",
+            "pattern": "jdbc"
+          },
+          {
+            "filename": "http",
+            "pattern": "http"
+          },
+          {
+            "filename": "default",
+            "pattern": "my-type"
+          }
+        ],
+        "externalIcons": [
+          {
+            "filename": "web",
+            "pattern": "web"
+          },
+          {
+            "filename": "message",
+            "pattern": "jms"
+          },
+          {
+            "filename": "database",
+            "pattern": "jdbc"
+          },
+          {
+            "filename": "http",
+            "pattern": "http"
+          },
+          {
+            "filename": "default",
+            "pattern": "my-type"
+          }
+        ],
+        "externalOrigin": "external_origin",
+        "externalTarget": "external_target",
+        "filterEmptyConnections": false,
+        "iconMapping": [
+          {
+            "filename": "java",
+            "pattern": ""
+          },
+          {
+            "filename": "star_trek",
+            "pattern": ""
+          }
+        ],
+        "icons": [
+          {
+            "filename": "servers",
+            "pattern": "probe"
+          },
+          {
+            "filename": "error",
+            "pattern": "!H"
+          },
+          {
+            "filename": "error",
+            "pattern": "Unk"
+          }
+        ],
+        "nameSpaceDelimiter": ".",
+        "namespaceColumn": "namespace",
+        "requestRateAlias": "Requests",
+        "requestRateColumn": "request-rate",
+        "requestRateOutgoingColumn": "request-rate-out",
+        "responseTime": "response-time",
+        "responseTimeOutgoingColumn": "response-time-out",
+        "showBaselines": true,
+        "showConnectionStats": true,
+        "showDebugInformation": false,
+        "sourceComponentPrefix": "origin_service",
+        "style": {
+          "dangerColor": "rgb(196, 22, 42)",
+          "healthyColor": "green",
+          "noDataColor": "green"
+        },
+        "sumTimings": false,
+        "targetComponentPrefix": "target_service",
+        "timeFormat": "ms",
+        "type": "type"
+      },
+      "pluginVersion": "4.0.3",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1195",
+              "fake": true,
+              "field": "i_node_name",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "50"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1203",
+              "fake": true,
+              "field": "i_dst_node_name",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "50"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1162",
+              "field": "i_hop",
+              "id": "1",
+              "inlineScript": "_value+1",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value+1"
+                }
+              },
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1233",
+              "field": "i_hop_time_us",
+              "id": "6",
+              "inlineScript": "_value/1000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value/1000"
+                }
+              },
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1241",
+              "field": "i_sub_hop_time_us",
+              "id": "7",
+              "inlineScript": "_value/1000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value/1000"
+                }
+              },
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:65",
+              "field": "i_pkt_loss",
+              "id": "8",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "i_url:$destination AND i_uid:$trace_id",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Hop Analysis",
+      "type": "novatec-sdg-panel"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": null,
+        "current": {
+          "selected": false,
+          "text": "www.shopclues.com",
+          "value": "www.shopclues.com"
+        },
+        "datasource": "TD-link_trace",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_url\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Dest",
+        "multi": false,
+        "name": "destination",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_url\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-link_trace",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_uid\", \"query\": \"i_url:$destination\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "TraceRouteID",
+        "multi": false,
+        "name": "trace_id",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_uid\", \"query\": \"i_url:$destination\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Ping and Traceroute Details",
+  "uid": "ping_and_traceroute",
+  "version": 145
+}

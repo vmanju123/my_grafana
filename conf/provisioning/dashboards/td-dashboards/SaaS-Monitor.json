@@ -1,0 +1,2782 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "saas-monitor",
+    "url": "/d/saas-monitor/saas-monitor",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2023-08-24T08:00:11+02:00",
+    "updated": "2023-10-04T13:41:06+02:00",
+    "updatedBy": "admin",
+    "createdBy": "Anonymous",
+    "version": 31,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "SaaS-Monitor.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 2312,
+  "iteration": 1696419640408,
+  "links": [],
+  "panels": [
+    {
+      "aliasColors": {
+        "Failure": "#E02F44",
+        "Success": "#56A64B"
+      },
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "id": 102,
+      "interval": null,
+      "legend": {
+        "header": "#Transactions",
+        "percentage": true,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:600",
+              "fake": true,
+              "id": "58",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "$$hashKey": "object:972",
+                    "label": "Success",
+                    "query": "response.status_code:[200 TO 299]"
+                  },
+                  {
+                    "$$hashKey": "object:973",
+                    "label": "Failure",
+                    "query": "response.status_code:[400 TO 1000]"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:601",
+              "fake": true,
+              "field": "ts",
+              "id": "32",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:598",
+              "field": "handshake_time",
+              "id": "51",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var9",
+                  "pipelineAgg": "50"
+                },
+                {
+                  "name": "var10",
+                  "pipelineAgg": "48"
+                }
+              ],
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "SaaS Health",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {
+        "Bad": "#E02F44",
+        "Failure": "#E02F44",
+        "Good": "#56A64B",
+        "Success": "#56A64B"
+      },
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
+      "id": 103,
+      "interval": null,
+      "legend": {
+        "header": "#Transactions",
+        "percentage": false,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:793",
+              "fake": true,
+              "id": "58",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "$$hashKey": "object:828",
+                    "label": "Good",
+                    "query": "response_time:[0 TO 1000]"
+                  },
+                  {
+                    "$$hashKey": "object:829",
+                    "label": "Bad",
+                    "query": "response_time:[1001 TO 300000]"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:794",
+              "fake": true,
+              "field": "ts",
+              "id": "32",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:791",
+              "field": "handshake_time",
+              "id": "51",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var9",
+                  "pipelineAgg": "50"
+                },
+                {
+                  "name": "var10",
+                  "pipelineAgg": "48"
+                }
+              ],
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "SaaS Performance",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "id": 106,
+      "interval": null,
+      "legend": {
+        "header": "#Transactions",
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "client_conn.address.host.keyword",
+              "id": "52",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "32",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "client_conn.address.host.keyword",
+              "id": "51",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var9",
+                  "pipelineAgg": "50"
+                },
+                {
+                  "name": "var10",
+                  "pipelineAgg": "48"
+                }
+              ],
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "response.status_code:[300 TO 1000] AND client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Users with Failures",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Success"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Failures"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Latency(>1s)"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Normal Latency"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "id": 105,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "vertical",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:988",
+              "fake": true,
+              "id": "3",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "$$hashKey": "object:1036",
+                    "label": "Failures",
+                    "query": "response.status_code:[400 TO 1000]"
+                  },
+                  {
+                    "$$hashKey": "object:1037",
+                    "label": "Success",
+                    "query": "response.status_code:[0 TO 400]"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:989",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:986",
+              "field": "client_conn.address.host.keyword",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:994",
+              "fake": true,
+              "id": "3",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "$$hashKey": "object:1147",
+                    "label": "Latency(>1s)",
+                    "query": "total_time:[1001 TO 300000]"
+                  },
+                  {
+                    "$$hashKey": "object:1148",
+                    "label": "Normal Latency",
+                    "query": "total_time:[0 TO 1000]"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:995",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:992",
+              "field": "client_conn.address.host.keyword",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Impacted Users",
+      "type": "stat"
+    },
+    {
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 4
+      },
+      "id": 107,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "vertical",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "alias": "NRT",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "handshake_time",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "SRT",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "keyexchange_time",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "C",
+          "timeField": "ts"
+        },
+        {
+          "alias": "ART",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "response_time",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "B",
+          "timeField": "ts"
+        },
+        {
+          "alias": "Total",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "total_time",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "D",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Avg SaaS Latency",
+      "type": "stat"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "cacheTimeout": null,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average handshake_time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "NRT"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average response_time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "displayName",
+                "value": "ART"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average client_conn.establishment_time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "displayName",
+                "value": "Proxy RT"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average keyexchange_time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "SRT"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average total_time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "displayName",
+                "value": "Total Time"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 0,
+        "y": 8
+      },
+      "hiddenSeries": false,
+      "id": 4,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "links": [],
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "32",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "handshake_time",
+              "id": "51",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var9",
+                  "pipelineAgg": "50"
+                },
+                {
+                  "name": "var10",
+                  "pipelineAgg": "48"
+                }
+              ],
+              "settings": {
+                "missing": 0
+              },
+              "type": "avg"
+            },
+            {
+              "field": "response_time",
+              "id": "54",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "avg"
+            },
+            {
+              "field": "client_conn.establishment_time",
+              "id": "55",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "avg"
+            },
+            {
+              "field": "keyexchange_time",
+              "id": "56",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "avg"
+            },
+            {
+              "field": "total_time",
+              "id": "57",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "avg"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "SaaS Latency Performance Statistics",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "ms",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "cacheTimeout": null,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 7,
+        "x": 6,
+        "y": 8
+      },
+      "hiddenSeries": false,
+      "id": 101,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "links": [],
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "response.status_code",
+              "id": "57",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "32",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "keyexchange_time",
+              "id": "56",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "!(response.status_code:200) AND client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "SaaS App Errors Over Time",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "decimals": 0,
+          "format": "none",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "cacheTimeout": null,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 13,
+        "y": 8
+      },
+      "hiddenSeries": false,
+      "id": 110,
+      "interval": null,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "links": [],
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "32",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "response.headers.content-length",
+              "id": "57",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var1",
+                  "pipelineAgg": "51"
+                },
+                {
+                  "name": "var2",
+                  "pipelineAgg": "54"
+                },
+                {
+                  "name": "var3",
+                  "pipelineAgg": "56"
+                }
+              ],
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Response Content Size Trending",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 19,
+        "y": 8
+      },
+      "id": 108,
+      "interval": null,
+      "links": [],
+      "options": {
+        "showHeader": true
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "request.host.keyword",
+              "id": "53",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "response.status_code",
+              "id": "52",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "client_conn.address.host.keyword",
+              "id": "51",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var9",
+                  "pipelineAgg": "50"
+                },
+                {
+                  "name": "var10",
+                  "pipelineAgg": "48"
+                }
+              ],
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "response.status_code:[400 TO 65535] AND client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Failing Hosts",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "ms",
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 0,
+        "y": 16
+      },
+      "id": 96,
+      "interval": null,
+      "legend": {
+        "header": "Avg Total RT",
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "client_conn.address.host.keyword",
+              "id": "58",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": null,
+                "order": "desc",
+                "orderBy": "59",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "32",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "total_time",
+              "id": "59",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "avg"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Users with worst Total RT",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "avg"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "ms",
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 5,
+        "y": 16
+      },
+      "id": 97,
+      "interval": null,
+      "legend": {
+        "header": "Avg Total RT",
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "client_conn.sni.keyword",
+              "id": "58",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": null,
+                "order": "desc",
+                "orderBy": "59",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "32",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "total_time",
+              "id": "59",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top SaaS Apps with worst Total RT",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "avg"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 10,
+        "y": 16
+      },
+      "id": 109,
+      "interval": null,
+      "legend": {
+        "header": "#Transactions",
+        "show": true,
+        "values": true
+      },
+      "legendType": "Under graph",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "request.headers.Referer.keyword",
+              "id": "52",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "32",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "client_conn.address.host.keyword",
+              "id": "51",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var9",
+                  "pipelineAgg": "50"
+                },
+                {
+                  "name": "var10",
+                  "pipelineAgg": "48"
+                }
+              ],
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Referer",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "MITM-CLIENT-DATA",
+      "decimals": 0,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "ms",
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 15,
+        "y": 16
+      },
+      "id": 100,
+      "interval": null,
+      "legend": {
+        "header": "#Transactions",
+        "show": true,
+        "values": true
+      },
+      "legendType": "Under graph",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "request.path.keyword",
+              "id": "58",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": null,
+                "order": "desc",
+                "orderBy": "57",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "32",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "total_time",
+              "id": "57",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var1",
+                  "pipelineAgg": "51"
+                },
+                {
+                  "name": "var2",
+                  "pipelineAgg": "54"
+                },
+                {
+                  "name": "var3",
+                  "pipelineAgg": "56"
+                }
+              ],
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top URIs with worst Total RT",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 19,
+        "y": 16
+      },
+      "id": 111,
+      "interval": null,
+      "legend": {
+        "header": "#Transactions",
+        "show": true,
+        "values": true
+      },
+      "legendType": "Under graph",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "request.path.keyword",
+              "id": "52",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "32",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "client_conn.address.host.keyword",
+              "id": "51",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var9",
+                  "pipelineAgg": "50"
+                },
+                {
+                  "name": "var10",
+                  "pipelineAgg": "48"
+                }
+              ],
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "!request.path.keyword:\"\" AND client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top URIs by Count",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "MITM-CLIENT-DATA",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg NRT"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "custom.width",
+                "value": 94
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg ART"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "custom.width",
+                "value": 111
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg Proxy RT"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg SRT"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "S-Conn-State"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Closed",
+                    "to": "",
+                    "type": 1,
+                    "value": "0"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Read",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  },
+                  {
+                    "from": "",
+                    "id": 3,
+                    "text": "Write",
+                    "to": "",
+                    "type": 1,
+                    "value": "2"
+                  },
+                  {
+                    "from": "",
+                    "id": 4,
+                    "text": "Open",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 5,
+                    "text": "Unknown",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 118
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "URL"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 287
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 300
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "custom.width",
+                "value": 92
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Method"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 79
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server Host"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 96
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Error"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 77
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg Total Time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 300
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Referer"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 390
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Data Size"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Host"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 241
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 24
+      },
+      "id": 95,
+      "links": [],
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "request.headers.x-client-type.keyword"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "request.host.keyword",
+              "id": "61",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "request.method.keyword",
+              "id": "62",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "request.path.keyword",
+              "id": "63",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "request.headers.Referer.keyword",
+              "id": "64",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "response.status_code",
+              "id": "58",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "handshake_time",
+              "id": "51",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var9",
+                  "pipelineAgg": "50"
+                },
+                {
+                  "name": "var10",
+                  "pipelineAgg": "48"
+                }
+              ],
+              "settings": {
+                "missing": 0
+              },
+              "type": "avg"
+            },
+            {
+              "field": "response_time",
+              "id": "54",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "avg"
+            },
+            {
+              "field": "client_conn.establishment_time",
+              "id": "55",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "avg"
+            },
+            {
+              "field": "keyexchange_time",
+              "id": "56",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "avg"
+            },
+            {
+              "field": "total_time",
+              "id": "59",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "avg"
+            },
+            {
+              "field": "response.headers.content-length",
+              "id": "65",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "client_conn.address.host.keyword:$userip AND client_conn.sni.keyword:$sni AND request.host.keyword:$host AND request.path.keyword:$uri AND response.status_code:$status AND request.path:*$uri_search* AND request.host:*$host_search*",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "SaaS URL Connection Statistics",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Max client_conn.timestamp_end": true,
+              "Max client_conn.timestamp_start": true,
+              "Max client_conn.timestamp_tls_setup": true,
+              "Max request.timestamp_end": true,
+              "Max request.timestamp_start": true,
+              "Max server_conn.timestamp_start": true,
+              "Max server_conn.timestamp_tcp_setup": true,
+              "Max server_conn.timestamp_tls_setup": true,
+              "request.headers.Referer.keyword": false,
+              "request.method.keyword": false
+            },
+            "indexByName": {
+              "Average client_conn.establishment_time": 9,
+              "Average handshake_time": 5,
+              "Average keyexchange_time": 6,
+              "Average response_time": 7,
+              "Average total_time": 8,
+              "Sum": 4,
+              "request.headers.Referer.keyword": 10,
+              "request.host.keyword": 0,
+              "request.method.keyword": 1,
+              "request.path.keyword": 2,
+              "response.status_code": 3
+            },
+            "renameByName": {
+              "Average client_conn.establishment_time": "Avg Proxy RT",
+              "Average handshake_time": "Avg NRT",
+              "Average keyexchange_time": "Avg SRT",
+              "Average response_time": "Avg ART",
+              "Average total_time": "Avg Total Time",
+              "Bucket Script": "C-P-TLS-RT",
+              "Max server_conn.timestamp_start": "",
+              "Sum": "Data Size",
+              "Total": "Total Time",
+              "Total Time": "Total Time",
+              "client_conn.address.host.keyword": "Client",
+              "error.msg.keyword": "Error",
+              "params.var1-params.var2": "C-P-TLS-RT",
+              "params.var3-params.var4": "C-P-TotalTime",
+              "params.var5-params.var6": "App RT",
+              "params.var7-params.var8": "P-S-NRT",
+              "params.var9-params.var10": "P-S-TLS-RT",
+              "request.headers.Referer.keyword": "Referer",
+              "request.host.keyword": "Host",
+              "request.method.keyword": "Method",
+              "request.path.keyword": "URL",
+              "response.status_code": "Status",
+              "server_conn.address.host.keyword": "Server Host",
+              "server_conn.state": "S-Conn-State"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "MITM-CLIENT-DATA",
+        "definition": "{\"find\": \"terms\", \"field\": \"client_conn.address.host.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "UserIP",
+        "multi": false,
+        "name": "userip",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"client_conn.address.host.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "datasource": "MITM-CLIENT-DATA",
+        "filters": [],
+        "hide": 0,
+        "label": null,
+        "name": "Filter",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "MITM-CLIENT-DATA",
+        "definition": "{\"find\": \"terms\", \"field\": \"client_conn.sni.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "SNI",
+        "multi": false,
+        "name": "sni",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"client_conn.sni.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "MITM-CLIENT-DATA",
+        "definition": "{\"find\": \"terms\", \"field\": \"request.host.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Host",
+        "multi": false,
+        "name": "host",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"request.host.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "MITM-CLIENT-DATA",
+        "definition": "{\"find\": \"terms\", \"field\": \"request.path.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "URI",
+        "multi": false,
+        "name": "uri",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"request.path.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "MITM-CLIENT-DATA",
+        "definition": "{\"find\": \"terms\", \"field\": \"response.status_code\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Status",
+        "multi": false,
+        "name": "status",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"response.status_code\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "",
+          "value": ""
+        },
+        "hide": 0,
+        "label": "URI Search",
+        "name": "uri_search",
+        "options": [
+          {
+            "selected": true,
+            "text": "",
+            "value": ""
+          }
+        ],
+        "query": "",
+        "skipUrlSync": false,
+        "type": "textbox"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "",
+          "value": ""
+        },
+        "hide": 0,
+        "label": "Host Search",
+        "name": "host_search",
+        "options": [
+          {
+            "selected": true,
+            "text": "",
+            "value": ""
+          }
+        ],
+        "query": "",
+        "skipUrlSync": false,
+        "type": "textbox"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"]
+  },
+  "timezone": "",
+  "title": "SaaS-Monitor",
+  "uid": "saas-monitor",
+  "version": 31
+}

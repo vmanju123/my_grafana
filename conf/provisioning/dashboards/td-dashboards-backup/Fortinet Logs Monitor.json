@@ -1,0 +1,3451 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 282,
+  "iteration": 1732268356913,
+  "links": [],
+  "panels": [
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-fortinet_fw_log",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_subtype"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_component"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 113
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_user_group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          }
+        ]
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "interval": null,
+      "legend": {
+        "show": true,
+        "values": true
+      },
+      "legendType": "Under graph",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "pie",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_level",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_type:$logType AND i_level:$level AND deviceIp:$deviceIp AND i_service:$service AND i_subtype:$logSubType AND i_action:$action",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Fortinet Firewall Logs -Type",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "pri": false
+            },
+            "indexByName": {
+              "_id": 15,
+              "_index": 16,
+              "_source": 17,
+              "_type": 18,
+              "deviceIp": 1,
+              "i_app_category": 19,
+              "i_app_filter_policy_id": 20,
+              "i_app_is_cloud": 21,
+              "i_app_name": 14,
+              "i_app_resolved_by": 22,
+              "i_app_risk": 23,
+              "i_app_technology": 24,
+              "i_bytes_received": 25,
+              "i_bytes_sent": 26,
+              "i_classification": 27,
+              "i_con_event": 28,
+              "i_con_id": 29,
+              "i_device_model": 30,
+              "i_device_name": 31,
+              "i_device_serial_id": 32,
+              "i_dst_country": 12,
+              "i_dst_ip": 11,
+              "i_dst_mac": 33,
+              "i_dst_port": 34,
+              "i_dst_trans_ip": 35,
+              "i_dst_trans_port": 36,
+              "i_dst_zone": 37,
+              "i_dst_zone_type": 38,
+              "i_duration": 39,
+              "i_ether_type": 40,
+              "i_fw_rule_id": 41,
+              "i_fw_rule_name": 10,
+              "i_fw_rule_section": 13,
+              "i_fw_rule_type": 9,
+              "i_gw_id_request": 42,
+              "i_gw_name_request": 43,
+              "i_hb_status": 44,
+              "i_icmp_type": 45,
+              "i_ident": 46,
+              "i_in_display_interface": 47,
+              "i_in_interface": 48,
+              "i_ips_policy_id": 49,
+              "i_log_component": 8,
+              "i_log_id": 50,
+              "i_log_occurrence": 51,
+              "i_log_subtype": 7,
+              "i_log_type": 6,
+              "i_log_version": 52,
+              "i_message": 70,
+              "i_nat_rule_id": 53,
+              "i_nat_rule_name": 54,
+              "i_out_display_interface": 55,
+              "i_out_interface": 56,
+              "i_packets_received": 57,
+              "i_packets_sent": 58,
+              "i_protocol": 59,
+              "i_qualifier": 60,
+              "i_severity": 2,
+              "i_src_country": 61,
+              "i_src_ip": 5,
+              "i_src_mac": 62,
+              "i_src_port": 63,
+              "i_src_trans_ip": 64,
+              "i_src_zone": 65,
+              "i_src_zone_type": 66,
+              "i_timestamp": 67,
+              "i_user_group": 4,
+              "i_user_name": 3,
+              "i_web_policy_id": 68,
+              "pri": 69,
+              "ts": 0
+            },
+            "renameByName": {
+              "deviceIp": "DeviceIp",
+              "i_app_name": "App",
+              "i_dst_country": "DstCountry",
+              "i_dst_ip": "DstIp",
+              "i_fw_rule_name": "RuleName",
+              "i_fw_rule_section": "RuleSec",
+              "i_fw_rule_type": "RuleType",
+              "i_log_component": "Component",
+              "i_log_subtype": "SubType",
+              "i_log_type": "LogType",
+              "i_message": "",
+              "i_severity": "Severity",
+              "i_src_ip": "SourceIP",
+              "i_user_group": "Group",
+              "i_user_name": "User",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-fortinet_fw_log",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_subtype"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_component"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 113
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_user_group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          }
+        ]
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 4,
+        "y": 0
+      },
+      "id": 10,
+      "interval": null,
+      "legend": {
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_srcip",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_type:$logType AND i_level:$level AND deviceIp:$deviceIp AND i_service:$service AND i_subtype:$logSubType AND i_action:$action",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top 10 Clients",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "pri": false
+            },
+            "indexByName": {
+              "_id": 15,
+              "_index": 16,
+              "_source": 17,
+              "_type": 18,
+              "deviceIp": 1,
+              "i_app_category": 19,
+              "i_app_filter_policy_id": 20,
+              "i_app_is_cloud": 21,
+              "i_app_name": 14,
+              "i_app_resolved_by": 22,
+              "i_app_risk": 23,
+              "i_app_technology": 24,
+              "i_bytes_received": 25,
+              "i_bytes_sent": 26,
+              "i_classification": 27,
+              "i_con_event": 28,
+              "i_con_id": 29,
+              "i_device_model": 30,
+              "i_device_name": 31,
+              "i_device_serial_id": 32,
+              "i_dst_country": 12,
+              "i_dst_ip": 11,
+              "i_dst_mac": 33,
+              "i_dst_port": 34,
+              "i_dst_trans_ip": 35,
+              "i_dst_trans_port": 36,
+              "i_dst_zone": 37,
+              "i_dst_zone_type": 38,
+              "i_duration": 39,
+              "i_ether_type": 40,
+              "i_fw_rule_id": 41,
+              "i_fw_rule_name": 10,
+              "i_fw_rule_section": 13,
+              "i_fw_rule_type": 9,
+              "i_gw_id_request": 42,
+              "i_gw_name_request": 43,
+              "i_hb_status": 44,
+              "i_icmp_type": 45,
+              "i_ident": 46,
+              "i_in_display_interface": 47,
+              "i_in_interface": 48,
+              "i_ips_policy_id": 49,
+              "i_log_component": 8,
+              "i_log_id": 50,
+              "i_log_occurrence": 51,
+              "i_log_subtype": 7,
+              "i_log_type": 6,
+              "i_log_version": 52,
+              "i_message": 70,
+              "i_nat_rule_id": 53,
+              "i_nat_rule_name": 54,
+              "i_out_display_interface": 55,
+              "i_out_interface": 56,
+              "i_packets_received": 57,
+              "i_packets_sent": 58,
+              "i_protocol": 59,
+              "i_qualifier": 60,
+              "i_severity": 2,
+              "i_src_country": 61,
+              "i_src_ip": 5,
+              "i_src_mac": 62,
+              "i_src_port": 63,
+              "i_src_trans_ip": 64,
+              "i_src_zone": 65,
+              "i_src_zone_type": 66,
+              "i_timestamp": 67,
+              "i_user_group": 4,
+              "i_user_name": 3,
+              "i_web_policy_id": 68,
+              "pri": 69,
+              "ts": 0
+            },
+            "renameByName": {
+              "deviceIp": "DeviceIp",
+              "i_app_name": "App",
+              "i_dst_country": "DstCountry",
+              "i_dst_ip": "DstIp",
+              "i_fw_rule_name": "RuleName",
+              "i_fw_rule_section": "RuleSec",
+              "i_fw_rule_type": "RuleType",
+              "i_log_component": "Component",
+              "i_log_subtype": "SubType",
+              "i_log_type": "LogType",
+              "i_message": "",
+              "i_severity": "Severity",
+              "i_src_ip": "SourceIP",
+              "i_user_group": "Group",
+              "i_user_name": "User",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-fortinet_fw_log",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_subtype"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_component"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 113
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_user_group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          }
+        ]
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 9,
+        "y": 0
+      },
+      "id": 6,
+      "interval": null,
+      "legend": {
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_dstip",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_type:$logType AND i_level:$level AND deviceIp:$deviceIp AND i_service:$service AND i_subtype:$logSubType AND i_action:$action",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top 10 Servers",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "pri": false
+            },
+            "indexByName": {
+              "_id": 15,
+              "_index": 16,
+              "_source": 17,
+              "_type": 18,
+              "deviceIp": 1,
+              "i_app_category": 19,
+              "i_app_filter_policy_id": 20,
+              "i_app_is_cloud": 21,
+              "i_app_name": 14,
+              "i_app_resolved_by": 22,
+              "i_app_risk": 23,
+              "i_app_technology": 24,
+              "i_bytes_received": 25,
+              "i_bytes_sent": 26,
+              "i_classification": 27,
+              "i_con_event": 28,
+              "i_con_id": 29,
+              "i_device_model": 30,
+              "i_device_name": 31,
+              "i_device_serial_id": 32,
+              "i_dst_country": 12,
+              "i_dst_ip": 11,
+              "i_dst_mac": 33,
+              "i_dst_port": 34,
+              "i_dst_trans_ip": 35,
+              "i_dst_trans_port": 36,
+              "i_dst_zone": 37,
+              "i_dst_zone_type": 38,
+              "i_duration": 39,
+              "i_ether_type": 40,
+              "i_fw_rule_id": 41,
+              "i_fw_rule_name": 10,
+              "i_fw_rule_section": 13,
+              "i_fw_rule_type": 9,
+              "i_gw_id_request": 42,
+              "i_gw_name_request": 43,
+              "i_hb_status": 44,
+              "i_icmp_type": 45,
+              "i_ident": 46,
+              "i_in_display_interface": 47,
+              "i_in_interface": 48,
+              "i_ips_policy_id": 49,
+              "i_log_component": 8,
+              "i_log_id": 50,
+              "i_log_occurrence": 51,
+              "i_log_subtype": 7,
+              "i_log_type": 6,
+              "i_log_version": 52,
+              "i_message": 70,
+              "i_nat_rule_id": 53,
+              "i_nat_rule_name": 54,
+              "i_out_display_interface": 55,
+              "i_out_interface": 56,
+              "i_packets_received": 57,
+              "i_packets_sent": 58,
+              "i_protocol": 59,
+              "i_qualifier": 60,
+              "i_severity": 2,
+              "i_src_country": 61,
+              "i_src_ip": 5,
+              "i_src_mac": 62,
+              "i_src_port": 63,
+              "i_src_trans_ip": 64,
+              "i_src_zone": 65,
+              "i_src_zone_type": 66,
+              "i_timestamp": 67,
+              "i_user_group": 4,
+              "i_user_name": 3,
+              "i_web_policy_id": 68,
+              "pri": 69,
+              "ts": 0
+            },
+            "renameByName": {
+              "deviceIp": "DeviceIp",
+              "i_app_name": "App",
+              "i_dst_country": "DstCountry",
+              "i_dst_ip": "DstIp",
+              "i_fw_rule_name": "RuleName",
+              "i_fw_rule_section": "RuleSec",
+              "i_fw_rule_type": "RuleType",
+              "i_log_component": "Component",
+              "i_log_subtype": "SubType",
+              "i_log_type": "LogType",
+              "i_message": "",
+              "i_severity": "Severity",
+              "i_src_ip": "SourceIP",
+              "i_user_group": "Group",
+              "i_user_name": "User",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-fortinet_fw_log",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_subtype"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_component"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 113
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_user_group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          }
+        ]
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 14,
+        "y": 0
+      },
+      "id": 7,
+      "interval": null,
+      "legend": {
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_service",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_type:$logType AND i_level:$level AND deviceIp:$deviceIp AND i_service:$service AND i_subtype:$logSubType AND i_action:$action",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top 10 Services",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "pri": false
+            },
+            "indexByName": {
+              "_id": 15,
+              "_index": 16,
+              "_source": 17,
+              "_type": 18,
+              "deviceIp": 1,
+              "i_app_category": 19,
+              "i_app_filter_policy_id": 20,
+              "i_app_is_cloud": 21,
+              "i_app_name": 14,
+              "i_app_resolved_by": 22,
+              "i_app_risk": 23,
+              "i_app_technology": 24,
+              "i_bytes_received": 25,
+              "i_bytes_sent": 26,
+              "i_classification": 27,
+              "i_con_event": 28,
+              "i_con_id": 29,
+              "i_device_model": 30,
+              "i_device_name": 31,
+              "i_device_serial_id": 32,
+              "i_dst_country": 12,
+              "i_dst_ip": 11,
+              "i_dst_mac": 33,
+              "i_dst_port": 34,
+              "i_dst_trans_ip": 35,
+              "i_dst_trans_port": 36,
+              "i_dst_zone": 37,
+              "i_dst_zone_type": 38,
+              "i_duration": 39,
+              "i_ether_type": 40,
+              "i_fw_rule_id": 41,
+              "i_fw_rule_name": 10,
+              "i_fw_rule_section": 13,
+              "i_fw_rule_type": 9,
+              "i_gw_id_request": 42,
+              "i_gw_name_request": 43,
+              "i_hb_status": 44,
+              "i_icmp_type": 45,
+              "i_ident": 46,
+              "i_in_display_interface": 47,
+              "i_in_interface": 48,
+              "i_ips_policy_id": 49,
+              "i_log_component": 8,
+              "i_log_id": 50,
+              "i_log_occurrence": 51,
+              "i_log_subtype": 7,
+              "i_log_type": 6,
+              "i_log_version": 52,
+              "i_message": 70,
+              "i_nat_rule_id": 53,
+              "i_nat_rule_name": 54,
+              "i_out_display_interface": 55,
+              "i_out_interface": 56,
+              "i_packets_received": 57,
+              "i_packets_sent": 58,
+              "i_protocol": 59,
+              "i_qualifier": 60,
+              "i_severity": 2,
+              "i_src_country": 61,
+              "i_src_ip": 5,
+              "i_src_mac": 62,
+              "i_src_port": 63,
+              "i_src_trans_ip": 64,
+              "i_src_zone": 65,
+              "i_src_zone_type": 66,
+              "i_timestamp": 67,
+              "i_user_group": 4,
+              "i_user_name": 3,
+              "i_web_policy_id": 68,
+              "pri": 69,
+              "ts": 0
+            },
+            "renameByName": {
+              "deviceIp": "DeviceIp",
+              "i_app_name": "App",
+              "i_dst_country": "DstCountry",
+              "i_dst_ip": "DstIp",
+              "i_fw_rule_name": "RuleName",
+              "i_fw_rule_section": "RuleSec",
+              "i_fw_rule_type": "RuleType",
+              "i_log_component": "Component",
+              "i_log_subtype": "SubType",
+              "i_log_type": "LogType",
+              "i_message": "",
+              "i_severity": "Severity",
+              "i_src_ip": "SourceIP",
+              "i_user_group": "Group",
+              "i_user_name": "User",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-fortinet_fw_log",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_subtype"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_component"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 113
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_user_group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          }
+        ]
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 5,
+        "x": 19,
+        "y": 0
+      },
+      "id": 13,
+      "interval": null,
+      "legend": {
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_unauthuser",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_type:$logType AND i_level:$level AND deviceIp:$deviceIp AND i_service:$service AND i_subtype:$logSubType AND i_action:$action",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top 10 User",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "pri": false
+            },
+            "indexByName": {
+              "_id": 15,
+              "_index": 16,
+              "_source": 17,
+              "_type": 18,
+              "deviceIp": 1,
+              "i_app_category": 19,
+              "i_app_filter_policy_id": 20,
+              "i_app_is_cloud": 21,
+              "i_app_name": 14,
+              "i_app_resolved_by": 22,
+              "i_app_risk": 23,
+              "i_app_technology": 24,
+              "i_bytes_received": 25,
+              "i_bytes_sent": 26,
+              "i_classification": 27,
+              "i_con_event": 28,
+              "i_con_id": 29,
+              "i_device_model": 30,
+              "i_device_name": 31,
+              "i_device_serial_id": 32,
+              "i_dst_country": 12,
+              "i_dst_ip": 11,
+              "i_dst_mac": 33,
+              "i_dst_port": 34,
+              "i_dst_trans_ip": 35,
+              "i_dst_trans_port": 36,
+              "i_dst_zone": 37,
+              "i_dst_zone_type": 38,
+              "i_duration": 39,
+              "i_ether_type": 40,
+              "i_fw_rule_id": 41,
+              "i_fw_rule_name": 10,
+              "i_fw_rule_section": 13,
+              "i_fw_rule_type": 9,
+              "i_gw_id_request": 42,
+              "i_gw_name_request": 43,
+              "i_hb_status": 44,
+              "i_icmp_type": 45,
+              "i_ident": 46,
+              "i_in_display_interface": 47,
+              "i_in_interface": 48,
+              "i_ips_policy_id": 49,
+              "i_log_component": 8,
+              "i_log_id": 50,
+              "i_log_occurrence": 51,
+              "i_log_subtype": 7,
+              "i_log_type": 6,
+              "i_log_version": 52,
+              "i_message": 70,
+              "i_nat_rule_id": 53,
+              "i_nat_rule_name": 54,
+              "i_out_display_interface": 55,
+              "i_out_interface": 56,
+              "i_packets_received": 57,
+              "i_packets_sent": 58,
+              "i_protocol": 59,
+              "i_qualifier": 60,
+              "i_severity": 2,
+              "i_src_country": 61,
+              "i_src_ip": 5,
+              "i_src_mac": 62,
+              "i_src_port": 63,
+              "i_src_trans_ip": 64,
+              "i_src_zone": 65,
+              "i_src_zone_type": 66,
+              "i_timestamp": 67,
+              "i_user_group": 4,
+              "i_user_name": 3,
+              "i_web_policy_id": 68,
+              "pri": 69,
+              "ts": 0
+            },
+            "renameByName": {
+              "deviceIp": "DeviceIp",
+              "i_app_name": "App",
+              "i_dst_country": "DstCountry",
+              "i_dst_ip": "DstIp",
+              "i_fw_rule_name": "RuleName",
+              "i_fw_rule_section": "RuleSec",
+              "i_fw_rule_type": "RuleType",
+              "i_log_component": "Component",
+              "i_log_subtype": "SubType",
+              "i_log_type": "LogType",
+              "i_message": "",
+              "i_severity": "Severity",
+              "i_src_ip": "SourceIP",
+              "i_user_group": "Group",
+              "i_user_name": "User",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-fortinet_fw_log",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_subtype"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_component"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 113
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_user_group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          }
+        ]
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 4
+      },
+      "id": 8,
+      "interval": null,
+      "legend": {
+        "show": true,
+        "values": true
+      },
+      "legendType": "Under graph",
+      "links": [],
+      "nullPointMode": "connected",
+      "pieType": "pie",
+      "pluginVersion": "7.2.1",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_subtype",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_type:$logType AND i_level:$level AND deviceIp:$deviceIp AND i_service:$service AND i_subtype:$logSubType AND i_action:$action",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Fortinet Firewall Logs -SubType",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "pri": false
+            },
+            "indexByName": {
+              "_id": 15,
+              "_index": 16,
+              "_source": 17,
+              "_type": 18,
+              "deviceIp": 1,
+              "i_app_category": 19,
+              "i_app_filter_policy_id": 20,
+              "i_app_is_cloud": 21,
+              "i_app_name": 14,
+              "i_app_resolved_by": 22,
+              "i_app_risk": 23,
+              "i_app_technology": 24,
+              "i_bytes_received": 25,
+              "i_bytes_sent": 26,
+              "i_classification": 27,
+              "i_con_event": 28,
+              "i_con_id": 29,
+              "i_device_model": 30,
+              "i_device_name": 31,
+              "i_device_serial_id": 32,
+              "i_dst_country": 12,
+              "i_dst_ip": 11,
+              "i_dst_mac": 33,
+              "i_dst_port": 34,
+              "i_dst_trans_ip": 35,
+              "i_dst_trans_port": 36,
+              "i_dst_zone": 37,
+              "i_dst_zone_type": 38,
+              "i_duration": 39,
+              "i_ether_type": 40,
+              "i_fw_rule_id": 41,
+              "i_fw_rule_name": 10,
+              "i_fw_rule_section": 13,
+              "i_fw_rule_type": 9,
+              "i_gw_id_request": 42,
+              "i_gw_name_request": 43,
+              "i_hb_status": 44,
+              "i_icmp_type": 45,
+              "i_ident": 46,
+              "i_in_display_interface": 47,
+              "i_in_interface": 48,
+              "i_ips_policy_id": 49,
+              "i_log_component": 8,
+              "i_log_id": 50,
+              "i_log_occurrence": 51,
+              "i_log_subtype": 7,
+              "i_log_type": 6,
+              "i_log_version": 52,
+              "i_message": 70,
+              "i_nat_rule_id": 53,
+              "i_nat_rule_name": 54,
+              "i_out_display_interface": 55,
+              "i_out_interface": 56,
+              "i_packets_received": 57,
+              "i_packets_sent": 58,
+              "i_protocol": 59,
+              "i_qualifier": 60,
+              "i_severity": 2,
+              "i_src_country": 61,
+              "i_src_ip": 5,
+              "i_src_mac": 62,
+              "i_src_port": 63,
+              "i_src_trans_ip": 64,
+              "i_src_zone": 65,
+              "i_src_zone_type": 66,
+              "i_timestamp": 67,
+              "i_user_group": 4,
+              "i_user_name": 3,
+              "i_web_policy_id": 68,
+              "pri": 69,
+              "ts": 0
+            },
+            "renameByName": {
+              "deviceIp": "DeviceIp",
+              "i_app_name": "App",
+              "i_dst_country": "DstCountry",
+              "i_dst_ip": "DstIp",
+              "i_fw_rule_name": "RuleName",
+              "i_fw_rule_section": "RuleSec",
+              "i_fw_rule_type": "RuleType",
+              "i_log_component": "Component",
+              "i_log_subtype": "SubType",
+              "i_log_type": "LogType",
+              "i_message": "",
+              "i_severity": "Severity",
+              "i_src_ip": "SourceIP",
+              "i_user_group": "Group",
+              "i_user_name": "User",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "grafana-piechart-panel",
+      "valueName": "current"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "cacheTimeout": null,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-fortinet_fw_log",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_subtype"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_component"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 113
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_user_group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 0,
+        "y": 8
+      },
+      "hiddenSeries": false,
+      "id": 11,
+      "interval": null,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "links": [],
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_srcintf}}-{{i_dstintf}}",
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_srcintf",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_dstintf",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "4",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "i_rcvddelta",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "i_sentdelta",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "i_type:$logType AND i_level:$level AND deviceIp:$deviceIp AND i_service:$service AND i_subtype:$logSubType AND i_action:$action",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Top Interface Activity",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "pri": false
+            },
+            "indexByName": {
+              "_id": 15,
+              "_index": 16,
+              "_source": 17,
+              "_type": 18,
+              "deviceIp": 1,
+              "i_app_category": 19,
+              "i_app_filter_policy_id": 20,
+              "i_app_is_cloud": 21,
+              "i_app_name": 14,
+              "i_app_resolved_by": 22,
+              "i_app_risk": 23,
+              "i_app_technology": 24,
+              "i_bytes_received": 25,
+              "i_bytes_sent": 26,
+              "i_classification": 27,
+              "i_con_event": 28,
+              "i_con_id": 29,
+              "i_device_model": 30,
+              "i_device_name": 31,
+              "i_device_serial_id": 32,
+              "i_dst_country": 12,
+              "i_dst_ip": 11,
+              "i_dst_mac": 33,
+              "i_dst_port": 34,
+              "i_dst_trans_ip": 35,
+              "i_dst_trans_port": 36,
+              "i_dst_zone": 37,
+              "i_dst_zone_type": 38,
+              "i_duration": 39,
+              "i_ether_type": 40,
+              "i_fw_rule_id": 41,
+              "i_fw_rule_name": 10,
+              "i_fw_rule_section": 13,
+              "i_fw_rule_type": 9,
+              "i_gw_id_request": 42,
+              "i_gw_name_request": 43,
+              "i_hb_status": 44,
+              "i_icmp_type": 45,
+              "i_ident": 46,
+              "i_in_display_interface": 47,
+              "i_in_interface": 48,
+              "i_ips_policy_id": 49,
+              "i_log_component": 8,
+              "i_log_id": 50,
+              "i_log_occurrence": 51,
+              "i_log_subtype": 7,
+              "i_log_type": 6,
+              "i_log_version": 52,
+              "i_message": 70,
+              "i_nat_rule_id": 53,
+              "i_nat_rule_name": 54,
+              "i_out_display_interface": 55,
+              "i_out_interface": 56,
+              "i_packets_received": 57,
+              "i_packets_sent": 58,
+              "i_protocol": 59,
+              "i_qualifier": 60,
+              "i_severity": 2,
+              "i_src_country": 61,
+              "i_src_ip": 5,
+              "i_src_mac": 62,
+              "i_src_port": 63,
+              "i_src_trans_ip": 64,
+              "i_src_zone": 65,
+              "i_src_zone_type": 66,
+              "i_timestamp": 67,
+              "i_user_group": 4,
+              "i_user_name": 3,
+              "i_web_policy_id": 68,
+              "pri": 69,
+              "ts": 0
+            },
+            "renameByName": {
+              "deviceIp": "DeviceIp",
+              "i_app_name": "App",
+              "i_dst_country": "DstCountry",
+              "i_dst_ip": "DstIp",
+              "i_fw_rule_name": "RuleName",
+              "i_fw_rule_section": "RuleSec",
+              "i_fw_rule_type": "RuleType",
+              "i_log_component": "Component",
+              "i_log_subtype": "SubType",
+              "i_log_type": "LogType",
+              "i_message": "",
+              "i_severity": "Severity",
+              "i_src_ip": "SourceIP",
+              "i_user_group": "Group",
+              "i_user_name": "User",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "cacheTimeout": null,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-fortinet_fw_log",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_subtype"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_component"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 113
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_user_group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 10,
+        "y": 8
+      },
+      "hiddenSeries": false,
+      "id": 12,
+      "interval": null,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "links": [],
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_vpntunnel}}-{{i_user}}",
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_user",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_vpntunnel",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "4",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "i_rcvddelta",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "i_sentdelta",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "i_type:$logType AND i_level:$level AND deviceIp:$deviceIp AND i_subtype:$logSubType AND i_action:$action",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Top VPN Activity",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "pri": false
+            },
+            "indexByName": {
+              "_id": 15,
+              "_index": 16,
+              "_source": 17,
+              "_type": 18,
+              "deviceIp": 1,
+              "i_app_category": 19,
+              "i_app_filter_policy_id": 20,
+              "i_app_is_cloud": 21,
+              "i_app_name": 14,
+              "i_app_resolved_by": 22,
+              "i_app_risk": 23,
+              "i_app_technology": 24,
+              "i_bytes_received": 25,
+              "i_bytes_sent": 26,
+              "i_classification": 27,
+              "i_con_event": 28,
+              "i_con_id": 29,
+              "i_device_model": 30,
+              "i_device_name": 31,
+              "i_device_serial_id": 32,
+              "i_dst_country": 12,
+              "i_dst_ip": 11,
+              "i_dst_mac": 33,
+              "i_dst_port": 34,
+              "i_dst_trans_ip": 35,
+              "i_dst_trans_port": 36,
+              "i_dst_zone": 37,
+              "i_dst_zone_type": 38,
+              "i_duration": 39,
+              "i_ether_type": 40,
+              "i_fw_rule_id": 41,
+              "i_fw_rule_name": 10,
+              "i_fw_rule_section": 13,
+              "i_fw_rule_type": 9,
+              "i_gw_id_request": 42,
+              "i_gw_name_request": 43,
+              "i_hb_status": 44,
+              "i_icmp_type": 45,
+              "i_ident": 46,
+              "i_in_display_interface": 47,
+              "i_in_interface": 48,
+              "i_ips_policy_id": 49,
+              "i_log_component": 8,
+              "i_log_id": 50,
+              "i_log_occurrence": 51,
+              "i_log_subtype": 7,
+              "i_log_type": 6,
+              "i_log_version": 52,
+              "i_message": 70,
+              "i_nat_rule_id": 53,
+              "i_nat_rule_name": 54,
+              "i_out_display_interface": 55,
+              "i_out_interface": 56,
+              "i_packets_received": 57,
+              "i_packets_sent": 58,
+              "i_protocol": 59,
+              "i_qualifier": 60,
+              "i_severity": 2,
+              "i_src_country": 61,
+              "i_src_ip": 5,
+              "i_src_mac": 62,
+              "i_src_port": 63,
+              "i_src_trans_ip": 64,
+              "i_src_zone": 65,
+              "i_src_zone_type": 66,
+              "i_timestamp": 67,
+              "i_user_group": 4,
+              "i_user_name": 3,
+              "i_web_policy_id": 68,
+              "pri": 69,
+              "ts": 0
+            },
+            "renameByName": {
+              "deviceIp": "DeviceIp",
+              "i_app_name": "App",
+              "i_dst_country": "DstCountry",
+              "i_dst_ip": "DstIp",
+              "i_fw_rule_name": "RuleName",
+              "i_fw_rule_section": "RuleSec",
+              "i_fw_rule_type": "RuleType",
+              "i_log_component": "Component",
+              "i_log_subtype": "SubType",
+              "i_log_type": "LogType",
+              "i_message": "",
+              "i_severity": "Severity",
+              "i_src_ip": "SourceIP",
+              "i_user_group": "Group",
+              "i_user_name": "User",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-fortinet_fw_log",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_subtype"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_component"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 113
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_user_group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 8
+      },
+      "id": 5,
+      "interval": null,
+      "links": [],
+      "options": {
+        "frameIndex": 1,
+        "showHeader": true
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_user",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_locip",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_remip",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_status",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_vpntunnel",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "i_rcvddelta",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "sum"
+            },
+            {
+              "field": "i_sentdelta",
+              "id": "4",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "sum"
+            }
+          ],
+          "query": "i_type:$logType AND i_level:$level AND deviceIp:$deviceIp AND i_subtype:$logSubType AND i_action:$action",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top 10 VPN Tunnels",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "pri": false
+            },
+            "indexByName": {
+              "Sum i_rcvddelta": 5,
+              "Sum i_sentdelta": 6,
+              "i_locip": 3,
+              "i_remip": 4,
+              "i_status": 0,
+              "i_user": 2,
+              "i_vpntunnel": 1
+            },
+            "renameByName": {
+              "Sum i_rcvddelta": "Received Data",
+              "deviceIp": "DeviceIp",
+              "i_app_name": "App",
+              "i_dst_country": "DstCountry",
+              "i_dst_ip": "DstIp",
+              "i_fw_rule_name": "RuleName",
+              "i_fw_rule_section": "RuleSec",
+              "i_fw_rule_type": "RuleType",
+              "i_locip": "Local IP",
+              "i_log_component": "Component",
+              "i_log_subtype": "SubType",
+              "i_log_type": "LogType",
+              "i_message": "",
+              "i_remip": "Remote IP",
+              "i_severity": "Severity",
+              "i_src_ip": "SourceIP",
+              "i_status": "Status",
+              "i_user": "User",
+              "i_user_group": "Group",
+              "i_user_name": "User",
+              "i_vpntunnel": "VPNTunnel",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-fortinet_fw_log",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_subtype"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_component"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 113
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_user_group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 16
+      },
+      "id": 4,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "User"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_srcip",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "3",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_dstip",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "3",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_srcport",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "3",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_dstport",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "3",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_srcintf",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_unauthuser",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "3",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_unauthusersource",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "3",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_service",
+              "id": "12",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "i_dstintf",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "3",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "i_rcvddelta",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "i_sentdelta",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "i_type:$logType AND i_level:$level AND  i_service:$service AND deviceIp:$deviceIp AND i_subtype:$logSubType AND i_action:$action",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Connections",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "pri": false
+            },
+            "indexByName": {
+              "_id": 9,
+              "_index": 10,
+              "_source": 11,
+              "_type": 12,
+              "deviceIp": 1,
+              "i_action": 2,
+              "i_appcat": 16,
+              "i_devid": 17,
+              "i_devname": 18,
+              "i_devtype": 19,
+              "i_dstcountry": 20,
+              "i_dstdevtype": 21,
+              "i_dstfamily": 22,
+              "i_dsthwvendor": 23,
+              "i_dsthwversion": 24,
+              "i_dstintf": 25,
+              "i_dstintfrole": 26,
+              "i_dstip": 8,
+              "i_dstmac": 27,
+              "i_dstosname": 28,
+              "i_dstport": 29,
+              "i_dstserver": 30,
+              "i_dstswversion": 31,
+              "i_dstunauthuser": 32,
+              "i_dstunauthusersource": 33,
+              "i_duration": 13,
+              "i_durationdelta": 34,
+              "i_eventtime": 35,
+              "i_ident": 14,
+              "i_identifier": 36,
+              "i_level": 3,
+              "i_logid": 37,
+              "i_masterdstmac": 38,
+              "i_mastersrcmac": 39,
+              "i_osname": 40,
+              "i_pdstport": 41,
+              "i_policyid": 42,
+              "i_policyname": 43,
+              "i_policytype": 44,
+              "i_poluuid": 45,
+              "i_proto": 46,
+              "i_psrcport": 47,
+              "i_rcvdbyte": 48,
+              "i_rcvddelta": 49,
+              "i_rcvdpkt": 50,
+              "i_rcvdpktdelta": 51,
+              "i_replysrcintf": 52,
+              "i_sentbyte": 53,
+              "i_sentdelta": 54,
+              "i_sentpkt": 55,
+              "i_sentpktdelta": 56,
+              "i_service": 4,
+              "i_sessionid": 57,
+              "i_srccountry": 58,
+              "i_srcfamily": 59,
+              "i_srchwvendor": 60,
+              "i_srchwversion": 61,
+              "i_srcintf": 62,
+              "i_srcintfrole": 63,
+              "i_srcip": 7,
+              "i_srcmac": 64,
+              "i_srcname": 65,
+              "i_srcport": 66,
+              "i_srcserver": 67,
+              "i_srcswversion": 68,
+              "i_subtype": 6,
+              "i_trandisp": 69,
+              "i_type": 5,
+              "i_tz": 70,
+              "i_unauthuser": 71,
+              "i_unauthusersource": 72,
+              "i_vd": 73,
+              "i_vwlid": 74,
+              "pri": 15,
+              "ts": 0
+            },
+            "renameByName": {
+              "Sum i_rcvddelta": "Recv Bytes",
+              "Sum i_sentdelta": "Sent Bytes",
+              "deviceIp": "DeviceIp",
+              "i_action": "Action",
+              "i_app_name": "App",
+              "i_dst_country": "DstCountry",
+              "i_dst_ip": "DstIp",
+              "i_dstintf": "Dst Interface",
+              "i_dstip": "DstIp",
+              "i_dstport": "Dst Port",
+              "i_fw_rule_name": "RuleName",
+              "i_fw_rule_section": "RuleSec",
+              "i_fw_rule_type": "RuleType",
+              "i_level": "Level",
+              "i_log_component": "Component",
+              "i_log_subtype": "SubType",
+              "i_log_type": "LogType",
+              "i_message": "",
+              "i_service": "Sevice",
+              "i_severity": "Severity",
+              "i_src_ip": "SourceIP",
+              "i_srcintf": "Src Interface",
+              "i_srcip": "SrcIp",
+              "i_srcport": "Src Port",
+              "i_subtype": "SubType",
+              "i_type": "Type",
+              "i_unauthuser": "User",
+              "i_unauthusersource": "Security",
+              "i_user_group": "Group",
+              "i_user_name": "User",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-fortinet_fw_log",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_subtype"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_log_component"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 113
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_fw_rule_name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_user_group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 25
+      },
+      "id": 14,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Type"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "logs"
+            }
+          ],
+          "query": "i_type:$logType AND i_level:$level AND deviceIp:$deviceIp AND i_subtype:$logSubType AND i_action:$action",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Raw Logs",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "pri": false
+            },
+            "indexByName": {
+              "_id": 9,
+              "_index": 10,
+              "_source": 11,
+              "_type": 12,
+              "deviceIp": 1,
+              "i_action": 2,
+              "i_appcat": 16,
+              "i_devid": 17,
+              "i_devname": 18,
+              "i_devtype": 19,
+              "i_dstcountry": 20,
+              "i_dstdevtype": 21,
+              "i_dstfamily": 22,
+              "i_dsthwvendor": 23,
+              "i_dsthwversion": 24,
+              "i_dstintf": 25,
+              "i_dstintfrole": 26,
+              "i_dstip": 8,
+              "i_dstmac": 27,
+              "i_dstosname": 28,
+              "i_dstport": 29,
+              "i_dstserver": 30,
+              "i_dstswversion": 31,
+              "i_dstunauthuser": 32,
+              "i_dstunauthusersource": 33,
+              "i_duration": 13,
+              "i_durationdelta": 34,
+              "i_eventtime": 35,
+              "i_ident": 14,
+              "i_identifier": 36,
+              "i_level": 3,
+              "i_logid": 37,
+              "i_masterdstmac": 38,
+              "i_mastersrcmac": 39,
+              "i_osname": 40,
+              "i_pdstport": 41,
+              "i_policyid": 42,
+              "i_policyname": 43,
+              "i_policytype": 44,
+              "i_poluuid": 45,
+              "i_proto": 46,
+              "i_psrcport": 47,
+              "i_rcvdbyte": 48,
+              "i_rcvddelta": 49,
+              "i_rcvdpkt": 50,
+              "i_rcvdpktdelta": 51,
+              "i_replysrcintf": 52,
+              "i_sentbyte": 53,
+              "i_sentdelta": 54,
+              "i_sentpkt": 55,
+              "i_sentpktdelta": 56,
+              "i_service": 4,
+              "i_sessionid": 57,
+              "i_srccountry": 58,
+              "i_srcfamily": 59,
+              "i_srchwvendor": 60,
+              "i_srchwversion": 61,
+              "i_srcintf": 62,
+              "i_srcintfrole": 63,
+              "i_srcip": 7,
+              "i_srcmac": 64,
+              "i_srcname": 65,
+              "i_srcport": 66,
+              "i_srcserver": 67,
+              "i_srcswversion": 68,
+              "i_subtype": 6,
+              "i_trandisp": 69,
+              "i_type": 5,
+              "i_tz": 70,
+              "i_unauthuser": 71,
+              "i_unauthusersource": 72,
+              "i_vd": 73,
+              "i_vwlid": 74,
+              "pri": 15,
+              "ts": 0
+            },
+            "renameByName": {
+              "deviceIp": "DeviceIp",
+              "i_action": "Action",
+              "i_app_name": "App",
+              "i_dst_country": "DstCountry",
+              "i_dst_ip": "DstIp",
+              "i_dstip": "DstIp",
+              "i_fw_rule_name": "RuleName",
+              "i_fw_rule_section": "RuleSec",
+              "i_fw_rule_type": "RuleType",
+              "i_level": "Level",
+              "i_log_component": "Component",
+              "i_log_subtype": "SubType",
+              "i_log_type": "LogType",
+              "i_message": "",
+              "i_service": "Sevice",
+              "i_severity": "Severity",
+              "i_src_ip": "SourceIP",
+              "i_srcip": "SrcIp",
+              "i_subtype": "SubType",
+              "i_type": "Type",
+              "i_user_group": "Group",
+              "i_user_name": "User",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-fortinet_fw_log",
+        "definition": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "DeviceIp",
+        "multi": false,
+        "name": "deviceIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-fortinet_fw_log",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_type\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "LogType",
+        "multi": false,
+        "name": "logType",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_type\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-fortinet_fw_log",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_level\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Level",
+        "multi": false,
+        "name": "level",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_level\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-fortinet_fw_log",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_service\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Service",
+        "multi": false,
+        "name": "service",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_service\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-fortinet_fw_log",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_subtype\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "LogSubType",
+        "multi": false,
+        "name": "logSubType",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_subtype\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-fortinet_fw_log",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_action\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Action",
+        "multi": false,
+        "name": "action",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_action\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "datasource": "TD-fortinet_fw_log",
+        "filters": [],
+        "hide": 0,
+        "label": "",
+        "name": "Filters",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Fortinet Logs Monitor",
+  "uid": "fortinet-logs-monitor",
+  "version": 22
+}

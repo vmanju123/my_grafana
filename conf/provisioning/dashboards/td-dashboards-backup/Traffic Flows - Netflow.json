@@ -1,0 +1,6586 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "traffic-flows-netflow",
+    "url": "/d/traffic-flows-netflow/traffic-flows-netflow",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2024-03-11T16:20:39Z",
+    "updated": "2024-08-29T22:04:13Z",
+    "updatedBy": "admin",
+    "createdBy": "Anonymous",
+    "version": 9,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "Traffic Flows - Netflow.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 204,
+  "iteration": 1724969020962,
+  "links": [],
+  "panels": [
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-netflow",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "InBytes"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 107
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OutBytes"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 106
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Total"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 106
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "App"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 94
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Port"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "id": 8,
+      "interval": null,
+      "links": [],
+      "maxDataPoints": 3,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1600",
+              "fake": true,
+              "field": "i_dst_port",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:71",
+              "field": "in_bytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:526",
+              "field": "out_bytes",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "i_dst4_addr:$destIp AND i_src4_addr:$srcIp AND i_input_snmp:$inputInt AND i_ip4_router:$deviceIp AND i_dst_port:$dstPort AND i_output_snmp:$outputInt AND i_src_port:$srcPort",
+          "refId": "A",
+          "timeField": "d_first"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Apps by Traffic volume",
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "reduce": {
+              "include": ["Sum in_bytes", "Sum out_bytes"],
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Sum in_bytes": false,
+              "Sum out_bytes": false
+            },
+            "indexByName": {
+              "Sum in_bytes": 3,
+              "Sum out_bytes": 4,
+              "Total": 2,
+              "i_dst_port": 0,
+              "i_intFormat_dst_port": 1
+            },
+            "renameByName": {
+              "Bucket Script": "TotalBytes",
+              "Sum in_bytes": "InBytes",
+              "Sum out_bytes": "OutBytes",
+              "Total": "Total",
+              "i_dst_port": "App",
+              "i_intFormat_dst_port": "Port",
+              "i_intFormat_src_port": "PortA",
+              "i_src_port": "App"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "cacheTimeout": null,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-netflow",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 9,
+        "x": 6,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 9,
+      "interval": null,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_src_port}}-InBytes",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:191",
+              "fake": true,
+              "field": "i_src_port",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:73",
+              "fake": true,
+              "field": "d_first",
+              "id": "4",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:71",
+              "field": "in_bytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "i_dst4_addr:$destIp AND i_src4_addr:$srcIp AND i_input_snmp:$inputInt AND i_ip4_router:$deviceIp AND i_dst_port:$dstPort AND i_output_snmp:$outputInt AND i_src_port:$srcPort",
+          "refId": "A",
+          "timeField": "d_first"
+        },
+        {
+          "alias": "{{i_src_port}}-OutBytes",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:191",
+              "fake": true,
+              "field": "i_src_port",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "5",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:73",
+              "fake": true,
+              "field": "d_first",
+              "id": "4",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:526",
+              "field": "out_bytes",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "i_dst4_addr:$destIp AND i_src4_addr:$srcIp AND i_input_snmp:$inputInt AND i_ip4_router:$deviceIp AND i_dst_port:$dstPort AND i_output_snmp:$outputInt AND i_src_port:$srcPort",
+          "refId": "B",
+          "timeField": "d_first"
+        },
+        {
+          "alias": "{{i_dst_port}}-InBytes",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:191",
+              "fake": true,
+              "field": "i_dst_port",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:73",
+              "fake": true,
+              "field": "d_first",
+              "id": "4",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:71",
+              "field": "in_bytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "i_dst4_addr:$destIp AND i_src4_addr:$srcIp AND i_input_snmp:$inputInt AND i_ip4_router:$deviceIp AND i_dst_port:$dstPort AND i_output_snmp:$outputInt AND i_src_port:$srcPort",
+          "refId": "C",
+          "timeField": "d_first"
+        },
+        {
+          "alias": "{{i_dst_port}}-OutBytes",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:191",
+              "fake": true,
+              "field": "i_dst_port",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "5",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:73",
+              "fake": true,
+              "field": "d_first",
+              "id": "4",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:526",
+              "field": "out_bytes",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "i_dst4_addr:$destIp AND i_src4_addr:$srcIp AND i_input_snmp:$inputInt AND i_ip4_router:$deviceIp AND i_dst_port:$dstPort AND i_output_snmp:$outputInt AND i_src_port:$srcPort",
+          "refId": "D",
+          "timeField": "d_first"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Top Apps by Traffic volume",
+      "tooltip": {
+        "shared": true,
+        "sort": 2,
+        "value_type": "individual"
+      },
+      "transformations": [],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:254",
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:255",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "cacheTimeout": null,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-netflow",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 9,
+        "x": 15,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 11,
+      "interval": null,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:73",
+              "fake": true,
+              "field": "d_first",
+              "id": "4",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:71",
+              "field": "in_bytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_dst4_addr:$destIp AND i_src4_addr:$srcIp AND i_input_snmp:$inputInt AND i_ip4_router:$deviceIp AND i_dst_port:$dstPort AND i_output_snmp:$outputInt AND i_src_port:$srcPort",
+          "refId": "B",
+          "timeField": "d_first"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Flow Volume by App Port over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:254",
+          "format": "none",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:255",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-netflow",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Direction"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Ingress",
+                    "to": "",
+                    "type": 1,
+                    "value": "0"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Egress",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Packets"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Bytes"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Flows"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#InPackets"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#OutPackets"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#InBytes"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#OutBytes"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 17,
+        "w": 24,
+        "x": 0,
+        "y": 8
+      },
+      "id": 3,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Transport"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:411",
+              "fake": true,
+              "field": "i_dst4_addr",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "5",
+                "size": "50"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:412",
+              "fake": true,
+              "field": "i_src4_addr",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "5",
+                "size": "50"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:414",
+              "fake": true,
+              "field": "i_in_src_mac",
+              "id": "13",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "5",
+                "size": "3"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:510",
+              "fake": true,
+              "field": "i_src_port",
+              "id": "17",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "5",
+                "size": "50"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:517",
+              "fake": true,
+              "field": "i_dst_port",
+              "id": "18",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "5",
+                "size": "50"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:624",
+              "fake": true,
+              "field": "i_proto",
+              "id": "19",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "5",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:415",
+              "fake": true,
+              "field": "i_out_dst_mac",
+              "id": "14",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "5",
+                "size": "3"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:401",
+              "field": "in_packets",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:402",
+              "field": "in_bytes",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:403",
+              "field": "out_packets",
+              "id": "12",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:404",
+              "field": "out_bytes",
+              "id": "15",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:405",
+              "field": "select field",
+              "id": "16",
+              "type": "count"
+            }
+          ],
+          "query": "i_dst4_addr:$destIp AND i_src4_addr:$srcIp AND i_input_snmp:$inputInt AND i_ip4_router:$deviceIp AND i_output_snmp:$outputInt AND (i_proto:1 OR (i_src_port:$srcPort AND i_dst_port:$dstPort))",
+          "refId": "A",
+          "timeField": "d_first"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Flows by Data Volume",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "Count": 11,
+              "Sum in_bytes": 8,
+              "Sum in_packets": 7,
+              "Sum out_bytes": 10,
+              "Sum out_packets": 9,
+              "i_dst4_addr": 3,
+              "i_dst_port": 5,
+              "i_in_src_mac": 1,
+              "i_out_dst_mac": 4,
+              "i_proto": 6,
+              "i_src4_addr": 0,
+              "i_src_port": 2
+            },
+            "renameByName": {
+              "Count": "#Flows",
+              "Sum in_bytes": "#InBytes",
+              "Sum in_packets": "#InPackets",
+              "Sum out_bytes": "#OutBytes",
+              "Sum out_packets": "#OutPackets",
+              "i_direction": "Direction",
+              "i_dst4_addr": "IP2",
+              "i_dst_port": "Port2",
+              "i_in_src_mac": "MAC1",
+              "i_input_snmp": "#InInterfaceId",
+              "i_ip4_router": "DeviceIp",
+              "i_out_dst_mac": "MAC2",
+              "i_output_snmp": "#OutInterfaceId",
+              "i_proto": "Transport",
+              "i_src4_addr": "IP1",
+              "i_src_port": "Port1",
+              "input_snmp": "Interface",
+              "output_snmp": "#OutInterface",
+              "stringFormatInputSnmp": "#InInterface",
+              "stringFormatOutputSnmp": "#OutInterface"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "",
+        "current": {
+          "selected": false,
+          "text": "192.168.1.207",
+          "value": "192.168.1.207"
+        },
+        "datasource": "TD-netflow",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_ip4_router\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": false,
+        "label": "DeviceIP",
+        "multi": false,
+        "name": "deviceIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_ip4_router\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-netflow",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_input_snmp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "InputInt",
+        "multi": false,
+        "name": "inputInt",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_input_snmp\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-netflow",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_output_snmp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "OutputInt",
+        "multi": false,
+        "name": "outputInt",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_output_snmp\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-netflow",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_src4_addr\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "IP1",
+        "multi": false,
+        "name": "srcIp",
+        "options": [
+          {
+            "selected": false,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "100.41.27.108",
+            "value": "100.41.27.108"
+          },
+          {
+            "selected": false,
+            "text": "100.41.27.110",
+            "value": "100.41.27.110"
+          },
+          {
+            "selected": false,
+            "text": "104.104.119.204",
+            "value": "104.104.119.204"
+          },
+          {
+            "selected": false,
+            "text": "104.208.16.88",
+            "value": "104.208.16.88"
+          },
+          {
+            "selected": false,
+            "text": "104.208.16.89",
+            "value": "104.208.16.89"
+          },
+          {
+            "selected": false,
+            "text": "104.208.16.94",
+            "value": "104.208.16.94"
+          },
+          {
+            "selected": false,
+            "text": "104.46.162.226",
+            "value": "104.46.162.226"
+          },
+          {
+            "selected": false,
+            "text": "104.91.97.237",
+            "value": "104.91.97.237"
+          },
+          {
+            "selected": false,
+            "text": "129.250.35.251",
+            "value": "129.250.35.251"
+          },
+          {
+            "selected": false,
+            "text": "13.104.177.1",
+            "value": "13.104.177.1"
+          },
+          {
+            "selected": false,
+            "text": "13.104.177.4",
+            "value": "13.104.177.4"
+          },
+          {
+            "selected": false,
+            "text": "13.107.21.200",
+            "value": "13.107.21.200"
+          },
+          {
+            "selected": false,
+            "text": "13.107.21.239",
+            "value": "13.107.21.239"
+          },
+          {
+            "selected": false,
+            "text": "13.107.5.88",
+            "value": "13.107.5.88"
+          },
+          {
+            "selected": false,
+            "text": "13.71.55.58",
+            "value": "13.71.55.58"
+          },
+          {
+            "selected": false,
+            "text": "13.85.16.224",
+            "value": "13.85.16.224"
+          },
+          {
+            "selected": false,
+            "text": "13.89.179.10",
+            "value": "13.89.179.10"
+          },
+          {
+            "selected": false,
+            "text": "13.89.179.12",
+            "value": "13.89.179.12"
+          },
+          {
+            "selected": false,
+            "text": "13.89.179.8",
+            "value": "13.89.179.8"
+          },
+          {
+            "selected": false,
+            "text": "13.91.129.128",
+            "value": "13.91.129.128"
+          },
+          {
+            "selected": false,
+            "text": "137.190.2.4",
+            "value": "137.190.2.4"
+          },
+          {
+            "selected": false,
+            "text": "140.222.10.32",
+            "value": "140.222.10.32"
+          },
+          {
+            "selected": false,
+            "text": "140.222.10.38",
+            "value": "140.222.10.38"
+          },
+          {
+            "selected": false,
+            "text": "140.222.3.67",
+            "value": "140.222.3.67"
+          },
+          {
+            "selected": false,
+            "text": "140.222.3.69",
+            "value": "140.222.3.69"
+          },
+          {
+            "selected": false,
+            "text": "142.250.176.196",
+            "value": "142.250.176.196"
+          },
+          {
+            "selected": false,
+            "text": "142.250.176.202",
+            "value": "142.250.176.202"
+          },
+          {
+            "selected": false,
+            "text": "142.250.64.106",
+            "value": "142.250.64.106"
+          },
+          {
+            "selected": false,
+            "text": "142.250.64.68",
+            "value": "142.250.64.68"
+          },
+          {
+            "selected": false,
+            "text": "142.250.65.170",
+            "value": "142.250.65.170"
+          },
+          {
+            "selected": false,
+            "text": "142.250.65.196",
+            "value": "142.250.65.196"
+          },
+          {
+            "selected": false,
+            "text": "142.250.65.202",
+            "value": "142.250.65.202"
+          },
+          {
+            "selected": false,
+            "text": "142.250.65.227",
+            "value": "142.250.65.227"
+          },
+          {
+            "selected": false,
+            "text": "142.250.65.228",
+            "value": "142.250.65.228"
+          },
+          {
+            "selected": false,
+            "text": "142.250.72.100",
+            "value": "142.250.72.100"
+          },
+          {
+            "selected": false,
+            "text": "142.250.72.106",
+            "value": "142.250.72.106"
+          },
+          {
+            "selected": false,
+            "text": "142.250.72.99",
+            "value": "142.250.72.99"
+          },
+          {
+            "selected": false,
+            "text": "142.250.80.100",
+            "value": "142.250.80.100"
+          },
+          {
+            "selected": false,
+            "text": "142.250.80.106",
+            "value": "142.250.80.106"
+          },
+          {
+            "selected": false,
+            "text": "142.250.80.3",
+            "value": "142.250.80.3"
+          },
+          {
+            "selected": false,
+            "text": "142.250.80.35",
+            "value": "142.250.80.35"
+          },
+          {
+            "selected": false,
+            "text": "142.250.80.36",
+            "value": "142.250.80.36"
+          },
+          {
+            "selected": false,
+            "text": "142.250.80.4",
+            "value": "142.250.80.4"
+          },
+          {
+            "selected": false,
+            "text": "142.250.80.68",
+            "value": "142.250.80.68"
+          },
+          {
+            "selected": false,
+            "text": "142.250.80.99",
+            "value": "142.250.80.99"
+          },
+          {
+            "selected": false,
+            "text": "142.251.32.100",
+            "value": "142.251.32.100"
+          },
+          {
+            "selected": false,
+            "text": "142.251.32.106",
+            "value": "142.251.32.106"
+          },
+          {
+            "selected": false,
+            "text": "142.251.32.99",
+            "value": "142.251.32.99"
+          },
+          {
+            "selected": false,
+            "text": "142.251.35.164",
+            "value": "142.251.35.164"
+          },
+          {
+            "selected": false,
+            "text": "142.251.40.100",
+            "value": "142.251.40.100"
+          },
+          {
+            "selected": false,
+            "text": "142.251.40.138",
+            "value": "142.251.40.138"
+          },
+          {
+            "selected": false,
+            "text": "142.251.40.164",
+            "value": "142.251.40.164"
+          },
+          {
+            "selected": false,
+            "text": "142.251.40.202",
+            "value": "142.251.40.202"
+          },
+          {
+            "selected": false,
+            "text": "142.251.40.228",
+            "value": "142.251.40.228"
+          },
+          {
+            "selected": false,
+            "text": "142.251.40.238",
+            "value": "142.251.40.238"
+          },
+          {
+            "selected": false,
+            "text": "142.251.41.10",
+            "value": "142.251.41.10"
+          },
+          {
+            "selected": false,
+            "text": "142.251.41.4",
+            "value": "142.251.41.4"
+          },
+          {
+            "selected": false,
+            "text": "147.182.226.62",
+            "value": "147.182.226.62"
+          },
+          {
+            "selected": false,
+            "text": "169.254.169.254",
+            "value": "169.254.169.254"
+          },
+          {
+            "selected": false,
+            "text": "172.217.165.131",
+            "value": "172.217.165.131"
+          },
+          {
+            "selected": false,
+            "text": "172.217.165.132",
+            "value": "172.217.165.132"
+          },
+          {
+            "selected": false,
+            "text": "173.223.152.251",
+            "value": "173.223.152.251"
+          },
+          {
+            "selected": false,
+            "text": "18.161.21.47",
+            "value": "18.161.21.47"
+          },
+          {
+            "selected": false,
+            "text": "18.161.21.51",
+            "value": "18.161.21.51"
+          },
+          {
+            "selected": false,
+            "text": "18.161.21.60",
+            "value": "18.161.21.60"
+          },
+          {
+            "selected": false,
+            "text": "18.161.21.8",
+            "value": "18.161.21.8"
+          },
+          {
+            "selected": false,
+            "text": "184.25.58.82",
+            "value": "184.25.58.82"
+          },
+          {
+            "selected": false,
+            "text": "184.31.203.241",
+            "value": "184.31.203.241"
+          },
+          {
+            "selected": false,
+            "text": "184.31.3.90",
+            "value": "184.31.3.90"
+          },
+          {
+            "selected": false,
+            "text": "185.125.188.55",
+            "value": "185.125.188.55"
+          },
+          {
+            "selected": false,
+            "text": "185.125.188.58",
+            "value": "185.125.188.58"
+          },
+          {
+            "selected": false,
+            "text": "185.125.188.59",
+            "value": "185.125.188.59"
+          },
+          {
+            "selected": false,
+            "text": "185.199.108.133",
+            "value": "185.199.108.133"
+          },
+          {
+            "selected": false,
+            "text": "185.199.109.133",
+            "value": "185.199.109.133"
+          },
+          {
+            "selected": false,
+            "text": "185.199.110.133",
+            "value": "185.199.110.133"
+          },
+          {
+            "selected": false,
+            "text": "185.199.111.133",
+            "value": "185.199.111.133"
+          },
+          {
+            "selected": false,
+            "text": "192.168.0.118",
+            "value": "192.168.0.118"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.1",
+            "value": "192.168.1.1"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.100",
+            "value": "192.168.1.100"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.101",
+            "value": "192.168.1.101"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.102",
+            "value": "192.168.1.102"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.103",
+            "value": "192.168.1.103"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.104",
+            "value": "192.168.1.104"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.105",
+            "value": "192.168.1.105"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.106",
+            "value": "192.168.1.106"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.107",
+            "value": "192.168.1.107"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.108",
+            "value": "192.168.1.108"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.109",
+            "value": "192.168.1.109"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.110",
+            "value": "192.168.1.110"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.111",
+            "value": "192.168.1.111"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.112",
+            "value": "192.168.1.112"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.113",
+            "value": "192.168.1.113"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.114",
+            "value": "192.168.1.114"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.115",
+            "value": "192.168.1.115"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.116",
+            "value": "192.168.1.116"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.117",
+            "value": "192.168.1.117"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.118",
+            "value": "192.168.1.118"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.119",
+            "value": "192.168.1.119"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.120",
+            "value": "192.168.1.120"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.121",
+            "value": "192.168.1.121"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.122",
+            "value": "192.168.1.122"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.123",
+            "value": "192.168.1.123"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.124",
+            "value": "192.168.1.124"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.125",
+            "value": "192.168.1.125"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.126",
+            "value": "192.168.1.126"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.127",
+            "value": "192.168.1.127"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.128",
+            "value": "192.168.1.128"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.129",
+            "value": "192.168.1.129"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.130",
+            "value": "192.168.1.130"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.131",
+            "value": "192.168.1.131"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.132",
+            "value": "192.168.1.132"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.133",
+            "value": "192.168.1.133"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.134",
+            "value": "192.168.1.134"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.135",
+            "value": "192.168.1.135"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.136",
+            "value": "192.168.1.136"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.137",
+            "value": "192.168.1.137"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.138",
+            "value": "192.168.1.138"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.139",
+            "value": "192.168.1.139"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.140",
+            "value": "192.168.1.140"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.141",
+            "value": "192.168.1.141"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.142",
+            "value": "192.168.1.142"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.143",
+            "value": "192.168.1.143"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.144",
+            "value": "192.168.1.144"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.145",
+            "value": "192.168.1.145"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.146",
+            "value": "192.168.1.146"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.147",
+            "value": "192.168.1.147"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.148",
+            "value": "192.168.1.148"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.149",
+            "value": "192.168.1.149"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.15",
+            "value": "192.168.1.15"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.150",
+            "value": "192.168.1.150"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.153",
+            "value": "192.168.1.153"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.154",
+            "value": "192.168.1.154"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.155",
+            "value": "192.168.1.155"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.156",
+            "value": "192.168.1.156"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.157",
+            "value": "192.168.1.157"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.158",
+            "value": "192.168.1.158"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.159",
+            "value": "192.168.1.159"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.161",
+            "value": "192.168.1.161"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.162",
+            "value": "192.168.1.162"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.163",
+            "value": "192.168.1.163"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.164",
+            "value": "192.168.1.164"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.165",
+            "value": "192.168.1.165"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.166",
+            "value": "192.168.1.166"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.167",
+            "value": "192.168.1.167"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.168",
+            "value": "192.168.1.168"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.169",
+            "value": "192.168.1.169"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.170",
+            "value": "192.168.1.170"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.171",
+            "value": "192.168.1.171"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.172",
+            "value": "192.168.1.172"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.173",
+            "value": "192.168.1.173"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.174",
+            "value": "192.168.1.174"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.175",
+            "value": "192.168.1.175"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.176",
+            "value": "192.168.1.176"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.177",
+            "value": "192.168.1.177"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.178",
+            "value": "192.168.1.178"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.179",
+            "value": "192.168.1.179"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.180",
+            "value": "192.168.1.180"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.181",
+            "value": "192.168.1.181"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.182",
+            "value": "192.168.1.182"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.183",
+            "value": "192.168.1.183"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.184",
+            "value": "192.168.1.184"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.185",
+            "value": "192.168.1.185"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.186",
+            "value": "192.168.1.186"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.187",
+            "value": "192.168.1.187"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.188",
+            "value": "192.168.1.188"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.189",
+            "value": "192.168.1.189"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.190",
+            "value": "192.168.1.190"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.191",
+            "value": "192.168.1.191"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.192",
+            "value": "192.168.1.192"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.193",
+            "value": "192.168.1.193"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.194",
+            "value": "192.168.1.194"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.195",
+            "value": "192.168.1.195"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.197",
+            "value": "192.168.1.197"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.198",
+            "value": "192.168.1.198"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.2",
+            "value": "192.168.1.2"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.200",
+            "value": "192.168.1.200"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.202",
+            "value": "192.168.1.202"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.206",
+            "value": "192.168.1.206"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.207",
+            "value": "192.168.1.207"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.210",
+            "value": "192.168.1.210"
+          },
+          {
+            "selected": true,
+            "text": "192.168.1.218",
+            "value": "192.168.1.218"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.221",
+            "value": "192.168.1.221"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.222",
+            "value": "192.168.1.222"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.225",
+            "value": "192.168.1.225"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.227",
+            "value": "192.168.1.227"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.245",
+            "value": "192.168.1.245"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.250",
+            "value": "192.168.1.250"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.251",
+            "value": "192.168.1.251"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.252",
+            "value": "192.168.1.252"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.254",
+            "value": "192.168.1.254"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.255",
+            "value": "192.168.1.255"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.3",
+            "value": "192.168.1.3"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.34",
+            "value": "192.168.1.34"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.36",
+            "value": "192.168.1.36"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.37",
+            "value": "192.168.1.37"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.38",
+            "value": "192.168.1.38"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.39",
+            "value": "192.168.1.39"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.4",
+            "value": "192.168.1.4"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.40",
+            "value": "192.168.1.40"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.41",
+            "value": "192.168.1.41"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.42",
+            "value": "192.168.1.42"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.43",
+            "value": "192.168.1.43"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.44",
+            "value": "192.168.1.44"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.45",
+            "value": "192.168.1.45"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.46",
+            "value": "192.168.1.46"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.47",
+            "value": "192.168.1.47"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.48",
+            "value": "192.168.1.48"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.49",
+            "value": "192.168.1.49"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.50",
+            "value": "192.168.1.50"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.51",
+            "value": "192.168.1.51"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.52",
+            "value": "192.168.1.52"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.53",
+            "value": "192.168.1.53"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.54",
+            "value": "192.168.1.54"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.55",
+            "value": "192.168.1.55"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.56",
+            "value": "192.168.1.56"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.57",
+            "value": "192.168.1.57"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.58",
+            "value": "192.168.1.58"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.59",
+            "value": "192.168.1.59"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.60",
+            "value": "192.168.1.60"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.61",
+            "value": "192.168.1.61"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.62",
+            "value": "192.168.1.62"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.63",
+            "value": "192.168.1.63"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.64",
+            "value": "192.168.1.64"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.65",
+            "value": "192.168.1.65"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.66",
+            "value": "192.168.1.66"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.67",
+            "value": "192.168.1.67"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.68",
+            "value": "192.168.1.68"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.69",
+            "value": "192.168.1.69"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.7",
+            "value": "192.168.1.7"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.70",
+            "value": "192.168.1.70"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.71",
+            "value": "192.168.1.71"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.72",
+            "value": "192.168.1.72"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.73",
+            "value": "192.168.1.73"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.74",
+            "value": "192.168.1.74"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.75",
+            "value": "192.168.1.75"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.76",
+            "value": "192.168.1.76"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.77",
+            "value": "192.168.1.77"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.78",
+            "value": "192.168.1.78"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.79",
+            "value": "192.168.1.79"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.8",
+            "value": "192.168.1.8"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.80",
+            "value": "192.168.1.80"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.81",
+            "value": "192.168.1.81"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.82",
+            "value": "192.168.1.82"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.83",
+            "value": "192.168.1.83"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.84",
+            "value": "192.168.1.84"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.85",
+            "value": "192.168.1.85"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.86",
+            "value": "192.168.1.86"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.87",
+            "value": "192.168.1.87"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.88",
+            "value": "192.168.1.88"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.89",
+            "value": "192.168.1.89"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.9",
+            "value": "192.168.1.9"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.90",
+            "value": "192.168.1.90"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.91",
+            "value": "192.168.1.91"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.92",
+            "value": "192.168.1.92"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.93",
+            "value": "192.168.1.93"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.94",
+            "value": "192.168.1.94"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.95",
+            "value": "192.168.1.95"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.96",
+            "value": "192.168.1.96"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.97",
+            "value": "192.168.1.97"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.98",
+            "value": "192.168.1.98"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.99",
+            "value": "192.168.1.99"
+          },
+          {
+            "selected": false,
+            "text": "192.229.211.108",
+            "value": "192.229.211.108"
+          },
+          {
+            "selected": false,
+            "text": "20.106.160.95",
+            "value": "20.106.160.95"
+          },
+          {
+            "selected": false,
+            "text": "20.106.86.13",
+            "value": "20.106.86.13"
+          },
+          {
+            "selected": false,
+            "text": "20.118.138.130",
+            "value": "20.118.138.130"
+          },
+          {
+            "selected": false,
+            "text": "20.166.2.191",
+            "value": "20.166.2.191"
+          },
+          {
+            "selected": false,
+            "text": "20.189.173.10",
+            "value": "20.189.173.10"
+          },
+          {
+            "selected": false,
+            "text": "20.189.173.12",
+            "value": "20.189.173.12"
+          },
+          {
+            "selected": false,
+            "text": "20.189.173.13",
+            "value": "20.189.173.13"
+          },
+          {
+            "selected": false,
+            "text": "20.189.173.14",
+            "value": "20.189.173.14"
+          },
+          {
+            "selected": false,
+            "text": "20.189.173.15",
+            "value": "20.189.173.15"
+          },
+          {
+            "selected": false,
+            "text": "20.189.173.2",
+            "value": "20.189.173.2"
+          },
+          {
+            "selected": false,
+            "text": "20.189.173.20",
+            "value": "20.189.173.20"
+          },
+          {
+            "selected": false,
+            "text": "20.189.173.21",
+            "value": "20.189.173.21"
+          },
+          {
+            "selected": false,
+            "text": "20.189.173.22",
+            "value": "20.189.173.22"
+          },
+          {
+            "selected": false,
+            "text": "20.189.173.4",
+            "value": "20.189.173.4"
+          },
+          {
+            "selected": false,
+            "text": "20.189.173.5",
+            "value": "20.189.173.5"
+          },
+          {
+            "selected": false,
+            "text": "20.25.241.18",
+            "value": "20.25.241.18"
+          },
+          {
+            "selected": false,
+            "text": "20.42.128.98",
+            "value": "20.42.128.98"
+          },
+          {
+            "selected": false,
+            "text": "20.42.65.84",
+            "value": "20.42.65.84"
+          },
+          {
+            "selected": false,
+            "text": "20.42.65.88",
+            "value": "20.42.65.88"
+          },
+          {
+            "selected": false,
+            "text": "20.42.65.90",
+            "value": "20.42.65.90"
+          },
+          {
+            "selected": false,
+            "text": "20.42.65.92",
+            "value": "20.42.65.92"
+          },
+          {
+            "selected": false,
+            "text": "20.42.73.24",
+            "value": "20.42.73.24"
+          },
+          {
+            "selected": false,
+            "text": "20.42.73.25",
+            "value": "20.42.73.25"
+          },
+          {
+            "selected": false,
+            "text": "20.42.73.26",
+            "value": "20.42.73.26"
+          },
+          {
+            "selected": false,
+            "text": "20.42.73.27",
+            "value": "20.42.73.27"
+          },
+          {
+            "selected": false,
+            "text": "20.42.73.29",
+            "value": "20.42.73.29"
+          },
+          {
+            "selected": false,
+            "text": "20.44.10.122",
+            "value": "20.44.10.122"
+          },
+          {
+            "selected": false,
+            "text": "20.44.239.154",
+            "value": "20.44.239.154"
+          },
+          {
+            "selected": false,
+            "text": "20.50.201.200",
+            "value": "20.50.201.200"
+          },
+          {
+            "selected": false,
+            "text": "20.50.73.10",
+            "value": "20.50.73.10"
+          },
+          {
+            "selected": false,
+            "text": "20.60.229.1",
+            "value": "20.60.229.1"
+          },
+          {
+            "selected": false,
+            "text": "20.66.37.117",
+            "value": "20.66.37.117"
+          },
+          {
+            "selected": false,
+            "text": "204.148.176.14",
+            "value": "204.148.176.14"
+          },
+          {
+            "selected": false,
+            "text": "204.148.176.18",
+            "value": "204.148.176.18"
+          },
+          {
+            "selected": false,
+            "text": "204.148.176.2",
+            "value": "204.148.176.2"
+          },
+          {
+            "selected": false,
+            "text": "204.79.197.200",
+            "value": "204.79.197.200"
+          },
+          {
+            "selected": false,
+            "text": "208.91.0.89",
+            "value": "208.91.0.89"
+          },
+          {
+            "selected": false,
+            "text": "209.132.178.16",
+            "value": "209.132.178.16"
+          },
+          {
+            "selected": false,
+            "text": "209.197.3.8",
+            "value": "209.197.3.8"
+          },
+          {
+            "selected": false,
+            "text": "224.0.0.251",
+            "value": "224.0.0.251"
+          },
+          {
+            "selected": false,
+            "text": "224.0.0.252",
+            "value": "224.0.0.252"
+          },
+          {
+            "selected": false,
+            "text": "23.197.180.26",
+            "value": "23.197.180.26"
+          },
+          {
+            "selected": false,
+            "text": "23.33.240.34",
+            "value": "23.33.240.34"
+          },
+          {
+            "selected": false,
+            "text": "23.47.63.90",
+            "value": "23.47.63.90"
+          },
+          {
+            "selected": false,
+            "text": "23.66.65.26",
+            "value": "23.66.65.26"
+          },
+          {
+            "selected": false,
+            "text": "23.96.225.71",
+            "value": "23.96.225.71"
+          },
+          {
+            "selected": false,
+            "text": "239.255.255.250",
+            "value": "239.255.255.250"
+          },
+          {
+            "selected": false,
+            "text": "255.255.255.255",
+            "value": "255.255.255.255"
+          },
+          {
+            "selected": false,
+            "text": "34.104.35.123",
+            "value": "34.104.35.123"
+          },
+          {
+            "selected": false,
+            "text": "34.120.177.193",
+            "value": "34.120.177.193"
+          },
+          {
+            "selected": false,
+            "text": "34.195.230.12",
+            "value": "34.195.230.12"
+          },
+          {
+            "selected": false,
+            "text": "34.199.215.244",
+            "value": "34.199.215.244"
+          },
+          {
+            "selected": false,
+            "text": "34.208.249.133",
+            "value": "34.208.249.133"
+          },
+          {
+            "selected": false,
+            "text": "34.243.160.129",
+            "value": "34.243.160.129"
+          },
+          {
+            "selected": false,
+            "text": "34.27.245.120",
+            "value": "34.27.245.120"
+          },
+          {
+            "selected": false,
+            "text": "40.126.28.12",
+            "value": "40.126.28.12"
+          },
+          {
+            "selected": false,
+            "text": "40.126.28.18",
+            "value": "40.126.28.18"
+          },
+          {
+            "selected": false,
+            "text": "40.126.28.20",
+            "value": "40.126.28.20"
+          },
+          {
+            "selected": false,
+            "text": "40.126.28.21",
+            "value": "40.126.28.21"
+          },
+          {
+            "selected": false,
+            "text": "40.74.108.123",
+            "value": "40.74.108.123"
+          },
+          {
+            "selected": false,
+            "text": "40.79.141.152",
+            "value": "40.79.141.152"
+          },
+          {
+            "selected": false,
+            "text": "40.79.141.153",
+            "value": "40.79.141.153"
+          },
+          {
+            "selected": false,
+            "text": "40.79.150.121",
+            "value": "40.79.150.121"
+          },
+          {
+            "selected": false,
+            "text": "40.79.189.59",
+            "value": "40.79.189.59"
+          },
+          {
+            "selected": false,
+            "text": "51.104.15.252",
+            "value": "51.104.15.252"
+          },
+          {
+            "selected": false,
+            "text": "51.105.71.136",
+            "value": "51.105.71.136"
+          },
+          {
+            "selected": false,
+            "text": "51.11.168.232",
+            "value": "51.11.168.232"
+          },
+          {
+            "selected": false,
+            "text": "52.123.251.43",
+            "value": "52.123.251.43"
+          },
+          {
+            "selected": false,
+            "text": "52.137.106.217",
+            "value": "52.137.106.217"
+          },
+          {
+            "selected": false,
+            "text": "52.140.118.28",
+            "value": "52.140.118.28"
+          },
+          {
+            "selected": false,
+            "text": "52.147.223.103",
+            "value": "52.147.223.103"
+          },
+          {
+            "selected": false,
+            "text": "52.159.127.243",
+            "value": "52.159.127.243"
+          },
+          {
+            "selected": false,
+            "text": "52.167.17.97",
+            "value": "52.167.17.97"
+          },
+          {
+            "selected": false,
+            "text": "52.168.112.66",
+            "value": "52.168.112.66"
+          },
+          {
+            "selected": false,
+            "text": "52.168.117.169",
+            "value": "52.168.117.169"
+          },
+          {
+            "selected": false,
+            "text": "52.168.117.170",
+            "value": "52.168.117.170"
+          },
+          {
+            "selected": false,
+            "text": "52.168.117.173",
+            "value": "52.168.117.173"
+          },
+          {
+            "selected": false,
+            "text": "52.179.219.14",
+            "value": "52.179.219.14"
+          },
+          {
+            "selected": false,
+            "text": "52.182.141.63",
+            "value": "52.182.141.63"
+          },
+          {
+            "selected": false,
+            "text": "52.182.143.208",
+            "value": "52.182.143.208"
+          },
+          {
+            "selected": false,
+            "text": "52.182.143.211",
+            "value": "52.182.143.211"
+          },
+          {
+            "selected": false,
+            "text": "52.182.143.212",
+            "value": "52.182.143.212"
+          },
+          {
+            "selected": false,
+            "text": "52.183.220.149",
+            "value": "52.183.220.149"
+          },
+          {
+            "selected": false,
+            "text": "52.184.217.37",
+            "value": "52.184.217.37"
+          },
+          {
+            "selected": false,
+            "text": "52.191.219.104",
+            "value": "52.191.219.104"
+          },
+          {
+            "selected": false,
+            "text": "54.156.34.152",
+            "value": "54.156.34.152"
+          },
+          {
+            "selected": false,
+            "text": "66.118.228.14",
+            "value": "66.118.228.14"
+          },
+          {
+            "selected": false,
+            "text": "67.27.114.126",
+            "value": "67.27.114.126"
+          },
+          {
+            "selected": false,
+            "text": "67.27.114.254",
+            "value": "67.27.114.254"
+          },
+          {
+            "selected": false,
+            "text": "67.27.115.126",
+            "value": "67.27.115.126"
+          },
+          {
+            "selected": false,
+            "text": "69.164.22.0",
+            "value": "69.164.22.0"
+          },
+          {
+            "selected": false,
+            "text": "69.164.22.128",
+            "value": "69.164.22.128"
+          },
+          {
+            "selected": false,
+            "text": "69.197.38.2",
+            "value": "69.197.38.2"
+          },
+          {
+            "selected": false,
+            "text": "72.21.81.200",
+            "value": "72.21.81.200"
+          },
+          {
+            "selected": false,
+            "text": "72.21.81.240",
+            "value": "72.21.81.240"
+          },
+          {
+            "selected": false,
+            "text": "72.29.220.221",
+            "value": "72.29.220.221"
+          },
+          {
+            "selected": false,
+            "text": "74.115.13.131",
+            "value": "74.115.13.131"
+          },
+          {
+            "selected": false,
+            "text": "74.6.168.72",
+            "value": "74.6.168.72"
+          },
+          {
+            "selected": false,
+            "text": "78.47.169.156",
+            "value": "78.47.169.156"
+          },
+          {
+            "selected": false,
+            "text": "8.240.4.126",
+            "value": "8.240.4.126"
+          },
+          {
+            "selected": false,
+            "text": "8.240.5.126",
+            "value": "8.240.5.126"
+          },
+          {
+            "selected": false,
+            "text": "8.253.150.254",
+            "value": "8.253.150.254"
+          },
+          {
+            "selected": false,
+            "text": "8.8.8.8",
+            "value": "8.8.8.8"
+          },
+          {
+            "selected": false,
+            "text": "91.189.91.157",
+            "value": "91.189.91.157"
+          },
+          {
+            "selected": false,
+            "text": "91.189.91.48",
+            "value": "91.189.91.48"
+          },
+          {
+            "selected": false,
+            "text": "93.184.215.201",
+            "value": "93.184.215.201"
+          }
+        ],
+        "query": "{\"find\": \"terms\", \"field\": \"i_src4_addr\", \"query\": \"\"}",
+        "refresh": 0,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-netflow",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_src_port\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Port1",
+        "multi": false,
+        "name": "srcPort",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_src_port\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-netflow",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_dst4_addr\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "IP2",
+        "multi": false,
+        "name": "destIp",
+        "options": [
+          {
+            "selected": false,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "0.0.0.0",
+            "value": "0.0.0.0"
+          },
+          {
+            "selected": false,
+            "text": "13.107.21.200",
+            "value": "13.107.21.200"
+          },
+          {
+            "selected": false,
+            "text": "168.61.215.74",
+            "value": "168.61.215.74"
+          },
+          {
+            "selected": false,
+            "text": "184.25.58.82",
+            "value": "184.25.58.82"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.1",
+            "value": "192.168.1.1"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.100",
+            "value": "192.168.1.100"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.101",
+            "value": "192.168.1.101"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.102",
+            "value": "192.168.1.102"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.103",
+            "value": "192.168.1.103"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.104",
+            "value": "192.168.1.104"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.105",
+            "value": "192.168.1.105"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.106",
+            "value": "192.168.1.106"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.107",
+            "value": "192.168.1.107"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.108",
+            "value": "192.168.1.108"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.109",
+            "value": "192.168.1.109"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.110",
+            "value": "192.168.1.110"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.111",
+            "value": "192.168.1.111"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.112",
+            "value": "192.168.1.112"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.113",
+            "value": "192.168.1.113"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.114",
+            "value": "192.168.1.114"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.115",
+            "value": "192.168.1.115"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.116",
+            "value": "192.168.1.116"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.117",
+            "value": "192.168.1.117"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.118",
+            "value": "192.168.1.118"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.119",
+            "value": "192.168.1.119"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.120",
+            "value": "192.168.1.120"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.121",
+            "value": "192.168.1.121"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.122",
+            "value": "192.168.1.122"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.123",
+            "value": "192.168.1.123"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.124",
+            "value": "192.168.1.124"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.125",
+            "value": "192.168.1.125"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.126",
+            "value": "192.168.1.126"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.127",
+            "value": "192.168.1.127"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.128",
+            "value": "192.168.1.128"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.129",
+            "value": "192.168.1.129"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.130",
+            "value": "192.168.1.130"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.131",
+            "value": "192.168.1.131"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.132",
+            "value": "192.168.1.132"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.133",
+            "value": "192.168.1.133"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.134",
+            "value": "192.168.1.134"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.135",
+            "value": "192.168.1.135"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.136",
+            "value": "192.168.1.136"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.137",
+            "value": "192.168.1.137"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.138",
+            "value": "192.168.1.138"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.139",
+            "value": "192.168.1.139"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.140",
+            "value": "192.168.1.140"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.141",
+            "value": "192.168.1.141"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.142",
+            "value": "192.168.1.142"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.143",
+            "value": "192.168.1.143"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.144",
+            "value": "192.168.1.144"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.145",
+            "value": "192.168.1.145"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.146",
+            "value": "192.168.1.146"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.147",
+            "value": "192.168.1.147"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.148",
+            "value": "192.168.1.148"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.149",
+            "value": "192.168.1.149"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.15",
+            "value": "192.168.1.15"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.150",
+            "value": "192.168.1.150"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.153",
+            "value": "192.168.1.153"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.154",
+            "value": "192.168.1.154"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.155",
+            "value": "192.168.1.155"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.156",
+            "value": "192.168.1.156"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.157",
+            "value": "192.168.1.157"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.158",
+            "value": "192.168.1.158"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.159",
+            "value": "192.168.1.159"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.161",
+            "value": "192.168.1.161"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.162",
+            "value": "192.168.1.162"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.163",
+            "value": "192.168.1.163"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.164",
+            "value": "192.168.1.164"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.165",
+            "value": "192.168.1.165"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.166",
+            "value": "192.168.1.166"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.167",
+            "value": "192.168.1.167"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.168",
+            "value": "192.168.1.168"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.169",
+            "value": "192.168.1.169"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.170",
+            "value": "192.168.1.170"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.171",
+            "value": "192.168.1.171"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.172",
+            "value": "192.168.1.172"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.173",
+            "value": "192.168.1.173"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.174",
+            "value": "192.168.1.174"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.175",
+            "value": "192.168.1.175"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.176",
+            "value": "192.168.1.176"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.177",
+            "value": "192.168.1.177"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.178",
+            "value": "192.168.1.178"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.179",
+            "value": "192.168.1.179"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.180",
+            "value": "192.168.1.180"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.181",
+            "value": "192.168.1.181"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.182",
+            "value": "192.168.1.182"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.183",
+            "value": "192.168.1.183"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.184",
+            "value": "192.168.1.184"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.185",
+            "value": "192.168.1.185"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.186",
+            "value": "192.168.1.186"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.187",
+            "value": "192.168.1.187"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.188",
+            "value": "192.168.1.188"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.189",
+            "value": "192.168.1.189"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.190",
+            "value": "192.168.1.190"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.191",
+            "value": "192.168.1.191"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.192",
+            "value": "192.168.1.192"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.193",
+            "value": "192.168.1.193"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.195",
+            "value": "192.168.1.195"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.198",
+            "value": "192.168.1.198"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.2",
+            "value": "192.168.1.2"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.202",
+            "value": "192.168.1.202"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.206",
+            "value": "192.168.1.206"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.207",
+            "value": "192.168.1.207"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.210",
+            "value": "192.168.1.210"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.218",
+            "value": "192.168.1.218"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.221",
+            "value": "192.168.1.221"
+          },
+          {
+            "selected": true,
+            "text": "192.168.1.222",
+            "value": "192.168.1.222"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.225",
+            "value": "192.168.1.225"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.227",
+            "value": "192.168.1.227"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.245",
+            "value": "192.168.1.245"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.251",
+            "value": "192.168.1.251"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.252",
+            "value": "192.168.1.252"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.254",
+            "value": "192.168.1.254"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.255",
+            "value": "192.168.1.255"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.3",
+            "value": "192.168.1.3"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.36",
+            "value": "192.168.1.36"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.37",
+            "value": "192.168.1.37"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.38",
+            "value": "192.168.1.38"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.39",
+            "value": "192.168.1.39"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.4",
+            "value": "192.168.1.4"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.40",
+            "value": "192.168.1.40"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.41",
+            "value": "192.168.1.41"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.42",
+            "value": "192.168.1.42"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.43",
+            "value": "192.168.1.43"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.44",
+            "value": "192.168.1.44"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.45",
+            "value": "192.168.1.45"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.46",
+            "value": "192.168.1.46"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.47",
+            "value": "192.168.1.47"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.48",
+            "value": "192.168.1.48"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.49",
+            "value": "192.168.1.49"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.50",
+            "value": "192.168.1.50"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.51",
+            "value": "192.168.1.51"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.52",
+            "value": "192.168.1.52"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.53",
+            "value": "192.168.1.53"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.54",
+            "value": "192.168.1.54"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.55",
+            "value": "192.168.1.55"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.56",
+            "value": "192.168.1.56"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.57",
+            "value": "192.168.1.57"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.58",
+            "value": "192.168.1.58"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.59",
+            "value": "192.168.1.59"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.60",
+            "value": "192.168.1.60"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.61",
+            "value": "192.168.1.61"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.62",
+            "value": "192.168.1.62"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.63",
+            "value": "192.168.1.63"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.64",
+            "value": "192.168.1.64"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.65",
+            "value": "192.168.1.65"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.66",
+            "value": "192.168.1.66"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.67",
+            "value": "192.168.1.67"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.68",
+            "value": "192.168.1.68"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.69",
+            "value": "192.168.1.69"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.7",
+            "value": "192.168.1.7"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.70",
+            "value": "192.168.1.70"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.71",
+            "value": "192.168.1.71"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.72",
+            "value": "192.168.1.72"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.73",
+            "value": "192.168.1.73"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.74",
+            "value": "192.168.1.74"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.75",
+            "value": "192.168.1.75"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.76",
+            "value": "192.168.1.76"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.77",
+            "value": "192.168.1.77"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.78",
+            "value": "192.168.1.78"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.79",
+            "value": "192.168.1.79"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.8",
+            "value": "192.168.1.8"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.80",
+            "value": "192.168.1.80"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.81",
+            "value": "192.168.1.81"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.82",
+            "value": "192.168.1.82"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.83",
+            "value": "192.168.1.83"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.84",
+            "value": "192.168.1.84"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.85",
+            "value": "192.168.1.85"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.86",
+            "value": "192.168.1.86"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.87",
+            "value": "192.168.1.87"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.88",
+            "value": "192.168.1.88"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.89",
+            "value": "192.168.1.89"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.9",
+            "value": "192.168.1.9"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.90",
+            "value": "192.168.1.90"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.91",
+            "value": "192.168.1.91"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.92",
+            "value": "192.168.1.92"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.93",
+            "value": "192.168.1.93"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.94",
+            "value": "192.168.1.94"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.95",
+            "value": "192.168.1.95"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.96",
+            "value": "192.168.1.96"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.97",
+            "value": "192.168.1.97"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.98",
+            "value": "192.168.1.98"
+          },
+          {
+            "selected": false,
+            "text": "192.168.1.99",
+            "value": "192.168.1.99"
+          },
+          {
+            "selected": false,
+            "text": "204.79.197.200",
+            "value": "204.79.197.200"
+          },
+          {
+            "selected": false,
+            "text": "208.54.35.163",
+            "value": "208.54.35.163"
+          },
+          {
+            "selected": false,
+            "text": "208.54.87.3",
+            "value": "208.54.87.3"
+          },
+          {
+            "selected": false,
+            "text": "209.197.3.8",
+            "value": "209.197.3.8"
+          },
+          {
+            "selected": false,
+            "text": "224.0.0.1",
+            "value": "224.0.0.1"
+          },
+          {
+            "selected": false,
+            "text": "224.0.0.22",
+            "value": "224.0.0.22"
+          },
+          {
+            "selected": false,
+            "text": "224.0.0.250",
+            "value": "224.0.0.250"
+          },
+          {
+            "selected": false,
+            "text": "224.0.0.251",
+            "value": "224.0.0.251"
+          },
+          {
+            "selected": false,
+            "text": "224.0.0.7",
+            "value": "224.0.0.7"
+          },
+          {
+            "selected": false,
+            "text": "239.255.255.250",
+            "value": "239.255.255.250"
+          },
+          {
+            "selected": false,
+            "text": "255.255.255.255",
+            "value": "255.255.255.255"
+          },
+          {
+            "selected": false,
+            "text": "69.164.22.0",
+            "value": "69.164.22.0"
+          },
+          {
+            "selected": false,
+            "text": "8.240.4.126",
+            "value": "8.240.4.126"
+          },
+          {
+            "selected": false,
+            "text": "8.240.4.254",
+            "value": "8.240.4.254"
+          },
+          {
+            "selected": false,
+            "text": "8.252.206.254",
+            "value": "8.252.206.254"
+          },
+          {
+            "selected": false,
+            "text": "8.253.47.249",
+            "value": "8.253.47.249"
+          }
+        ],
+        "query": "{\"find\": \"terms\", \"field\": \"i_dst4_addr\", \"query\": \"\"}",
+        "refresh": 0,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-netflow",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_dst_port\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Port2",
+        "multi": false,
+        "name": "dstPort",
+        "options": [
+          {
+            "selected": false,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "0",
+            "value": "0"
+          },
+          {
+            "selected": false,
+            "text": "qotd",
+            "value": "qotd"
+          },
+          {
+            "selected": false,
+            "text": "34",
+            "value": "34"
+          },
+          {
+            "selected": false,
+            "text": "bootpc",
+            "value": "bootpc"
+          },
+          {
+            "selected": false,
+            "text": "ntp",
+            "value": "ntp"
+          },
+          {
+            "selected": false,
+            "text": "netbios-ns",
+            "value": "netbios-ns"
+          },
+          {
+            "selected": false,
+            "text": "netbios-dgm",
+            "value": "netbios-dgm"
+          },
+          {
+            "selected": false,
+            "text": "ssdp",
+            "value": "ssdp"
+          },
+          {
+            "selected": false,
+            "text": "ipsec-nat-t",
+            "value": "ipsec-nat-t"
+          },
+          {
+            "selected": false,
+            "text": "5353",
+            "value": "5353"
+          },
+          {
+            "selected": false,
+            "text": "8001",
+            "value": "8001"
+          },
+          {
+            "selected": false,
+            "text": "10004",
+            "value": "10004"
+          },
+          {
+            "selected": false,
+            "text": "10101",
+            "value": "10101"
+          },
+          {
+            "selected": false,
+            "text": "24234",
+            "value": "24234"
+          },
+          {
+            "selected": false,
+            "text": "32768",
+            "value": "32768"
+          },
+          {
+            "selected": false,
+            "text": "32770",
+            "value": "32770"
+          },
+          {
+            "selected": false,
+            "text": "32772",
+            "value": "32772"
+          },
+          {
+            "selected": false,
+            "text": "32774",
+            "value": "32774"
+          },
+          {
+            "selected": false,
+            "text": "32775",
+            "value": "32775"
+          },
+          {
+            "selected": false,
+            "text": "32776",
+            "value": "32776"
+          },
+          {
+            "selected": false,
+            "text": "32777",
+            "value": "32777"
+          },
+          {
+            "selected": false,
+            "text": "32778",
+            "value": "32778"
+          },
+          {
+            "selected": false,
+            "text": "32779",
+            "value": "32779"
+          },
+          {
+            "selected": false,
+            "text": "32780",
+            "value": "32780"
+          },
+          {
+            "selected": false,
+            "text": "32781",
+            "value": "32781"
+          },
+          {
+            "selected": false,
+            "text": "32782",
+            "value": "32782"
+          },
+          {
+            "selected": false,
+            "text": "32783",
+            "value": "32783"
+          },
+          {
+            "selected": false,
+            "text": "32784",
+            "value": "32784"
+          },
+          {
+            "selected": false,
+            "text": "32786",
+            "value": "32786"
+          },
+          {
+            "selected": false,
+            "text": "32788",
+            "value": "32788"
+          },
+          {
+            "selected": false,
+            "text": "32789",
+            "value": "32789"
+          },
+          {
+            "selected": false,
+            "text": "32790",
+            "value": "32790"
+          },
+          {
+            "selected": false,
+            "text": "32792",
+            "value": "32792"
+          },
+          {
+            "selected": false,
+            "text": "32793",
+            "value": "32793"
+          },
+          {
+            "selected": false,
+            "text": "32794",
+            "value": "32794"
+          },
+          {
+            "selected": false,
+            "text": "32795",
+            "value": "32795"
+          },
+          {
+            "selected": false,
+            "text": "32796",
+            "value": "32796"
+          },
+          {
+            "selected": false,
+            "text": "32797",
+            "value": "32797"
+          },
+          {
+            "selected": false,
+            "text": "32798",
+            "value": "32798"
+          },
+          {
+            "selected": false,
+            "text": "32799",
+            "value": "32799"
+          },
+          {
+            "selected": false,
+            "text": "32800",
+            "value": "32800"
+          },
+          {
+            "selected": false,
+            "text": "32802",
+            "value": "32802"
+          },
+          {
+            "selected": false,
+            "text": "32803",
+            "value": "32803"
+          },
+          {
+            "selected": false,
+            "text": "32804",
+            "value": "32804"
+          },
+          {
+            "selected": false,
+            "text": "32805",
+            "value": "32805"
+          },
+          {
+            "selected": false,
+            "text": "32806",
+            "value": "32806"
+          },
+          {
+            "selected": false,
+            "text": "32808",
+            "value": "32808"
+          },
+          {
+            "selected": false,
+            "text": "32810",
+            "value": "32810"
+          },
+          {
+            "selected": false,
+            "text": "32811",
+            "value": "32811"
+          },
+          {
+            "selected": false,
+            "text": "32812",
+            "value": "32812"
+          },
+          {
+            "selected": false,
+            "text": "32814",
+            "value": "32814"
+          },
+          {
+            "selected": false,
+            "text": "32815",
+            "value": "32815"
+          },
+          {
+            "selected": false,
+            "text": "32816",
+            "value": "32816"
+          },
+          {
+            "selected": false,
+            "text": "32818",
+            "value": "32818"
+          },
+          {
+            "selected": false,
+            "text": "32820",
+            "value": "32820"
+          },
+          {
+            "selected": false,
+            "text": "32821",
+            "value": "32821"
+          },
+          {
+            "selected": false,
+            "text": "32822",
+            "value": "32822"
+          },
+          {
+            "selected": false,
+            "text": "32824",
+            "value": "32824"
+          },
+          {
+            "selected": false,
+            "text": "32825",
+            "value": "32825"
+          },
+          {
+            "selected": false,
+            "text": "32826",
+            "value": "32826"
+          },
+          {
+            "selected": false,
+            "text": "32827",
+            "value": "32827"
+          },
+          {
+            "selected": false,
+            "text": "32828",
+            "value": "32828"
+          },
+          {
+            "selected": false,
+            "text": "32829",
+            "value": "32829"
+          },
+          {
+            "selected": false,
+            "text": "32830",
+            "value": "32830"
+          },
+          {
+            "selected": false,
+            "text": "32832",
+            "value": "32832"
+          },
+          {
+            "selected": false,
+            "text": "32834",
+            "value": "32834"
+          },
+          {
+            "selected": false,
+            "text": "32836",
+            "value": "32836"
+          },
+          {
+            "selected": false,
+            "text": "32837",
+            "value": "32837"
+          },
+          {
+            "selected": false,
+            "text": "32838",
+            "value": "32838"
+          },
+          {
+            "selected": false,
+            "text": "32839",
+            "value": "32839"
+          },
+          {
+            "selected": false,
+            "text": "32840",
+            "value": "32840"
+          },
+          {
+            "selected": false,
+            "text": "32842",
+            "value": "32842"
+          },
+          {
+            "selected": false,
+            "text": "32843",
+            "value": "32843"
+          },
+          {
+            "selected": false,
+            "text": "32844",
+            "value": "32844"
+          },
+          {
+            "selected": false,
+            "text": "32845",
+            "value": "32845"
+          },
+          {
+            "selected": false,
+            "text": "32846",
+            "value": "32846"
+          },
+          {
+            "selected": false,
+            "text": "32848",
+            "value": "32848"
+          },
+          {
+            "selected": false,
+            "text": "32849",
+            "value": "32849"
+          },
+          {
+            "selected": false,
+            "text": "32850",
+            "value": "32850"
+          },
+          {
+            "selected": false,
+            "text": "32852",
+            "value": "32852"
+          },
+          {
+            "selected": false,
+            "text": "32853",
+            "value": "32853"
+          },
+          {
+            "selected": false,
+            "text": "32854",
+            "value": "32854"
+          },
+          {
+            "selected": false,
+            "text": "32856",
+            "value": "32856"
+          },
+          {
+            "selected": false,
+            "text": "32857",
+            "value": "32857"
+          },
+          {
+            "selected": false,
+            "text": "32858",
+            "value": "32858"
+          },
+          {
+            "selected": false,
+            "text": "32859",
+            "value": "32859"
+          },
+          {
+            "selected": false,
+            "text": "32860",
+            "value": "32860"
+          },
+          {
+            "selected": false,
+            "text": "32861",
+            "value": "32861"
+          },
+          {
+            "selected": false,
+            "text": "32862",
+            "value": "32862"
+          },
+          {
+            "selected": false,
+            "text": "32863",
+            "value": "32863"
+          },
+          {
+            "selected": false,
+            "text": "32864",
+            "value": "32864"
+          },
+          {
+            "selected": false,
+            "text": "32866",
+            "value": "32866"
+          },
+          {
+            "selected": false,
+            "text": "32867",
+            "value": "32867"
+          },
+          {
+            "selected": false,
+            "text": "32868",
+            "value": "32868"
+          },
+          {
+            "selected": false,
+            "text": "32869",
+            "value": "32869"
+          },
+          {
+            "selected": false,
+            "text": "32870",
+            "value": "32870"
+          },
+          {
+            "selected": false,
+            "text": "32871",
+            "value": "32871"
+          },
+          {
+            "selected": false,
+            "text": "32872",
+            "value": "32872"
+          },
+          {
+            "selected": false,
+            "text": "32874",
+            "value": "32874"
+          },
+          {
+            "selected": false,
+            "text": "32875",
+            "value": "32875"
+          },
+          {
+            "selected": false,
+            "text": "32876",
+            "value": "32876"
+          },
+          {
+            "selected": false,
+            "text": "32877",
+            "value": "32877"
+          },
+          {
+            "selected": false,
+            "text": "32879",
+            "value": "32879"
+          },
+          {
+            "selected": false,
+            "text": "32880",
+            "value": "32880"
+          },
+          {
+            "selected": false,
+            "text": "32882",
+            "value": "32882"
+          },
+          {
+            "selected": false,
+            "text": "32884",
+            "value": "32884"
+          },
+          {
+            "selected": false,
+            "text": "32885",
+            "value": "32885"
+          },
+          {
+            "selected": false,
+            "text": "32886",
+            "value": "32886"
+          },
+          {
+            "selected": false,
+            "text": "32887",
+            "value": "32887"
+          },
+          {
+            "selected": false,
+            "text": "32888",
+            "value": "32888"
+          },
+          {
+            "selected": false,
+            "text": "32889",
+            "value": "32889"
+          },
+          {
+            "selected": false,
+            "text": "32890",
+            "value": "32890"
+          },
+          {
+            "selected": false,
+            "text": "32891",
+            "value": "32891"
+          },
+          {
+            "selected": false,
+            "text": "32892",
+            "value": "32892"
+          },
+          {
+            "selected": false,
+            "text": "32893",
+            "value": "32893"
+          },
+          {
+            "selected": false,
+            "text": "32894",
+            "value": "32894"
+          },
+          {
+            "selected": false,
+            "text": "32895",
+            "value": "32895"
+          },
+          {
+            "selected": false,
+            "text": "32896",
+            "value": "32896"
+          },
+          {
+            "selected": false,
+            "text": "32897",
+            "value": "32897"
+          },
+          {
+            "selected": false,
+            "text": "32898",
+            "value": "32898"
+          },
+          {
+            "selected": false,
+            "text": "32900",
+            "value": "32900"
+          },
+          {
+            "selected": false,
+            "text": "32902",
+            "value": "32902"
+          },
+          {
+            "selected": false,
+            "text": "32904",
+            "value": "32904"
+          },
+          {
+            "selected": false,
+            "text": "32906",
+            "value": "32906"
+          },
+          {
+            "selected": false,
+            "text": "32908",
+            "value": "32908"
+          },
+          {
+            "selected": false,
+            "text": "32909",
+            "value": "32909"
+          },
+          {
+            "selected": false,
+            "text": "32910",
+            "value": "32910"
+          },
+          {
+            "selected": false,
+            "text": "32912",
+            "value": "32912"
+          },
+          {
+            "selected": false,
+            "text": "32914",
+            "value": "32914"
+          },
+          {
+            "selected": false,
+            "text": "32915",
+            "value": "32915"
+          },
+          {
+            "selected": false,
+            "text": "32916",
+            "value": "32916"
+          },
+          {
+            "selected": false,
+            "text": "32918",
+            "value": "32918"
+          },
+          {
+            "selected": false,
+            "text": "32920",
+            "value": "32920"
+          },
+          {
+            "selected": false,
+            "text": "32921",
+            "value": "32921"
+          },
+          {
+            "selected": false,
+            "text": "32922",
+            "value": "32922"
+          },
+          {
+            "selected": false,
+            "text": "32923",
+            "value": "32923"
+          },
+          {
+            "selected": false,
+            "text": "32924",
+            "value": "32924"
+          },
+          {
+            "selected": false,
+            "text": "32926",
+            "value": "32926"
+          },
+          {
+            "selected": false,
+            "text": "32927",
+            "value": "32927"
+          },
+          {
+            "selected": false,
+            "text": "32928",
+            "value": "32928"
+          },
+          {
+            "selected": false,
+            "text": "32929",
+            "value": "32929"
+          },
+          {
+            "selected": false,
+            "text": "32930",
+            "value": "32930"
+          },
+          {
+            "selected": false,
+            "text": "32932",
+            "value": "32932"
+          },
+          {
+            "selected": false,
+            "text": "32933",
+            "value": "32933"
+          },
+          {
+            "selected": false,
+            "text": "32934",
+            "value": "32934"
+          },
+          {
+            "selected": false,
+            "text": "32936",
+            "value": "32936"
+          },
+          {
+            "selected": false,
+            "text": "32938",
+            "value": "32938"
+          },
+          {
+            "selected": false,
+            "text": "32939",
+            "value": "32939"
+          },
+          {
+            "selected": false,
+            "text": "32940",
+            "value": "32940"
+          },
+          {
+            "selected": false,
+            "text": "32942",
+            "value": "32942"
+          },
+          {
+            "selected": false,
+            "text": "32943",
+            "value": "32943"
+          },
+          {
+            "selected": false,
+            "text": "32944",
+            "value": "32944"
+          },
+          {
+            "selected": false,
+            "text": "32945",
+            "value": "32945"
+          },
+          {
+            "selected": false,
+            "text": "32948",
+            "value": "32948"
+          },
+          {
+            "selected": false,
+            "text": "32950",
+            "value": "32950"
+          },
+          {
+            "selected": false,
+            "text": "32951",
+            "value": "32951"
+          },
+          {
+            "selected": false,
+            "text": "32952",
+            "value": "32952"
+          },
+          {
+            "selected": false,
+            "text": "32954",
+            "value": "32954"
+          },
+          {
+            "selected": false,
+            "text": "32955",
+            "value": "32955"
+          },
+          {
+            "selected": false,
+            "text": "32956",
+            "value": "32956"
+          },
+          {
+            "selected": false,
+            "text": "32957",
+            "value": "32957"
+          },
+          {
+            "selected": false,
+            "text": "32958",
+            "value": "32958"
+          },
+          {
+            "selected": false,
+            "text": "32959",
+            "value": "32959"
+          },
+          {
+            "selected": false,
+            "text": "32960",
+            "value": "32960"
+          },
+          {
+            "selected": false,
+            "text": "32962",
+            "value": "32962"
+          },
+          {
+            "selected": false,
+            "text": "32963",
+            "value": "32963"
+          },
+          {
+            "selected": false,
+            "text": "32964",
+            "value": "32964"
+          },
+          {
+            "selected": false,
+            "text": "32966",
+            "value": "32966"
+          },
+          {
+            "selected": false,
+            "text": "32970",
+            "value": "32970"
+          },
+          {
+            "selected": false,
+            "text": "32972",
+            "value": "32972"
+          },
+          {
+            "selected": false,
+            "text": "32973",
+            "value": "32973"
+          },
+          {
+            "selected": false,
+            "text": "32974",
+            "value": "32974"
+          },
+          {
+            "selected": false,
+            "text": "32975",
+            "value": "32975"
+          },
+          {
+            "selected": false,
+            "text": "32976",
+            "value": "32976"
+          },
+          {
+            "selected": false,
+            "text": "32978",
+            "value": "32978"
+          },
+          {
+            "selected": false,
+            "text": "32980",
+            "value": "32980"
+          },
+          {
+            "selected": false,
+            "text": "32982",
+            "value": "32982"
+          },
+          {
+            "selected": false,
+            "text": "32984",
+            "value": "32984"
+          },
+          {
+            "selected": false,
+            "text": "32985",
+            "value": "32985"
+          },
+          {
+            "selected": false,
+            "text": "32986",
+            "value": "32986"
+          },
+          {
+            "selected": false,
+            "text": "32988",
+            "value": "32988"
+          },
+          {
+            "selected": false,
+            "text": "32990",
+            "value": "32990"
+          },
+          {
+            "selected": false,
+            "text": "32992",
+            "value": "32992"
+          },
+          {
+            "selected": false,
+            "text": "32994",
+            "value": "32994"
+          },
+          {
+            "selected": false,
+            "text": "32995",
+            "value": "32995"
+          },
+          {
+            "selected": false,
+            "text": "32996",
+            "value": "32996"
+          },
+          {
+            "selected": false,
+            "text": "32997",
+            "value": "32997"
+          },
+          {
+            "selected": false,
+            "text": "32998",
+            "value": "32998"
+          },
+          {
+            "selected": false,
+            "text": "32999",
+            "value": "32999"
+          },
+          {
+            "selected": false,
+            "text": "33000",
+            "value": "33000"
+          },
+          {
+            "selected": false,
+            "text": "33002",
+            "value": "33002"
+          },
+          {
+            "selected": false,
+            "text": "33004",
+            "value": "33004"
+          },
+          {
+            "selected": false,
+            "text": "33005",
+            "value": "33005"
+          },
+          {
+            "selected": false,
+            "text": "33006",
+            "value": "33006"
+          },
+          {
+            "selected": false,
+            "text": "33007",
+            "value": "33007"
+          },
+          {
+            "selected": false,
+            "text": "33008",
+            "value": "33008"
+          },
+          {
+            "selected": false,
+            "text": "33009",
+            "value": "33009"
+          },
+          {
+            "selected": false,
+            "text": "33010",
+            "value": "33010"
+          },
+          {
+            "selected": false,
+            "text": "33011",
+            "value": "33011"
+          },
+          {
+            "selected": false,
+            "text": "33012",
+            "value": "33012"
+          },
+          {
+            "selected": false,
+            "text": "33013",
+            "value": "33013"
+          },
+          {
+            "selected": false,
+            "text": "33014",
+            "value": "33014"
+          },
+          {
+            "selected": false,
+            "text": "33015",
+            "value": "33015"
+          },
+          {
+            "selected": false,
+            "text": "33016",
+            "value": "33016"
+          },
+          {
+            "selected": false,
+            "text": "33018",
+            "value": "33018"
+          },
+          {
+            "selected": false,
+            "text": "33020",
+            "value": "33020"
+          },
+          {
+            "selected": false,
+            "text": "33021",
+            "value": "33021"
+          },
+          {
+            "selected": false,
+            "text": "33022",
+            "value": "33022"
+          },
+          {
+            "selected": false,
+            "text": "33023",
+            "value": "33023"
+          },
+          {
+            "selected": false,
+            "text": "33024",
+            "value": "33024"
+          },
+          {
+            "selected": false,
+            "text": "33025",
+            "value": "33025"
+          },
+          {
+            "selected": false,
+            "text": "33026",
+            "value": "33026"
+          },
+          {
+            "selected": false,
+            "text": "33027",
+            "value": "33027"
+          },
+          {
+            "selected": false,
+            "text": "33028",
+            "value": "33028"
+          },
+          {
+            "selected": false,
+            "text": "33030",
+            "value": "33030"
+          },
+          {
+            "selected": false,
+            "text": "33032",
+            "value": "33032"
+          },
+          {
+            "selected": false,
+            "text": "33033",
+            "value": "33033"
+          },
+          {
+            "selected": false,
+            "text": "33034",
+            "value": "33034"
+          },
+          {
+            "selected": false,
+            "text": "33036",
+            "value": "33036"
+          },
+          {
+            "selected": false,
+            "text": "33037",
+            "value": "33037"
+          },
+          {
+            "selected": false,
+            "text": "33038",
+            "value": "33038"
+          },
+          {
+            "selected": false,
+            "text": "33039",
+            "value": "33039"
+          },
+          {
+            "selected": false,
+            "text": "33040",
+            "value": "33040"
+          },
+          {
+            "selected": false,
+            "text": "33041",
+            "value": "33041"
+          },
+          {
+            "selected": false,
+            "text": "33042",
+            "value": "33042"
+          },
+          {
+            "selected": false,
+            "text": "33043",
+            "value": "33043"
+          },
+          {
+            "selected": false,
+            "text": "33044",
+            "value": "33044"
+          },
+          {
+            "selected": false,
+            "text": "33046",
+            "value": "33046"
+          },
+          {
+            "selected": false,
+            "text": "33047",
+            "value": "33047"
+          },
+          {
+            "selected": false,
+            "text": "33048",
+            "value": "33048"
+          },
+          {
+            "selected": false,
+            "text": "33050",
+            "value": "33050"
+          },
+          {
+            "selected": false,
+            "text": "33052",
+            "value": "33052"
+          },
+          {
+            "selected": false,
+            "text": "33054",
+            "value": "33054"
+          },
+          {
+            "selected": false,
+            "text": "33055",
+            "value": "33055"
+          },
+          {
+            "selected": false,
+            "text": "33056",
+            "value": "33056"
+          },
+          {
+            "selected": false,
+            "text": "33057",
+            "value": "33057"
+          },
+          {
+            "selected": false,
+            "text": "33058",
+            "value": "33058"
+          },
+          {
+            "selected": false,
+            "text": "33060",
+            "value": "33060"
+          },
+          {
+            "selected": false,
+            "text": "33061",
+            "value": "33061"
+          },
+          {
+            "selected": false,
+            "text": "33062",
+            "value": "33062"
+          },
+          {
+            "selected": false,
+            "text": "33063",
+            "value": "33063"
+          },
+          {
+            "selected": false,
+            "text": "33064",
+            "value": "33064"
+          },
+          {
+            "selected": false,
+            "text": "33065",
+            "value": "33065"
+          },
+          {
+            "selected": false,
+            "text": "33066",
+            "value": "33066"
+          },
+          {
+            "selected": false,
+            "text": "33068",
+            "value": "33068"
+          },
+          {
+            "selected": false,
+            "text": "33070",
+            "value": "33070"
+          },
+          {
+            "selected": false,
+            "text": "33072",
+            "value": "33072"
+          },
+          {
+            "selected": false,
+            "text": "33073",
+            "value": "33073"
+          },
+          {
+            "selected": false,
+            "text": "33074",
+            "value": "33074"
+          },
+          {
+            "selected": false,
+            "text": "33076",
+            "value": "33076"
+          },
+          {
+            "selected": false,
+            "text": "33078",
+            "value": "33078"
+          },
+          {
+            "selected": false,
+            "text": "33079",
+            "value": "33079"
+          },
+          {
+            "selected": false,
+            "text": "33080",
+            "value": "33080"
+          },
+          {
+            "selected": false,
+            "text": "33082",
+            "value": "33082"
+          },
+          {
+            "selected": false,
+            "text": "33083",
+            "value": "33083"
+          },
+          {
+            "selected": false,
+            "text": "33084",
+            "value": "33084"
+          },
+          {
+            "selected": false,
+            "text": "33085",
+            "value": "33085"
+          },
+          {
+            "selected": false,
+            "text": "33086",
+            "value": "33086"
+          },
+          {
+            "selected": false,
+            "text": "33088",
+            "value": "33088"
+          },
+          {
+            "selected": false,
+            "text": "33090",
+            "value": "33090"
+          },
+          {
+            "selected": false,
+            "text": "33091",
+            "value": "33091"
+          },
+          {
+            "selected": false,
+            "text": "33092",
+            "value": "33092"
+          },
+          {
+            "selected": false,
+            "text": "33093",
+            "value": "33093"
+          },
+          {
+            "selected": false,
+            "text": "33094",
+            "value": "33094"
+          },
+          {
+            "selected": false,
+            "text": "33096",
+            "value": "33096"
+          },
+          {
+            "selected": false,
+            "text": "33098",
+            "value": "33098"
+          },
+          {
+            "selected": false,
+            "text": "33100",
+            "value": "33100"
+          },
+          {
+            "selected": false,
+            "text": "33102",
+            "value": "33102"
+          },
+          {
+            "selected": false,
+            "text": "33103",
+            "value": "33103"
+          },
+          {
+            "selected": false,
+            "text": "33104",
+            "value": "33104"
+          },
+          {
+            "selected": false,
+            "text": "33105",
+            "value": "33105"
+          },
+          {
+            "selected": false,
+            "text": "33106",
+            "value": "33106"
+          },
+          {
+            "selected": false,
+            "text": "33108",
+            "value": "33108"
+          },
+          {
+            "selected": false,
+            "text": "33109",
+            "value": "33109"
+          },
+          {
+            "selected": false,
+            "text": "33110",
+            "value": "33110"
+          },
+          {
+            "selected": false,
+            "text": "33112",
+            "value": "33112"
+          },
+          {
+            "selected": false,
+            "text": "33113",
+            "value": "33113"
+          },
+          {
+            "selected": false,
+            "text": "33114",
+            "value": "33114"
+          },
+          {
+            "selected": false,
+            "text": "33116",
+            "value": "33116"
+          },
+          {
+            "selected": false,
+            "text": "33118",
+            "value": "33118"
+          },
+          {
+            "selected": false,
+            "text": "33119",
+            "value": "33119"
+          },
+          {
+            "selected": false,
+            "text": "33120",
+            "value": "33120"
+          },
+          {
+            "selected": false,
+            "text": "33122",
+            "value": "33122"
+          },
+          {
+            "selected": false,
+            "text": "33124",
+            "value": "33124"
+          },
+          {
+            "selected": false,
+            "text": "33126",
+            "value": "33126"
+          },
+          {
+            "selected": false,
+            "text": "33128",
+            "value": "33128"
+          },
+          {
+            "selected": false,
+            "text": "33129",
+            "value": "33129"
+          },
+          {
+            "selected": false,
+            "text": "33130",
+            "value": "33130"
+          },
+          {
+            "selected": false,
+            "text": "33132",
+            "value": "33132"
+          },
+          {
+            "selected": false,
+            "text": "33133",
+            "value": "33133"
+          },
+          {
+            "selected": false,
+            "text": "33134",
+            "value": "33134"
+          },
+          {
+            "selected": false,
+            "text": "33136",
+            "value": "33136"
+          },
+          {
+            "selected": false,
+            "text": "33137",
+            "value": "33137"
+          },
+          {
+            "selected": false,
+            "text": "33138",
+            "value": "33138"
+          },
+          {
+            "selected": false,
+            "text": "33140",
+            "value": "33140"
+          },
+          {
+            "selected": false,
+            "text": "33141",
+            "value": "33141"
+          },
+          {
+            "selected": false,
+            "text": "33142",
+            "value": "33142"
+          },
+          {
+            "selected": false,
+            "text": "33143",
+            "value": "33143"
+          },
+          {
+            "selected": false,
+            "text": "33144",
+            "value": "33144"
+          },
+          {
+            "selected": false,
+            "text": "33145",
+            "value": "33145"
+          },
+          {
+            "selected": false,
+            "text": "33146",
+            "value": "33146"
+          },
+          {
+            "selected": false,
+            "text": "33148",
+            "value": "33148"
+          },
+          {
+            "selected": false,
+            "text": "33150",
+            "value": "33150"
+          },
+          {
+            "selected": false,
+            "text": "33152",
+            "value": "33152"
+          },
+          {
+            "selected": false,
+            "text": "33154",
+            "value": "33154"
+          },
+          {
+            "selected": false,
+            "text": "33156",
+            "value": "33156"
+          },
+          {
+            "selected": false,
+            "text": "33158",
+            "value": "33158"
+          },
+          {
+            "selected": false,
+            "text": "33160",
+            "value": "33160"
+          },
+          {
+            "selected": false,
+            "text": "33161",
+            "value": "33161"
+          },
+          {
+            "selected": false,
+            "text": "33162",
+            "value": "33162"
+          },
+          {
+            "selected": false,
+            "text": "33164",
+            "value": "33164"
+          },
+          {
+            "selected": false,
+            "text": "33166",
+            "value": "33166"
+          },
+          {
+            "selected": false,
+            "text": "33167",
+            "value": "33167"
+          },
+          {
+            "selected": false,
+            "text": "33168",
+            "value": "33168"
+          },
+          {
+            "selected": false,
+            "text": "33169",
+            "value": "33169"
+          },
+          {
+            "selected": false,
+            "text": "33170",
+            "value": "33170"
+          },
+          {
+            "selected": false,
+            "text": "33173",
+            "value": "33173"
+          },
+          {
+            "selected": false,
+            "text": "33174",
+            "value": "33174"
+          },
+          {
+            "selected": false,
+            "text": "33175",
+            "value": "33175"
+          },
+          {
+            "selected": false,
+            "text": "33176",
+            "value": "33176"
+          },
+          {
+            "selected": false,
+            "text": "33177",
+            "value": "33177"
+          },
+          {
+            "selected": false,
+            "text": "33178",
+            "value": "33178"
+          },
+          {
+            "selected": false,
+            "text": "33179",
+            "value": "33179"
+          },
+          {
+            "selected": false,
+            "text": "33180",
+            "value": "33180"
+          },
+          {
+            "selected": false,
+            "text": "33181",
+            "value": "33181"
+          },
+          {
+            "selected": false,
+            "text": "33182",
+            "value": "33182"
+          },
+          {
+            "selected": false,
+            "text": "33184",
+            "value": "33184"
+          },
+          {
+            "selected": false,
+            "text": "33186",
+            "value": "33186"
+          },
+          {
+            "selected": false,
+            "text": "33188",
+            "value": "33188"
+          },
+          {
+            "selected": false,
+            "text": "33190",
+            "value": "33190"
+          },
+          {
+            "selected": false,
+            "text": "33192",
+            "value": "33192"
+          },
+          {
+            "selected": false,
+            "text": "33193",
+            "value": "33193"
+          },
+          {
+            "selected": false,
+            "text": "33194",
+            "value": "33194"
+          },
+          {
+            "selected": false,
+            "text": "33196",
+            "value": "33196"
+          },
+          {
+            "selected": false,
+            "text": "33197",
+            "value": "33197"
+          },
+          {
+            "selected": false,
+            "text": "33198",
+            "value": "33198"
+          },
+          {
+            "selected": false,
+            "text": "33200",
+            "value": "33200"
+          },
+          {
+            "selected": false,
+            "text": "33201",
+            "value": "33201"
+          },
+          {
+            "selected": false,
+            "text": "33202",
+            "value": "33202"
+          },
+          {
+            "selected": false,
+            "text": "33204",
+            "value": "33204"
+          },
+          {
+            "selected": false,
+            "text": "33206",
+            "value": "33206"
+          },
+          {
+            "selected": false,
+            "text": "33208",
+            "value": "33208"
+          },
+          {
+            "selected": false,
+            "text": "33209",
+            "value": "33209"
+          },
+          {
+            "selected": false,
+            "text": "33210",
+            "value": "33210"
+          },
+          {
+            "selected": false,
+            "text": "33212",
+            "value": "33212"
+          },
+          {
+            "selected": false,
+            "text": "33214",
+            "value": "33214"
+          },
+          {
+            "selected": false,
+            "text": "33216",
+            "value": "33216"
+          },
+          {
+            "selected": false,
+            "text": "33218",
+            "value": "33218"
+          },
+          {
+            "selected": false,
+            "text": "33219",
+            "value": "33219"
+          },
+          {
+            "selected": false,
+            "text": "33220",
+            "value": "33220"
+          },
+          {
+            "selected": false,
+            "text": "33222",
+            "value": "33222"
+          },
+          {
+            "selected": false,
+            "text": "33224",
+            "value": "33224"
+          },
+          {
+            "selected": false,
+            "text": "33225",
+            "value": "33225"
+          },
+          {
+            "selected": false,
+            "text": "33226",
+            "value": "33226"
+          },
+          {
+            "selected": false,
+            "text": "33228",
+            "value": "33228"
+          },
+          {
+            "selected": false,
+            "text": "33230",
+            "value": "33230"
+          },
+          {
+            "selected": false,
+            "text": "33231",
+            "value": "33231"
+          },
+          {
+            "selected": false,
+            "text": "33232",
+            "value": "33232"
+          },
+          {
+            "selected": false,
+            "text": "33233",
+            "value": "33233"
+          },
+          {
+            "selected": false,
+            "text": "33234",
+            "value": "33234"
+          },
+          {
+            "selected": false,
+            "text": "33235",
+            "value": "33235"
+          },
+          {
+            "selected": false,
+            "text": "33236",
+            "value": "33236"
+          },
+          {
+            "selected": false,
+            "text": "33237",
+            "value": "33237"
+          },
+          {
+            "selected": false,
+            "text": "33238",
+            "value": "33238"
+          },
+          {
+            "selected": false,
+            "text": "33240",
+            "value": "33240"
+          },
+          {
+            "selected": false,
+            "text": "33242",
+            "value": "33242"
+          },
+          {
+            "selected": false,
+            "text": "33243",
+            "value": "33243"
+          },
+          {
+            "selected": false,
+            "text": "33244",
+            "value": "33244"
+          },
+          {
+            "selected": false,
+            "text": "33245",
+            "value": "33245"
+          },
+          {
+            "selected": false,
+            "text": "33246",
+            "value": "33246"
+          },
+          {
+            "selected": false,
+            "text": "33247",
+            "value": "33247"
+          },
+          {
+            "selected": false,
+            "text": "33248",
+            "value": "33248"
+          },
+          {
+            "selected": false,
+            "text": "33249",
+            "value": "33249"
+          },
+          {
+            "selected": false,
+            "text": "33250",
+            "value": "33250"
+          },
+          {
+            "selected": false,
+            "text": "33251",
+            "value": "33251"
+          },
+          {
+            "selected": false,
+            "text": "33252",
+            "value": "33252"
+          },
+          {
+            "selected": false,
+            "text": "33254",
+            "value": "33254"
+          },
+          {
+            "selected": false,
+            "text": "33256",
+            "value": "33256"
+          },
+          {
+            "selected": false,
+            "text": "33258",
+            "value": "33258"
+          },
+          {
+            "selected": false,
+            "text": "33260",
+            "value": "33260"
+          },
+          {
+            "selected": false,
+            "text": "33261",
+            "value": "33261"
+          },
+          {
+            "selected": false,
+            "text": "33262",
+            "value": "33262"
+          },
+          {
+            "selected": false,
+            "text": "33264",
+            "value": "33264"
+          },
+          {
+            "selected": false,
+            "text": "33265",
+            "value": "33265"
+          },
+          {
+            "selected": false,
+            "text": "33266",
+            "value": "33266"
+          },
+          {
+            "selected": false,
+            "text": "33268",
+            "value": "33268"
+          },
+          {
+            "selected": false,
+            "text": "33270",
+            "value": "33270"
+          },
+          {
+            "selected": false,
+            "text": "33271",
+            "value": "33271"
+          },
+          {
+            "selected": false,
+            "text": "33272",
+            "value": "33272"
+          },
+          {
+            "selected": false,
+            "text": "33273",
+            "value": "33273"
+          },
+          {
+            "selected": false,
+            "text": "33274",
+            "value": "33274"
+          },
+          {
+            "selected": false,
+            "text": "33275",
+            "value": "33275"
+          },
+          {
+            "selected": false,
+            "text": "33276",
+            "value": "33276"
+          },
+          {
+            "selected": false,
+            "text": "33277",
+            "value": "33277"
+          },
+          {
+            "selected": false,
+            "text": "33278",
+            "value": "33278"
+          },
+          {
+            "selected": false,
+            "text": "33279",
+            "value": "33279"
+          },
+          {
+            "selected": false,
+            "text": "33280",
+            "value": "33280"
+          },
+          {
+            "selected": false,
+            "text": "33282",
+            "value": "33282"
+          },
+          {
+            "selected": false,
+            "text": "33283",
+            "value": "33283"
+          },
+          {
+            "selected": false,
+            "text": "33284",
+            "value": "33284"
+          },
+          {
+            "selected": false,
+            "text": "33285",
+            "value": "33285"
+          },
+          {
+            "selected": false,
+            "text": "33286",
+            "value": "33286"
+          },
+          {
+            "selected": false,
+            "text": "33287",
+            "value": "33287"
+          },
+          {
+            "selected": false,
+            "text": "33288",
+            "value": "33288"
+          },
+          {
+            "selected": false,
+            "text": "33290",
+            "value": "33290"
+          },
+          {
+            "selected": false,
+            "text": "33291",
+            "value": "33291"
+          },
+          {
+            "selected": false,
+            "text": "33292",
+            "value": "33292"
+          },
+          {
+            "selected": false,
+            "text": "33294",
+            "value": "33294"
+          },
+          {
+            "selected": false,
+            "text": "33296",
+            "value": "33296"
+          },
+          {
+            "selected": false,
+            "text": "33298",
+            "value": "33298"
+          },
+          {
+            "selected": false,
+            "text": "33299",
+            "value": "33299"
+          },
+          {
+            "selected": false,
+            "text": "33300",
+            "value": "33300"
+          },
+          {
+            "selected": false,
+            "text": "33301",
+            "value": "33301"
+          },
+          {
+            "selected": false,
+            "text": "33302",
+            "value": "33302"
+          },
+          {
+            "selected": false,
+            "text": "33304",
+            "value": "33304"
+          },
+          {
+            "selected": false,
+            "text": "33305",
+            "value": "33305"
+          },
+          {
+            "selected": false,
+            "text": "33306",
+            "value": "33306"
+          },
+          {
+            "selected": false,
+            "text": "33308",
+            "value": "33308"
+          },
+          {
+            "selected": false,
+            "text": "33309",
+            "value": "33309"
+          },
+          {
+            "selected": false,
+            "text": "33310",
+            "value": "33310"
+          },
+          {
+            "selected": false,
+            "text": "33312",
+            "value": "33312"
+          },
+          {
+            "selected": false,
+            "text": "33314",
+            "value": "33314"
+          },
+          {
+            "selected": false,
+            "text": "33316",
+            "value": "33316"
+          },
+          {
+            "selected": false,
+            "text": "33318",
+            "value": "33318"
+          },
+          {
+            "selected": false,
+            "text": "33319",
+            "value": "33319"
+          },
+          {
+            "selected": false,
+            "text": "33320",
+            "value": "33320"
+          },
+          {
+            "selected": false,
+            "text": "33321",
+            "value": "33321"
+          },
+          {
+            "selected": false,
+            "text": "33322",
+            "value": "33322"
+          },
+          {
+            "selected": false,
+            "text": "33324",
+            "value": "33324"
+          },
+          {
+            "selected": false,
+            "text": "33325",
+            "value": "33325"
+          },
+          {
+            "selected": false,
+            "text": "33326",
+            "value": "33326"
+          },
+          {
+            "selected": false,
+            "text": "33327",
+            "value": "33327"
+          },
+          {
+            "selected": false,
+            "text": "33328",
+            "value": "33328"
+          },
+          {
+            "selected": false,
+            "text": "33330",
+            "value": "33330"
+          },
+          {
+            "selected": false,
+            "text": "33332",
+            "value": "33332"
+          },
+          {
+            "selected": false,
+            "text": "33334",
+            "value": "33334"
+          },
+          {
+            "selected": false,
+            "text": "33335",
+            "value": "33335"
+          },
+          {
+            "selected": false,
+            "text": "33336",
+            "value": "33336"
+          },
+          {
+            "selected": false,
+            "text": "33338",
+            "value": "33338"
+          },
+          {
+            "selected": false,
+            "text": "33339",
+            "value": "33339"
+          },
+          {
+            "selected": false,
+            "text": "33340",
+            "value": "33340"
+          },
+          {
+            "selected": false,
+            "text": "33341",
+            "value": "33341"
+          },
+          {
+            "selected": false,
+            "text": "33342",
+            "value": "33342"
+          },
+          {
+            "selected": false,
+            "text": "33343",
+            "value": "33343"
+          },
+          {
+            "selected": false,
+            "text": "33344",
+            "value": "33344"
+          },
+          {
+            "selected": false,
+            "text": "33345",
+            "value": "33345"
+          },
+          {
+            "selected": false,
+            "text": "33346",
+            "value": "33346"
+          },
+          {
+            "selected": false,
+            "text": "33348",
+            "value": "33348"
+          },
+          {
+            "selected": false,
+            "text": "33350",
+            "value": "33350"
+          },
+          {
+            "selected": false,
+            "text": "33352",
+            "value": "33352"
+          },
+          {
+            "selected": false,
+            "text": "33354",
+            "value": "33354"
+          },
+          {
+            "selected": false,
+            "text": "33355",
+            "value": "33355"
+          },
+          {
+            "selected": false,
+            "text": "33356",
+            "value": "33356"
+          },
+          {
+            "selected": false,
+            "text": "33357",
+            "value": "33357"
+          },
+          {
+            "selected": false,
+            "text": "33358",
+            "value": "33358"
+          },
+          {
+            "selected": false,
+            "text": "33359",
+            "value": "33359"
+          },
+          {
+            "selected": false,
+            "text": "33360",
+            "value": "33360"
+          },
+          {
+            "selected": false,
+            "text": "33361",
+            "value": "33361"
+          },
+          {
+            "selected": false,
+            "text": "33362",
+            "value": "33362"
+          },
+          {
+            "selected": false,
+            "text": "33364",
+            "value": "33364"
+          },
+          {
+            "selected": false,
+            "text": "33365",
+            "value": "33365"
+          },
+          {
+            "selected": false,
+            "text": "33366",
+            "value": "33366"
+          },
+          {
+            "selected": false,
+            "text": "33368",
+            "value": "33368"
+          },
+          {
+            "selected": false,
+            "text": "33369",
+            "value": "33369"
+          },
+          {
+            "selected": false,
+            "text": "33370",
+            "value": "33370"
+          },
+          {
+            "selected": false,
+            "text": "33371",
+            "value": "33371"
+          },
+          {
+            "selected": false,
+            "text": "33372",
+            "value": "33372"
+          },
+          {
+            "selected": false,
+            "text": "33374",
+            "value": "33374"
+          },
+          {
+            "selected": false,
+            "text": "33376",
+            "value": "33376"
+          },
+          {
+            "selected": false,
+            "text": "33378",
+            "value": "33378"
+          },
+          {
+            "selected": false,
+            "text": "33379",
+            "value": "33379"
+          },
+          {
+            "selected": false,
+            "text": "33380",
+            "value": "33380"
+          },
+          {
+            "selected": false,
+            "text": "33382",
+            "value": "33382"
+          },
+          {
+            "selected": false,
+            "text": "33383",
+            "value": "33383"
+          },
+          {
+            "selected": false,
+            "text": "33384",
+            "value": "33384"
+          },
+          {
+            "selected": false,
+            "text": "33385",
+            "value": "33385"
+          },
+          {
+            "selected": false,
+            "text": "33386",
+            "value": "33386"
+          },
+          {
+            "selected": false,
+            "text": "33387",
+            "value": "33387"
+          },
+          {
+            "selected": false,
+            "text": "33388",
+            "value": "33388"
+          },
+          {
+            "selected": false,
+            "text": "33390",
+            "value": "33390"
+          },
+          {
+            "selected": false,
+            "text": "33391",
+            "value": "33391"
+          },
+          {
+            "selected": false,
+            "text": "33392",
+            "value": "33392"
+          },
+          {
+            "selected": false,
+            "text": "33393",
+            "value": "33393"
+          },
+          {
+            "selected": false,
+            "text": "33394",
+            "value": "33394"
+          },
+          {
+            "selected": false,
+            "text": "33396",
+            "value": "33396"
+          },
+          {
+            "selected": false,
+            "text": "33397",
+            "value": "33397"
+          },
+          {
+            "selected": false,
+            "text": "33398",
+            "value": "33398"
+          },
+          {
+            "selected": false,
+            "text": "33399",
+            "value": "33399"
+          },
+          {
+            "selected": false,
+            "text": "33400",
+            "value": "33400"
+          },
+          {
+            "selected": false,
+            "text": "33401",
+            "value": "33401"
+          },
+          {
+            "selected": false,
+            "text": "33402",
+            "value": "33402"
+          },
+          {
+            "selected": false,
+            "text": "33403",
+            "value": "33403"
+          },
+          {
+            "selected": false,
+            "text": "33404",
+            "value": "33404"
+          },
+          {
+            "selected": false,
+            "text": "33405",
+            "value": "33405"
+          },
+          {
+            "selected": false,
+            "text": "33406",
+            "value": "33406"
+          },
+          {
+            "selected": false,
+            "text": "33408",
+            "value": "33408"
+          },
+          {
+            "selected": false,
+            "text": "33410",
+            "value": "33410"
+          },
+          {
+            "selected": false,
+            "text": "33412",
+            "value": "33412"
+          },
+          {
+            "selected": false,
+            "text": "33414",
+            "value": "33414"
+          },
+          {
+            "selected": false,
+            "text": "33417",
+            "value": "33417"
+          }
+        ],
+        "query": "{\"find\": \"terms\", \"field\": \"i_dst_port\", \"query\": \"\"}",
+        "refresh": 0,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "datasource": "TD-netflow",
+        "filters": [],
+        "hide": 0,
+        "label": null,
+        "name": "Filter",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Traffic Flows - Netflow",
+  "uid": "traffic-flows-netflow",
+  "version": 9
+}

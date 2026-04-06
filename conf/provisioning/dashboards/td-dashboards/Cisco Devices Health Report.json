@@ -1,0 +1,1407 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 838,
+  "iteration": 1736395978856,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "TD-mib-chassis",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "nvRamSize"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 101
+              },
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "nvRamUsed"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 107
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ProcRamAvailable"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 135
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "HostName"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 292
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SysVersion"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 950
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ChassisID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 117
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 112
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 16,
+        "x": 0,
+        "y": 0
+      },
+      "id": 8,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1380",
+              "fake": true,
+              "field": "hostFormatDeviceIp",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "500"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1381",
+              "fake": true,
+              "field": "i_chassisId",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:485",
+              "fake": true,
+              "field": "nameFormatGroupId",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1383",
+              "fake": true,
+              "field": "romSysVersion",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1372",
+              "field": "nvRAMSize",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1373",
+              "field": "nvRAMUsed",
+              "id": "7",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1374",
+              "field": "processorRam",
+              "id": "8",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1375",
+              "field": "select field",
+              "id": "9",
+              "type": "count"
+            }
+          ],
+          "query": "deviceIp:$deviceIp AND nameFormatGroupId:$group AND hostFormatDeviceIp:$hostName",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "24h",
+      "timeShift": null,
+      "title": "Device Inventory",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "sensorId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "Count": 7,
+              "Max nvRAMSize": 4,
+              "Max nvRAMUsed": 5,
+              "Max processorRam": 6,
+              "hostFormatDeviceIp": 1,
+              "i_chassisId": 2,
+              "nameFormatGroupId": 0,
+              "romSysVersion": 3
+            },
+            "renameByName": {
+              "Max nvRAMSize": "nvRamSize",
+              "Max nvRAMUsed": "nvRamUsed",
+              "Max processorRam": "ProcRamAvailable",
+              "deviceIp": "DeviceIp",
+              "hostFormatDeviceIp": "Device",
+              "i_chassisId": "ChassisID",
+              "nameFormatGroupId": "Group",
+              "romSysVersion": "SysVersion"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-ciscoenvmonsupplystatusentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "semi-dark-red",
+                "value": null
+              },
+              {
+                "color": "semi-dark-green",
+                "value": 50
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Normal",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Warning",
+                    "to": "",
+                    "type": 1,
+                    "value": "2"
+                  },
+                  {
+                    "from": "",
+                    "id": 3,
+                    "text": "Critical",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 4,
+                    "text": "Shutdown",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  },
+                  {
+                    "from": "",
+                    "id": 5,
+                    "text": "NotPresent",
+                    "to": "",
+                    "type": 1,
+                    "value": "5"
+                  },
+                  {
+                    "from": "",
+                    "id": 6,
+                    "text": "NotFunctioning",
+                    "to": "",
+                    "type": 1,
+                    "value": "6"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Source"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Unknown",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "AC",
+                    "to": "",
+                    "type": 1,
+                    "value": "2"
+                  },
+                  {
+                    "from": "",
+                    "id": 3,
+                    "text": "DC",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 4,
+                    "text": "External",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  },
+                  {
+                    "from": "",
+                    "id": 5,
+                    "text": "InrRedundant",
+                    "to": "",
+                    "type": 1,
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Group"
+            },
+            "properties": []
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "HsotName"
+            },
+            "properties": []
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "hideTimeOverride": true,
+      "id": 2,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2745",
+              "fake": true,
+              "field": "hostFormatDeviceIp",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "500"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:2748",
+              "fake": true,
+              "field": "ciscoEnvMonSupplySource",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "7",
+                "size": "5"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1589",
+              "fake": true,
+              "field": "ciscoEnvMonSupplyStatusDescr",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "7",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:2749",
+              "field": "i_ciscoEnvMonSupplyState",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2743",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            },
+            {
+              "$$hashKey": "object:1577",
+              "field": "ts",
+              "id": "7",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$deviceIp AND nameFormatGroupId:$group AND hostFormatDeviceIp:$hostName",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "10m",
+      "timeShift": null,
+      "title": "Cisco Devices Power Supply Status",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max": true
+            },
+            "indexByName": {
+              "Count": 5,
+              "ciscoEnvMonSupplySource": 2,
+              "deviceIp": 1,
+              "hostFormatDeviceIp": 0,
+              "i_ciscoEnvMonSupplyState": 3,
+              "nameFormatGroupId": 4
+            },
+            "renameByName": {
+              "ciscoEnvMonSupplySource": "Source",
+              "ciscoEnvMonSupplyStatusDescr": "Status Description",
+              "deviceIp": "DeviceIp",
+              "hostFormatDeviceIp": "HostName",
+              "i_ciscoEnvMonSupplyState": "Status",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-cpmcputotalentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "semi-dark-red",
+                "value": null
+              },
+              {
+                "color": "semi-dark-green",
+                "value": 50
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPUBusy"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 90
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": []
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 6,
+        "x": 0,
+        "y": 11
+      },
+      "hideTimeOverride": true,
+      "id": 5,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2122",
+              "fake": true,
+              "field": "hostFormatDeviceIp",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "500"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2120",
+              "field": "cpmCPUTotal5min",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "deviceIp:$deviceIp AND nameFormatGroupId:$group AND hostFormatDeviceIp:$hostName",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Cisco Devices CPU Usage",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true
+            },
+            "indexByName": {
+              "Max": 3,
+              "deviceIp": 0,
+              "filter": 4,
+              "hostFormatDeviceIp": 2,
+              "nameFormatGroupId": 1
+            },
+            "renameByName": {
+              "Average": "CPUBusy",
+              "Max": "Temperature",
+              "Value": "Current",
+              "ciscoEnvMonSupplySource": "Source",
+              "deviceIp": "DeviceIp",
+              "filter": "Status",
+              "hostFormatDeviceIp": "Device",
+              "i_ciscoEnvMonFanState": "Status",
+              "i_ciscoEnvMonSupplyState": "Status",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-ciscoenvmonfanstatusentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "semi-dark-red",
+                "value": null
+              },
+              {
+                "color": "semi-dark-green",
+                "value": 50
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Normal",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Warning",
+                    "to": "",
+                    "type": 1,
+                    "value": "2"
+                  },
+                  {
+                    "from": "",
+                    "id": 3,
+                    "text": "Critical",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 4,
+                    "text": "Shutdown",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  },
+                  {
+                    "from": "",
+                    "id": 5,
+                    "text": "NotPresent",
+                    "to": "",
+                    "type": 1,
+                    "value": "5"
+                  },
+                  {
+                    "from": "",
+                    "id": 6,
+                    "text": "NotFunctioning",
+                    "to": "",
+                    "type": 1,
+                    "value": "6"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": []
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 126
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 7,
+        "x": 6,
+        "y": 11
+      },
+      "hideTimeOverride": true,
+      "id": 3,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2047",
+              "fake": true,
+              "field": "hostFormatDeviceIp",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "500"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:155",
+              "fake": true,
+              "field": "ciscoEnvMonFanStatusDescr",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "5",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:2050",
+              "field": "i_ciscoEnvMonFanState",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "5",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2045",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            },
+            {
+              "$$hashKey": "object:1657",
+              "field": "ts",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$deviceIp AND nameFormatGroupId:$group AND hostFormatDeviceIp:$hostName",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "10m",
+      "timeShift": null,
+      "title": "Cisco Devices Fan Status",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "ciscoEnvMonFanStatusDescr": "Fan",
+              "ciscoEnvMonSupplySource": "Source",
+              "deviceIp": "DeviceIp",
+              "hostFormatDeviceIp": "HsotName",
+              "i_ciscoEnvMonFanState": "Status",
+              "i_ciscoEnvMonSupplyState": "Status",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-cpmprocessextentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "semi-dark-red",
+                "value": null
+              },
+              {
+                "color": "semi-dark-green",
+                "value": 50
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgMemUsage"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": []
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 6,
+        "x": 13,
+        "y": 11
+      },
+      "hideTimeOverride": true,
+      "id": 6,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2122",
+              "fake": true,
+              "field": "hostFormatDeviceIp",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "50"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2120",
+              "field": "cpmProcExtMemAllocated",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "deviceIp:$deviceIp AND nameFormatGroupId:$group AND hostFormatDeviceIp:$hostName",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "10m",
+      "timeShift": null,
+      "title": "Top 50 Cisco Devices Memory Status",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true
+            },
+            "indexByName": {
+              "Max": 3,
+              "deviceIp": 0,
+              "filter": 4,
+              "hostFormatDeviceIp": 2,
+              "nameFormatGroupId": 1
+            },
+            "renameByName": {
+              "Average": "AvgMemUsage",
+              "Max": "Temperature",
+              "Value": "Current",
+              "ciscoEnvMonSupplySource": "Source",
+              "deviceIp": "DeviceIp",
+              "filter": "Status",
+              "hostFormatDeviceIp": "HsotName",
+              "i_ciscoEnvMonFanState": "Status",
+              "i_ciscoEnvMonSupplyState": "Status",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-ciscoenvmontemperaturestatusentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "semi-dark-red",
+                "value": null
+              },
+              {
+                "color": "semi-dark-green",
+                "value": 50
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Normal",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "HighTemp",
+                    "to": "",
+                    "type": 1,
+                    "value": "2"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxTemp"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              },
+              {
+                "id": "custom.width",
+                "value": 97
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 126
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 118
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 91
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 5,
+        "x": 19,
+        "y": 11
+      },
+      "hideTimeOverride": true,
+      "id": 4,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2122",
+              "fake": true,
+              "id": "3",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "$$hashKey": "object:2361",
+                    "label": "1",
+                    "query": "i_ciscoEnvMonTemperatureStatusValue:[1 TO 100]"
+                  },
+                  {
+                    "$$hashKey": "object:2364",
+                    "label": "2",
+                    "query": "i_ciscoEnvMonTemperatureStatusValue:[100 TO 1000]"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:2352",
+              "fake": true,
+              "field": "hostFormatDeviceIp",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "500"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2120",
+              "field": "i_ciscoEnvMonTemperatureStatusValue",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$deviceIp AND nameFormatGroupId:$group AND hostFormatDeviceIp:$hostName",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "10m",
+      "timeShift": null,
+      "title": "Top Cisco Devices with High Temp",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true
+            },
+            "indexByName": {
+              "Max": 3,
+              "deviceIp": 0,
+              "filter": 4,
+              "hostFormatDeviceIp": 2,
+              "nameFormatGroupId": 1
+            },
+            "renameByName": {
+              "Max": "MaxTemp",
+              "Value": "Current",
+              "ciscoEnvMonSupplySource": "Source",
+              "deviceIp": "DeviceIp",
+              "filter": "Status",
+              "hostFormatDeviceIp": "HsotName",
+              "i_ciscoEnvMonFanState": "Status",
+              "i_ciscoEnvMonSupplyState": "Status",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "datasource": "TD-mib-cpmcputotalentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Device",
+        "multi": true,
+        "name": "deviceIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "datasource": "TD-mib-ifxentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"nameFormatGroupId\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Group",
+        "multi": true,
+        "name": "group",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"nameFormatGroupId\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "datasource": "TD-mib-cpmcputotalentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"hostFormatDeviceIp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "HostName",
+        "multi": true,
+        "name": "hostName",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"hostFormatDeviceIp\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Cisco Devices Health Report",
+  "uid": "Cisco_Devices_Health_Report",
+  "version": 2
+}

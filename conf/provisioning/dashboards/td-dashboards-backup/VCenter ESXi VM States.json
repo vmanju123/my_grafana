@@ -1,0 +1,952 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "vcenter-esxi-vm-states",
+    "url": "/d/vcenter-esxi-vm-states/vcenter-esxi-vm-states",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2023-09-30T10:14:46Z",
+    "updated": "2023-11-08T11:12:42Z",
+    "updatedBy": "admin",
+    "createdBy": "Anonymous",
+    "version": 2,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "VCenter ESXi VM States.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 331,
+  "iteration": 1699441948997,
+  "links": [],
+  "panels": [
+    {
+      "cards": {
+        "cardHSpacing": 0,
+        "cardMinWidth": 20,
+        "cardRound": null,
+        "cardVSpacing": 1
+      },
+      "color": {
+        "cardColor": "#b4ff00",
+        "colorScale": "sqrt",
+        "colorScheme": "interpolateGnYlRd",
+        "defaultColor": "#757575",
+        "exponent": 0.5,
+        "max": 1,
+        "min": 0,
+        "mode": "discrete",
+        "thresholds": [
+          {
+            "color": "#F2495C",
+            "value": "0"
+          },
+          {
+            "color": "#73BF69",
+            "value": "1"
+          },
+          {
+            "color": "#73BF69",
+            "value": "2"
+          },
+          {
+            "color": "#73BF69",
+            "value": "3"
+          }
+        ]
+      },
+      "datasource": "TD-vcenter_vm_perf",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 28,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "hideBranding": false,
+      "highlightCards": true,
+      "id": 2,
+      "interval": "70m",
+      "legend": {
+        "show": true
+      },
+      "links": [],
+      "nullPointMode": "as zero",
+      "pageSize": 75,
+      "pluginVersion": "7.2.1",
+      "seriesFilterIndex": -1,
+      "statusmap": {
+        "ConfigVersion": "v1"
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_Name",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "3",
+              "settings": {
+                "interval": "15m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "i_event",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_powerState:\"poweredOn\" AND i_ESXiHost:$host",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "VM Running State",
+      "tooltip": {
+        "customContent": "",
+        "extraInfo": "",
+        "freezeOnClick": true,
+        "items": [
+          {
+            "urlIcon": "internal-link",
+            "urlTemplate": "d/vmware-esxi-monitor-ssh/vmware-esxi-monitor-ssh?orgId=1&var-hostIp=${host}",
+            "urlText": "Analytics",
+            "urlToLowerCase": true,
+            "valueDateFormat": ""
+          }
+        ],
+        "show": true,
+        "showCustomContent": false,
+        "showExtraInfo": false,
+        "showItems": true
+      },
+      "type": "flant-statusmap-panel",
+      "useMax": true,
+      "usingPagination": true,
+      "xAxis": {
+        "show": true
+      },
+      "yAxis": {
+        "maxWidth": 0,
+        "minWidth": 0,
+        "show": true,
+        "width": 40
+      },
+      "yAxisSort": "metrics",
+      "yLabel": {
+        "delimiter": "",
+        "labelTemplate": "",
+        "usingSplitLabel": false
+      }
+    },
+    {
+      "cards": {
+        "cardHSpacing": 0,
+        "cardMinWidth": 20,
+        "cardRound": null,
+        "cardVSpacing": 1
+      },
+      "color": {
+        "cardColor": "#b4ff00",
+        "colorScale": "sqrt",
+        "colorScheme": "interpolateGnYlRd",
+        "defaultColor": "#757575",
+        "exponent": 0.5,
+        "max": 1,
+        "min": 0,
+        "mode": "discrete",
+        "thresholds": [
+          {
+            "color": "#73BF69",
+            "value": "0"
+          },
+          {
+            "color": "#F2495C",
+            "value": "1"
+          },
+          {
+            "color": "#F2495C",
+            "value": "2"
+          },
+          {
+            "color": "#F2495C",
+            "value": "3"
+          }
+        ]
+      },
+      "datasource": "TD-vcenter_vm_perf",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 15,
+        "w": 24,
+        "x": 0,
+        "y": 28
+      },
+      "hideBranding": false,
+      "highlightCards": true,
+      "id": 4,
+      "interval": "10m",
+      "legend": {
+        "show": true
+      },
+      "links": [],
+      "nullPointMode": "as zero",
+      "pageSize": 75,
+      "pluginVersion": "7.2.1",
+      "seriesFilterIndex": -1,
+      "statusmap": {
+        "ConfigVersion": "v1"
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_Name",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "3",
+              "settings": {
+                "interval": "15m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "i_event",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_ESXiHost:$host AND i_cpuUtil:[50 TO 100] AND i_powerState:poweredOn",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "VM OverUse State",
+      "tooltip": {
+        "customContent": "",
+        "extraInfo": "",
+        "freezeOnClick": true,
+        "items": [
+          {
+            "urlIcon": "internal-link",
+            "urlTemplate": "d/vmware-esxi-monitor-ssh/vmware-esxi-monitor-ssh?orgId=1&var-hostIp=${host}",
+            "urlText": "Analytics",
+            "urlToLowerCase": true,
+            "valueDateFormat": ""
+          }
+        ],
+        "show": true,
+        "showCustomContent": false,
+        "showExtraInfo": false,
+        "showItems": true
+      },
+      "type": "flant-statusmap-panel",
+      "useMax": true,
+      "usingPagination": true,
+      "xAxis": {
+        "show": true
+      },
+      "yAxis": {
+        "maxWidth": 0,
+        "minWidth": 0,
+        "show": true,
+        "width": 40
+      },
+      "yAxisSort": "metrics",
+      "yLabel": {
+        "delimiter": "",
+        "labelTemplate": "",
+        "usingSplitLabel": false
+      }
+    },
+    {
+      "cards": {
+        "cardHSpacing": 0,
+        "cardMinWidth": 20,
+        "cardRound": null,
+        "cardVSpacing": 1
+      },
+      "color": {
+        "cardColor": "#b4ff00",
+        "colorScale": "sqrt",
+        "colorScheme": "interpolateGnYlRd",
+        "defaultColor": "#757575",
+        "exponent": 0.5,
+        "max": 1,
+        "min": 0,
+        "mode": "discrete",
+        "thresholds": [
+          {
+            "color": "#73BF69",
+            "value": "0"
+          },
+          {
+            "color": "#F2495C",
+            "value": "1"
+          },
+          {
+            "color": "#F2495C",
+            "value": "2"
+          },
+          {
+            "color": "#F2495C",
+            "value": "3"
+          }
+        ]
+      },
+      "datasource": "TD-vcenter_vm_perf",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 21,
+        "w": 24,
+        "x": 0,
+        "y": 43
+      },
+      "hideBranding": false,
+      "highlightCards": true,
+      "id": 5,
+      "interval": "10m",
+      "legend": {
+        "show": true
+      },
+      "links": [],
+      "nullPointMode": "as zero",
+      "pageSize": 75,
+      "pluginVersion": "7.2.1",
+      "seriesFilterIndex": -1,
+      "statusmap": {
+        "ConfigVersion": "v1"
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_Name",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "3",
+              "settings": {
+                "interval": "15m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "i_event",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_ESXiHost:$host AND i_cpuUtil:[0 TO 0] AND i_powerState:poweredOn",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "VM UnderUse State",
+      "tooltip": {
+        "customContent": "",
+        "extraInfo": "",
+        "freezeOnClick": true,
+        "items": [
+          {
+            "urlIcon": "internal-link",
+            "urlTemplate": "d/vmware-esxi-monitor-ssh/vmware-esxi-monitor-ssh?orgId=1&var-hostIp=${host}",
+            "urlText": "Analytics",
+            "urlToLowerCase": true,
+            "valueDateFormat": ""
+          }
+        ],
+        "show": true,
+        "showCustomContent": false,
+        "showExtraInfo": false,
+        "showItems": true
+      },
+      "type": "flant-statusmap-panel",
+      "useMax": true,
+      "usingPagination": true,
+      "xAxis": {
+        "show": true
+      },
+      "yAxis": {
+        "maxWidth": 0,
+        "minWidth": 0,
+        "show": true,
+        "width": 40
+      },
+      "yAxisSort": "metrics",
+      "yLabel": {
+        "delimiter": "",
+        "labelTemplate": "",
+        "usingSplitLabel": false
+      }
+    },
+    {
+      "cards": {
+        "cardHSpacing": 0,
+        "cardMinWidth": 20,
+        "cardRound": null,
+        "cardVSpacing": 1
+      },
+      "color": {
+        "cardColor": "#b4ff00",
+        "colorScale": "sqrt",
+        "colorScheme": "interpolateGnYlRd",
+        "defaultColor": "#757575",
+        "exponent": 0.5,
+        "max": 1,
+        "min": 0,
+        "mode": "discrete",
+        "thresholds": [
+          {
+            "color": "#73BF69",
+            "value": "0"
+          },
+          {
+            "color": "#F2495C",
+            "value": "1"
+          },
+          {
+            "color": "#F2495C",
+            "value": "2"
+          },
+          {
+            "color": "#F2495C",
+            "value": "3"
+          }
+        ]
+      },
+      "datasource": "TD-vcenter_vm_perf",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 15,
+        "w": 24,
+        "x": 0,
+        "y": 64
+      },
+      "hideBranding": false,
+      "highlightCards": true,
+      "id": 6,
+      "interval": "10m",
+      "legend": {
+        "show": true
+      },
+      "links": [],
+      "nullPointMode": "as zero",
+      "pageSize": 75,
+      "pluginVersion": "7.2.1",
+      "seriesFilterIndex": -1,
+      "statusmap": {
+        "ConfigVersion": "v1"
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_Name",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "3",
+              "settings": {
+                "interval": "15m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "i_Overhead_MBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_ESXiHost:$host AND i_guestMemoryUtil:[50 TO 100] AND i_powerState:poweredOn",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "VM Memory OverUse State",
+      "tooltip": {
+        "customContent": "",
+        "extraInfo": "",
+        "freezeOnClick": true,
+        "items": [
+          {
+            "urlIcon": "internal-link",
+            "urlTemplate": "d/vmware-esxi-monitor-ssh/vmware-esxi-monitor-ssh?orgId=1&var-hostIp=${host}",
+            "urlText": "Analytics",
+            "urlToLowerCase": true,
+            "valueDateFormat": ""
+          }
+        ],
+        "show": true,
+        "showCustomContent": false,
+        "showExtraInfo": false,
+        "showItems": true
+      },
+      "type": "flant-statusmap-panel",
+      "useMax": true,
+      "usingPagination": true,
+      "xAxis": {
+        "show": true
+      },
+      "yAxis": {
+        "maxWidth": 0,
+        "minWidth": 0,
+        "show": true,
+        "width": 40
+      },
+      "yAxisSort": "metrics",
+      "yLabel": {
+        "delimiter": "",
+        "labelTemplate": "",
+        "usingSplitLabel": false
+      }
+    },
+    {
+      "cards": {
+        "cardHSpacing": 0,
+        "cardMinWidth": 20,
+        "cardRound": null,
+        "cardVSpacing": 1
+      },
+      "color": {
+        "cardColor": "#b4ff00",
+        "colorScale": "sqrt",
+        "colorScheme": "interpolateGnYlRd",
+        "defaultColor": "#757575",
+        "exponent": 0.5,
+        "max": 1,
+        "min": 0,
+        "mode": "discrete",
+        "thresholds": [
+          {
+            "color": "#73BF69",
+            "value": "0"
+          },
+          {
+            "color": "#F2495C",
+            "value": "1"
+          },
+          {
+            "color": "#F2495C",
+            "value": "2"
+          },
+          {
+            "color": "#F2495C",
+            "value": "3"
+          }
+        ]
+      },
+      "datasource": "TD-vcenter_vm_perf",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 79
+      },
+      "hideBranding": false,
+      "highlightCards": true,
+      "id": 7,
+      "interval": "10m",
+      "legend": {
+        "show": true
+      },
+      "links": [],
+      "nullPointMode": "as zero",
+      "pageSize": 75,
+      "pluginVersion": "7.2.1",
+      "seriesFilterIndex": -1,
+      "statusmap": {
+        "ConfigVersion": "v1"
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_Name",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "3",
+              "settings": {
+                "interval": "15m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "i_Overhead_MBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_ESXiHost:$host AND i_guestMemoryUtil:[0 TO 5] AND i_powerState:poweredOn",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "VM Memory UnderUse State",
+      "tooltip": {
+        "customContent": "",
+        "extraInfo": "",
+        "freezeOnClick": true,
+        "items": [
+          {
+            "urlIcon": "internal-link",
+            "urlTemplate": "d/vmware-esxi-monitor-ssh/vmware-esxi-monitor-ssh?orgId=1&var-hostIp=${host}",
+            "urlText": "Analytics",
+            "urlToLowerCase": true,
+            "valueDateFormat": ""
+          }
+        ],
+        "show": true,
+        "showCustomContent": false,
+        "showExtraInfo": false,
+        "showItems": true
+      },
+      "type": "flant-statusmap-panel",
+      "useMax": true,
+      "usingPagination": true,
+      "xAxis": {
+        "show": true
+      },
+      "yAxis": {
+        "maxWidth": 0,
+        "minWidth": 0,
+        "show": true,
+        "width": 40
+      },
+      "yAxisSort": "metrics",
+      "yLabel": {
+        "delimiter": "",
+        "labelTemplate": "",
+        "usingSplitLabel": false
+      }
+    },
+    {
+      "cards": {
+        "cardHSpacing": 0,
+        "cardMinWidth": 20,
+        "cardRound": null,
+        "cardVSpacing": 1
+      },
+      "color": {
+        "cardColor": "#b4ff00",
+        "colorScale": "sqrt",
+        "colorScheme": "interpolateGnYlRd",
+        "defaultColor": "#757575",
+        "exponent": 0.5,
+        "max": 1,
+        "min": 0,
+        "mode": "discrete",
+        "thresholds": [
+          {
+            "color": "#73BF69",
+            "value": "0"
+          },
+          {
+            "color": "#F2495C",
+            "value": "1"
+          },
+          {
+            "color": "#F2495C",
+            "value": "2"
+          },
+          {
+            "color": "#F2495C",
+            "value": "3"
+          }
+        ]
+      },
+      "datasource": "TD-vcenter_vm_perf",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 89
+      },
+      "hideBranding": false,
+      "highlightCards": true,
+      "id": 8,
+      "interval": "70m",
+      "legend": {
+        "show": true
+      },
+      "links": [],
+      "nullPointMode": "as zero",
+      "pageSize": 75,
+      "pluginVersion": "7.2.1",
+      "seriesFilterIndex": -1,
+      "statusmap": {
+        "ConfigVersion": "v1"
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_Name",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "3",
+              "settings": {
+                "interval": "15m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "i_Overhead_MBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_ESXiHost:$host AND i_diskUtil:[90 TO 100] AND i_powerState:poweredOn",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "VM Disk OverUse State",
+      "tooltip": {
+        "customContent": "",
+        "extraInfo": "",
+        "freezeOnClick": true,
+        "items": [
+          {
+            "urlIcon": "internal-link",
+            "urlTemplate": "d/vmware-esxi-monitor-ssh/vmware-esxi-monitor-ssh?orgId=1&var-hostIp=${host}",
+            "urlText": "Analytics",
+            "urlToLowerCase": true,
+            "valueDateFormat": ""
+          }
+        ],
+        "show": true,
+        "showCustomContent": false,
+        "showExtraInfo": false,
+        "showItems": true
+      },
+      "type": "flant-statusmap-panel",
+      "useMax": true,
+      "usingPagination": true,
+      "xAxis": {
+        "show": true
+      },
+      "yAxis": {
+        "maxWidth": 0,
+        "minWidth": 0,
+        "show": true,
+        "width": 40
+      },
+      "yAxisSort": "metrics",
+      "yLabel": {
+        "delimiter": "",
+        "labelTemplate": "",
+        "usingSplitLabel": false
+      }
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-vcenter_vm_perf",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_ESXiHost\",\"query\":\"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Host",
+        "multi": false,
+        "name": "host",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_ESXiHost\",\"query\":\"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "VCenter ESXi VM States",
+  "uid": "vcenter-esxi-vm-states",
+  "version": 2
+}

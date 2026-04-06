@@ -1,0 +1,3400 @@
+# # config file version
+apiVersion: 1
+
+# # list of datasources that should be deleted from the database
+deleteDatasources:
+        #- name: TD-Connection-Aggr
+        # - name: TD-Connection
+
+ # list of datasources to insert/update depending
+ # on what's available in the database
+datasources:
+   # <string, required> name of the datasource. Required
+ - name: PostgreSQL
+   type: postgres
+   url: localhost:5432
+   user: postgres
+   database: grafana
+   secureJsonData:
+     password: 'admin'
+   jsonData:
+     sslmode: 'disable' # disable/require/verify-ca/verify-full
+     maxOpenConns: 100
+     maxIdleConns: 100
+     maxIdleConnsAuto: true
+     connMaxLifetime: 14400
+     postgresVersion: 903 # 903=9.3, 904=9.4, 905=9.5, 906=9.6, 1000=10
+     timescaledb: false
+
+ - name: TD-granular_arp
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: granular_arp*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-outage_report_uptime
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: endpoint_discovery*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_up_time"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-outage_report_downtime
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: endpoint_discovery*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_down_time"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_vm_perf
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_vm_perf*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_snapshot_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_snapshot_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_snapshot_list_0
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_snapshot_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_creation_time"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_nodes_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_nodes_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_host_perf
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_host_perf*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_host_perf_0
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_host_perf*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_boot_time"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_datastore
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_datastore_mo*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-link_health
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: link_health*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-link_trace
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: link_trace*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-aggregation_apm_errors
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: aggregation_apm_errors*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-static_host_sw_list_0
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: static_host_sw_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_InstallDate"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+
+ - name: TD-static_host_sw_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: static_host_sw_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-server_listen_ports
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: server_listen_ports*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-aggregation_apm_trans
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: aggregation_apm_trans*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-static_host_srvc_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: static_host_srvc_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-aggregation_apm_spans
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: aggregation_apm_spans*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-static_host_patch_det_0
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: static_host_patch_det*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_InstalledOn"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-static_host_patch_det
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: static_host_patch_det*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-host_srvc_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: host_srvc_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-win_event_logs
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: win_event_logs*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-win_event_logs_0
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: win_event_logs*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_TimeWritten"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-endpoint_discovery
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: endpoint_discovery*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-auto_alerts
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: auto_alerts*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_resource_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_resource_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_services_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_services_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_lcm_pending_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_lcm_pending_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_datacenter_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_datacenter_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_cluster_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_cluster_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_network_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_network_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_datastore_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_datastore_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_vm_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_vm_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-vcenter_host_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: vcenter_host_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_snapshot_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_snapshot_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_created_time"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-netmap
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: netmap*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: IOC-ABUSE-DATA
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: abuse_ch_ioc_object
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: IOC-OTX-ALIENVAULT-DATA
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: otx_alienvault_ioc_object
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: MITM-CLIENT-DATA
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: mitm_metrics*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-netflow
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: netflow*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_received"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_sys_availability
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_sys_availability*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_EVENT_TIME"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_host_load_history
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_host_load_history*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_TIME"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_host_services
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_host_services*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_host_tasks
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_host_tasks*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_END_TIME"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_host_service_statistics
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_host_service_statistics*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_START_TIME"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_host_task_executions
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_host_task_executions*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_START_TIME"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_host_load_history
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_host_load_history*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_TIME"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_transactions
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_transactions*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_START_TIME"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_threads_perf
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_threads_perf*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_host_disk_usage_basic
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_host_disk_usage_basic*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_SERVER_TIMESTAMP"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_host_disk_usage_details
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_host_disk_usage_details*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_SERVER_TIMESTAMP"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_host_disk_usage
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_host_disk_usage*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_SERVER_TIMESTAMP"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_sys_availability
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_sys_availability*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_EVENT_TIME"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_memory_objects
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_memory_objects*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_heap_memory
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_heap_memory*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_connections
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_connections*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_START_TIME"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sap_alerts
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sap_alerts*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_ALERT_TIMESTAMP"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-sql_plan_cache
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: sql_plan_cache*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_LAST_EXECUTION_TIMESTAMP"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-dot1dtpfdbentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-dot1dtpfdbentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-esxi_vm_state
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_vm_state*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_net_vswitch_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_net_vswitch_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_vm_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_vm_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-esxi_vm_disk
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_vm_disk*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_vdisk
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_vdisk*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_system
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_system*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-esxi_process_memory
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_process_memory*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_process_cpu
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_process_cpu*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_phy_disk_adapter
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_phy_disk_adapter*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_phy_cpu_perf
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_phy_cpu_perf*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_network_port
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_network_port*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_net_vm_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_net_vm_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_net_nic_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_net_nic_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_memory
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_memory*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_global_memory
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_global_memory*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-esxi_global_cpu
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_global_cpu*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-esxi_fs_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_fs_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+   # <string, required> name of the datasource. Required
+ - name: TD-esxi_phy_disk_adapter
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_phy_disk_adapter*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-esxi_process_cpu
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_process_cpu*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-esxi_vdisk
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_vdisk*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-esxi_process_memory
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_process_memory*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-esxi_memory
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_memory*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-esxi_phy_cpu_load
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_phy_cpu_load*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-esxi_net_vm_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_net_vm_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+
+ - name: TD-esxi_fs_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_fs_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-esxi_net_nic_list
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: esxi_net_nic_list*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: THREAD-DUMP
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: thread_dump_det*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: THREAD-DUMP-RAW
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: thread_dump_raw*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-systemctl_failed_srvcs
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: systemctl_failed_srvcs*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-systemd_journal_logs
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: systemd_journal_logs*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-stats_mysql_errors
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: stats_mysql_errors*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-stats_proxysql_servers_metrics
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: stats_proxysql_servers_metrics*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-stats_mysql_connection_pool
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: stats_mysql_connection_pool*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-stats_mysql_commands_counters
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: stats_mysql_commands_counters*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-device_seen
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: device_seen*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-mac
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: granular_mac_*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-elastic_stats
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: elastic_stats*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-vmwsystem
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-vmwsystem*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-mib-vm_state*
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-vm_state*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-vmwhostbusadapterentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-vmwhostbusadapterentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-vmwvmentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-vmwvmentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-vmwvmnetentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-vmwvmnetentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-vmwvmhbaentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-vmwvmhbaentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-ciscoenvmonfanstatusentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-ciscoenvmonfanstatusentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-ciscoenvmontemperaturestatusentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-ciscoenvmontemperaturestatusentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-ciscoenvmonsupplystatusentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-ciscoenvmonsupplystatusentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-cpmprocessentry*
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-cpmprocessentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-cpmprocessextentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-cpmprocessextentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-cpmcputotalentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-cpmcputotalentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-synth_url_static
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: synth_table_url_static*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-synth_url_dynamic
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: synth_table_url_dynamic*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-infra_health
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: infra_health*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-alerts
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-alerts*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+
+ - name: TD-mib-sys_load
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-sys_load*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-discovery_0
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: discovery*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "d_first_seen"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+ - name: TD-discovery
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: discovery*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   isStatic: true
+
+   
+ - name: TD-mib-hrdeviceentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-hrdeviceentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-hrswrunentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-hrswrunentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-ifxentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: mib-ifxentry*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-hrswinstalledentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: mib-hrswinstalledentry*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-hrstorageentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: mib-hrstorageentry*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-hrfsentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: mib-hrfsentry*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-hrdiskstorageentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: mib-hrdiskstorageentry*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-diskioentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: mib-diskioentry*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-hrprocessorentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: mib-hrprocessorentry*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-mib-hrprinterentry
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: mib-hrprinterentry*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-report
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: report
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Anomaly
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: granular_anomaly*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-App-Aggr
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+           basicAuthPassword: Th0ughtData!
+   database: aggregation_app_response_v1_m*
+   isDefault: false
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Community-Aggr
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: aggregation_site*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Conn-Aggregated
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: aggregation_connection_conversation_v2_m*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Connection
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_connection*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Cyber-Threat
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_security_threat*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-CyberThreat-Aggr
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: aggregation_security_threat*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-DCE
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_dce_rpc*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-DHCP
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_dhcp*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-DNS
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_dns_main*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+ 
+ - name: TD-DNS-Responses
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_dns_response*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-FTP
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_ftp_proto*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-GRANULAR
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-HTTP
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_http*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Inventory
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_inventory*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true 
+
+ - name: TD-Kerberos
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_krb*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true 
+
+ - name: TD-Log-Sensor-Health
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_log_sensor_health*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Middleware-Health
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: metric_raw_data*
+   jsonData:
+      esVersion: 70
+      timeField: "startTime"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-NTLM
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_ntlm*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Packet-Sensor-Health
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_self_health*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-RDP
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_rdp*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Server-Infra-CPU-Usage
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_cpu_usage*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Server-Infra-Disk-Usage
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_disk_usage*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Server-Infra-Main
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_server_infra*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Server-Infra-Process
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_server_process*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-SIP
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_sip_invite*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-SIP-Register
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_sip_register*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   
+ - name: TD-SMB-File
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_smb_files*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   
+ - name: TD-SMB-Map
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_smb_map*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   
+ - name: TD-SMB-Resp
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_smb_response*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-SMTP
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_smtp*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+      
+ - name: TD-SQL
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_mysql*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   
+ - name: TD-SSH
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_ssh_new*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   
+ - name: TD-STIX
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: stix_objects
+   jsonData:
+      esVersion: 70
+      timeField: "validFrom"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+      
+ - name: TD-License
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: td_license
+   jsonData:
+      esVersion: 70
+      timeField: "creationTime"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   
+ - name: TD-Product-Usage
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: product_usage
+   jsonData:
+      esVersion: 70
+      timeField: "usageDate"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-ICMP
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_icmp*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Docker
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_container_app*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-VPN
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_vpn*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   
+ - name: TD-Certificate
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_cert*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+   
+ - name: TD-GTP
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_gtpv1*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-BGP
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_bgp*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-NETUTIL
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_netutil*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: APM-Transaction
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: apm_transaction_v1*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: APM-Span
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: apm_span_v1*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true  
+   
+ - name: APM-Error
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: apm_error_v1*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true  
+
+ - name: TD-SSL
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: granular_ssl*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true  
+   
+ - name: TD-Middleware-AggHealth
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: metric_aggregation*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Middleware-ESClusterHealth
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: metric_escluster_health*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: TD-Auto-Alerts
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: static_alert_events*
+   jsonData:
+      esVersion: 70
+      timeField: "start_time"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: APM-MetricSet
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: apm_metrics_v1*
+   jsonData:
+      esVersion: 70
+      timeField: "ts"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true
+
+ - name: APM-Logs
+   type: elasticsearch
+   access: proxy
+   orgId: 1
+   url: $TD_ES_URL
+   basicAuth: true
+   basicAuthUser: admin
+   secureJsonData:
+      basicAuthPassword: Th0ughtData!
+   database: apm_log_v1*
+   jsonData:
+      esVersion: 70
+      timeField: "timestamp"
+      maxConcurrentShardRequests: 15
+      tlsSkipVerify: true
+   version: 1
+   editable: true

@@ -1,0 +1,5740 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "smb-monitor",
+    "url": "/d/smb-monitor/smb-monitor",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2021-12-14T06:31:56+01:00",
+    "updated": "2021-12-14T22:21:15+01:00",
+    "updatedBy": "admin",
+    "createdBy": "Anonymous",
+    "version": 3,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "SMB-Monitor.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 24,
+  "iteration": 1639516856288,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "external link",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": true,
+      "title": "Enterprise InSights",
+      "type": "dashboards"
+    }
+  ],
+  "panels": [
+    {
+      "datasource": "TD-SMB-Resp",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "displayName": "Avg SMB Latency",
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "dark-orange",
+                "value": 100000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 250000
+              },
+              {
+                "color": "dark-red",
+                "value": 500000
+              }
+            ]
+          },
+          "unit": "µs"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 0,
+        "y": 0
+      },
+      "id": 23,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "displayName": "Connection Resets",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "dark-red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 3,
+        "y": 0
+      },
+      "id": 74,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "application:42 AND connectionState:11 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-SMB-Resp",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "decimals": 0,
+          "displayName": "#SMB Servers",
+          "mappings": [
+            {
+              "id": 0,
+              "op": "=",
+              "text": "N/A",
+              "type": 1,
+              "value": "null"
+            }
+          ],
+          "max": 100,
+          "min": 0,
+          "nullValueMode": "connected",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 6,
+        "y": 0
+      },
+      "id": 53,
+      "links": [],
+      "options": {
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "serverIp",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-SMB-Resp",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "decimals": 0,
+          "displayName": "#SMB Clients",
+          "mappings": [
+            {
+              "id": 0,
+              "op": "=",
+              "text": "N/A",
+              "type": 1,
+              "value": "null"
+            }
+          ],
+          "max": 100,
+          "min": 0,
+          "nullValueMode": "connected",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 9,
+        "y": 0
+      },
+      "id": 13,
+      "links": [],
+      "options": {
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientSite",
+              "id": "3",
+              "meta": {},
+              "settings": {
+                "precision_threshold": 3
+              },
+              "type": "cardinality"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#299c46", "rgba(237, 129, 40, 0.89)", "#d44a3a"],
+      "datasource": "TD-SMB-Resp",
+      "decimals": 0,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "short",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 12,
+        "y": 0
+      },
+      "id": 81,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "#C4162A",
+        "full": false,
+        "lineColor": "#C4162A",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2736",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2734",
+              "field": "clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND error:[1 TO 1000]",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "1000,2000",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total SMB Failures",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#d44a3a", "rgba(237, 129, 40, 0.89)", "#299c46"],
+      "datasource": "TD-Connection",
+      "decimals": 0,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "short",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 15,
+        "y": 0
+      },
+      "id": 48,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "rgba(31, 118, 189, 0.18)",
+        "full": false,
+        "lineColor": "rgb(31, 120, 193)",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2791",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2789",
+              "field": "clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "application:42 AND serverIp:$serverIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "1000,2000",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total SMB Connections",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#d44a3a", "rgba(237, 129, 40, 0.89)", "#299c46"],
+      "datasource": "TD-Connection",
+      "decimals": 2,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "bytes",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 18,
+        "y": 0
+      },
+      "id": 50,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "pluginVersion": "6.5.2",
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "rgba(31, 118, 189, 0.18)",
+        "full": false,
+        "lineColor": "rgb(31, 120, 193)",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2846",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2844",
+              "field": "serverTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:42 AND serverIp:$serverIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "50,100",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total SMB Server Traffic",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#d44a3a", "rgba(237, 129, 40, 0.89)", "#299c46"],
+      "datasource": "TD-Connection",
+      "decimals": 2,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "bytes",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 21,
+        "y": 0
+      },
+      "id": 52,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "pluginVersion": "6.5.2",
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "rgba(31, 118, 189, 0.18)",
+        "full": false,
+        "lineColor": "rgb(31, 120, 193)",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:3175",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:3173",
+              "field": "clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:42 AND serverIp:$serverIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "50,100",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total SMB Client Traffic",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "bars": true,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-SMB-Resp",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 4
+      },
+      "hiddenSeries": false,
+      "id": 40,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "hideEmpty": true,
+        "hideZero": true,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": false,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "$$hashKey": "object:330",
+          "alias": "[CLIENT ERROR]Not Found Sum serverTransportBytes",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:286",
+              "fake": true,
+              "field": "error",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "0"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:287",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:284",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND !(error:0)",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "SMB Errors over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 2,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "short",
+          "label": "#Connections",
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {
+        "Sum ConnInComingIpBytes": "dark-orange",
+        "Sum ConnOutgoingIpBytes": "dark-green"
+      },
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "-- Mixed --",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": [
+            {
+              "targetBlank": true,
+              "title": "App Monitor",
+              "url": "/d/${__field.name}-monitor/${__field.name}-monitor?&from=${__from}&to=${__to}"
+            },
+            {
+              "targetBlank": true,
+              "title": "App Log Monitor",
+              "url": "/d/${__field.name}-log-monitor/${__field.name}-log-monitor?&from=${__from}&to=${__to}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 4
+      },
+      "hiddenSeries": false,
+      "id": 83,
+      "legend": {
+        "alignAsTable": false,
+        "avg": true,
+        "current": false,
+        "hideEmpty": true,
+        "hideZero": true,
+        "max": true,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": true
+      },
+      "lines": true,
+      "linewidth": 2,
+      "nullPointMode": "null as zero",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "CRT",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-Connection",
+          "metrics": [
+            {
+              "field": "clientResponseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "application:smb AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "E",
+          "timeField": "ts"
+        },
+        {
+          "alias": "SRT",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-Connection",
+          "metrics": [
+            {
+              "field": "serverResponseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "application:smb AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "NRT",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-Connection",
+          "metrics": [
+            {
+              "field": "tcpHandshakeTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "application:smb AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "B",
+          "timeField": "ts"
+        },
+        {
+          "alias": "ART",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-SMB-Resp",
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "C",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "SMB EURT over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 2,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "µs",
+          "label": "Avg EURT",
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": false
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": 100
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "hiddenSeries": false,
+      "id": 25,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "alias": "Sum serverResponseBytes",
+          "yaxis": 2
+        },
+        {
+          "alias": "Moving Average Sum serverResponseBytes",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "serverTransportBytes",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:42 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 1,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 1
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 2,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 2
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 3,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 3
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 4,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 4
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 5,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 5
+        }
+      ],
+      "timeShift": null,
+      "title": "SMB Client Vs Server Traffic",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-SMB-Resp",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      },
+      "hiddenSeries": false,
+      "id": 27,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "3",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {
+                "avg": true,
+                "max": true,
+                "min": false,
+                "std_deviation": false,
+                "std_deviation_bounds_lower": false,
+                "std_deviation_bounds_upper": false
+              },
+              "settings": {},
+              "type": "extended_stats"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "SMB Latency over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "µs",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-SMB-Resp",
+      "decimals": null,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 20
+      },
+      "id": 66,
+      "interval": null,
+      "legend": {
+        "percentage": true,
+        "show": true,
+        "sort": "total",
+        "sortDesc": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "serverIp",
+              "id": "7",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "5",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "error",
+              "id": "5",
+              "meta": {},
+              "pipelineAgg": "select metric",
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top SMB Servers with Errors",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-SMB-File",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 20
+      },
+      "hiddenSeries": false,
+      "id": 71,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "alias": "Sum serverResponseBytes",
+          "yaxis": 2
+        },
+        {
+          "alias": "Moving Average Sum serverResponseBytes",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "bytesRead",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "bytesWritten",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 1,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 1
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 2,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 2
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 3,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 3
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 4,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 4
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 5,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 5
+        }
+      ],
+      "timeShift": null,
+      "title": "SMB Traffic - Read Vs Write",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "bytes",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 28
+      },
+      "id": 34,
+      "interval": null,
+      "legend": {
+        "percentage": true,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "serverIp",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "5",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "serverTransportBytes",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:42 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top SMB Servers by traffic",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-SMB-Resp",
+      "decimals": null,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 28
+      },
+      "id": 67,
+      "interval": null,
+      "legend": {
+        "percentage": true,
+        "show": true,
+        "sort": "total",
+        "sortDesc": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "clientSite",
+              "id": "6",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "error",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top SMB Clients by Errors",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-SMB-Map",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 36
+      },
+      "id": 57,
+      "interval": null,
+      "legend": {
+        "header": "#Connections",
+        "percentage": true,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "dialect",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "5"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "SMB Version Distribution",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "bytes",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 36
+      },
+      "id": 42,
+      "interval": null,
+      "legend": {
+        "percentage": true,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "clientSite",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "5",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientTransportBytes",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:42 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top SMB Clients by traffic",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-SMB-Map",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 44
+      },
+      "id": 80,
+      "interval": null,
+      "legend": {
+        "header": "#Connections",
+        "percentage": true,
+        "show": true,
+        "sort": "total",
+        "sortDesc": false,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "fake": true,
+              "id": "3",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "label": "Non Anonymous Users",
+                    "query": "anonymusUser:0"
+                  },
+                  {
+                    "label": "Anonymous Users",
+                    "query": "anonymusUser:1"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "SMB Anonymous User Usage",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-SMB-Map",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 44
+      },
+      "id": 77,
+      "interval": null,
+      "legend": {
+        "header": "#Connections",
+        "percentage": true,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "fake": true,
+              "id": "3",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "label": "Unencrypted",
+                    "query": "encrypted:0"
+                  },
+                  {
+                    "label": "Encrypted",
+                    "query": "encrypted:1"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "SMB Connections Encrypted Vs Non Encrypted",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "bars": true,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-SMB-Resp",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 52
+      },
+      "hiddenSeries": false,
+      "id": 37,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": false,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "command",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Top SMB Commands over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "short",
+          "label": "#Connections",
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-SMB-Map",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 52
+      },
+      "id": 79,
+      "interval": null,
+      "legend": {
+        "header": "#Connections",
+        "percentage": true,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "fake": true,
+              "id": "3",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "label": "Non Guest Users",
+                    "query": "guestUser:0"
+                  },
+                  {
+                    "label": "Guest Users",
+                    "query": "guestUser:1"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "SMB Guest User Usage",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-SMB-Map",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "SMB Map Monitor",
+                    "url": "/d/smb-map-monitor/smb-map-monitor?orgId=1&from=${__from}&to=${__to}&var-Filter=mapPath|=|${__data.fields.mapPath}&var-clientSite=$clientSite"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 60
+      },
+      "id": 78,
+      "links": [],
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Count"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1896",
+              "fake": true,
+              "field": "mapPath",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "5"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1893",
+              "field": "select field",
+              "id": "6",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "File Access  Distribution",
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": true,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 60
+      },
+      "hiddenSeries": false,
+      "id": 30,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": false,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "connectionState",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "application:42 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "TCP Connection States for SMB Sessions",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "short",
+          "label": "#Connections",
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-SMB-Resp",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "SMB Sessions",
+                    "url": "/d/smb-session-analysis/smb-session-analysis?orgId=1&from=${__from}&to=${__to}&var-Filter=serverIp|=|${__data.fields.serverIp}&var-Filter=clientSite|=|${__data.fields.clientSite}&var-Filter=command|=|${__data.fields.command}&var-Filter=error|=|${__data.fields.error}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 24,
+        "x": 0,
+        "y": 68
+      },
+      "id": 73,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "error"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2692",
+              "fake": true,
+              "field": "serverIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:2693",
+              "fake": true,
+              "field": "clientSite",
+              "id": "5",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:2694",
+              "fake": true,
+              "field": "command",
+              "id": "6",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:2695",
+              "fake": true,
+              "field": "error",
+              "id": "7",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2690",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top SMB Conversations",
+      "type": "table"
+    },
+    {
+      "aliasColors": {
+        "UNSUBSCRIBE": "super-light-green"
+      },
+      "bars": true,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-SMB-Resp",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 81
+      },
+      "hiddenSeries": false,
+      "id": 32,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": false,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "VLAN-{{innerVlan}}",
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "innerVlan",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "SMB Inner VLANs over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "short",
+          "label": "#Connections",
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-SMB-Map",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 81
+      },
+      "id": 69,
+      "interval": null,
+      "legend": {
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "shareType",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "5"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "SMB Share Type Distribution",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-SMB-Resp",
+        "definition": "{\"find\": \"terms\", \"field\": \"serverIp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Server IP",
+        "multi": false,
+        "name": "serverIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"serverIp\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-SMB-Resp",
+        "definition": "{\"find\": \"terms\", \"field\": \"clientSite\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Client Site",
+        "multi": false,
+        "name": "clientSite",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"clientSite\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-SMB-Resp",
+        "definition": "{\"find\": \"terms\", \"field\": \"serverPort\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Server Port",
+        "multi": false,
+        "name": "serverPort",
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "139",
+            "value": "139"
+          },
+          {
+            "selected": false,
+            "text": "445",
+            "value": "445"
+          }
+        ],
+        "query": "{\"find\": \"terms\", \"field\": \"serverPort\", \"query\": \"\"}",
+        "refresh": 0,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-SMB-Resp",
+        "definition": "{\"find\": \"terms\", \"field\": \"clientPort\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Client Port",
+        "multi": false,
+        "name": "clientPort",
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "1026",
+            "value": "1026"
+          },
+          {
+            "selected": false,
+            "text": "1027",
+            "value": "1027"
+          },
+          {
+            "selected": false,
+            "text": "1028",
+            "value": "1028"
+          },
+          {
+            "selected": false,
+            "text": "1029",
+            "value": "1029"
+          },
+          {
+            "selected": false,
+            "text": "1030",
+            "value": "1030"
+          },
+          {
+            "selected": false,
+            "text": "1036",
+            "value": "1036"
+          },
+          {
+            "selected": false,
+            "text": "1043",
+            "value": "1043"
+          },
+          {
+            "selected": false,
+            "text": "1046",
+            "value": "1046"
+          },
+          {
+            "selected": false,
+            "text": "1049",
+            "value": "1049"
+          },
+          {
+            "selected": false,
+            "text": "1051",
+            "value": "1051"
+          },
+          {
+            "selected": false,
+            "text": "1054",
+            "value": "1054"
+          },
+          {
+            "selected": false,
+            "text": "1055",
+            "value": "1055"
+          },
+          {
+            "selected": false,
+            "text": "1056",
+            "value": "1056"
+          },
+          {
+            "selected": false,
+            "text": "1059",
+            "value": "1059"
+          },
+          {
+            "selected": false,
+            "text": "1061",
+            "value": "1061"
+          },
+          {
+            "selected": false,
+            "text": "1064",
+            "value": "1064"
+          },
+          {
+            "selected": false,
+            "text": "1069",
+            "value": "1069"
+          },
+          {
+            "selected": false,
+            "text": "1071",
+            "value": "1071"
+          },
+          {
+            "selected": false,
+            "text": "1074",
+            "value": "1074"
+          },
+          {
+            "selected": false,
+            "text": "1076",
+            "value": "1076"
+          },
+          {
+            "selected": false,
+            "text": "1080",
+            "value": "1080"
+          },
+          {
+            "selected": false,
+            "text": "1086",
+            "value": "1086"
+          },
+          {
+            "selected": false,
+            "text": "1090",
+            "value": "1090"
+          },
+          {
+            "selected": false,
+            "text": "1091",
+            "value": "1091"
+          },
+          {
+            "selected": false,
+            "text": "1092",
+            "value": "1092"
+          },
+          {
+            "selected": false,
+            "text": "1096",
+            "value": "1096"
+          },
+          {
+            "selected": false,
+            "text": "1097",
+            "value": "1097"
+          },
+          {
+            "selected": false,
+            "text": "1104",
+            "value": "1104"
+          },
+          {
+            "selected": false,
+            "text": "1105",
+            "value": "1105"
+          },
+          {
+            "selected": false,
+            "text": "1108",
+            "value": "1108"
+          },
+          {
+            "selected": false,
+            "text": "1113",
+            "value": "1113"
+          },
+          {
+            "selected": false,
+            "text": "1114",
+            "value": "1114"
+          },
+          {
+            "selected": false,
+            "text": "1116",
+            "value": "1116"
+          },
+          {
+            "selected": false,
+            "text": "1118",
+            "value": "1118"
+          },
+          {
+            "selected": false,
+            "text": "1122",
+            "value": "1122"
+          },
+          {
+            "selected": false,
+            "text": "1128",
+            "value": "1128"
+          },
+          {
+            "selected": false,
+            "text": "1135",
+            "value": "1135"
+          },
+          {
+            "selected": false,
+            "text": "1136",
+            "value": "1136"
+          },
+          {
+            "selected": false,
+            "text": "1138",
+            "value": "1138"
+          },
+          {
+            "selected": false,
+            "text": "1139",
+            "value": "1139"
+          },
+          {
+            "selected": false,
+            "text": "1142",
+            "value": "1142"
+          },
+          {
+            "selected": false,
+            "text": "1144",
+            "value": "1144"
+          },
+          {
+            "selected": false,
+            "text": "1146",
+            "value": "1146"
+          },
+          {
+            "selected": false,
+            "text": "1147",
+            "value": "1147"
+          },
+          {
+            "selected": false,
+            "text": "1148",
+            "value": "1148"
+          },
+          {
+            "selected": false,
+            "text": "1153",
+            "value": "1153"
+          },
+          {
+            "selected": false,
+            "text": "1154",
+            "value": "1154"
+          },
+          {
+            "selected": false,
+            "text": "1160",
+            "value": "1160"
+          },
+          {
+            "selected": false,
+            "text": "1161",
+            "value": "1161"
+          },
+          {
+            "selected": false,
+            "text": "1165",
+            "value": "1165"
+          },
+          {
+            "selected": false,
+            "text": "1169",
+            "value": "1169"
+          },
+          {
+            "selected": false,
+            "text": "1181",
+            "value": "1181"
+          },
+          {
+            "selected": false,
+            "text": "1184",
+            "value": "1184"
+          },
+          {
+            "selected": false,
+            "text": "1187",
+            "value": "1187"
+          },
+          {
+            "selected": false,
+            "text": "1188",
+            "value": "1188"
+          },
+          {
+            "selected": false,
+            "text": "1194",
+            "value": "1194"
+          },
+          {
+            "selected": false,
+            "text": "1201",
+            "value": "1201"
+          },
+          {
+            "selected": false,
+            "text": "1204",
+            "value": "1204"
+          },
+          {
+            "selected": false,
+            "text": "1212",
+            "value": "1212"
+          },
+          {
+            "selected": false,
+            "text": "1219",
+            "value": "1219"
+          },
+          {
+            "selected": false,
+            "text": "1223",
+            "value": "1223"
+          },
+          {
+            "selected": false,
+            "text": "1229",
+            "value": "1229"
+          },
+          {
+            "selected": false,
+            "text": "1231",
+            "value": "1231"
+          },
+          {
+            "selected": false,
+            "text": "1233",
+            "value": "1233"
+          },
+          {
+            "selected": false,
+            "text": "1236",
+            "value": "1236"
+          },
+          {
+            "selected": false,
+            "text": "1245",
+            "value": "1245"
+          },
+          {
+            "selected": false,
+            "text": "1250",
+            "value": "1250"
+          },
+          {
+            "selected": false,
+            "text": "1252",
+            "value": "1252"
+          },
+          {
+            "selected": false,
+            "text": "1258",
+            "value": "1258"
+          },
+          {
+            "selected": false,
+            "text": "1261",
+            "value": "1261"
+          },
+          {
+            "selected": false,
+            "text": "1271",
+            "value": "1271"
+          },
+          {
+            "selected": false,
+            "text": "1273",
+            "value": "1273"
+          },
+          {
+            "selected": false,
+            "text": "1274",
+            "value": "1274"
+          },
+          {
+            "selected": false,
+            "text": "1281",
+            "value": "1281"
+          },
+          {
+            "selected": false,
+            "text": "1283",
+            "value": "1283"
+          },
+          {
+            "selected": false,
+            "text": "1289",
+            "value": "1289"
+          },
+          {
+            "selected": false,
+            "text": "1296",
+            "value": "1296"
+          },
+          {
+            "selected": false,
+            "text": "1299",
+            "value": "1299"
+          },
+          {
+            "selected": false,
+            "text": "1305",
+            "value": "1305"
+          },
+          {
+            "selected": false,
+            "text": "1309",
+            "value": "1309"
+          },
+          {
+            "selected": false,
+            "text": "1312",
+            "value": "1312"
+          },
+          {
+            "selected": false,
+            "text": "1316",
+            "value": "1316"
+          },
+          {
+            "selected": false,
+            "text": "1318",
+            "value": "1318"
+          },
+          {
+            "selected": false,
+            "text": "1320",
+            "value": "1320"
+          },
+          {
+            "selected": false,
+            "text": "1335",
+            "value": "1335"
+          },
+          {
+            "selected": false,
+            "text": "1338",
+            "value": "1338"
+          },
+          {
+            "selected": false,
+            "text": "1339",
+            "value": "1339"
+          },
+          {
+            "selected": false,
+            "text": "1340",
+            "value": "1340"
+          },
+          {
+            "selected": false,
+            "text": "1345",
+            "value": "1345"
+          },
+          {
+            "selected": false,
+            "text": "1350",
+            "value": "1350"
+          },
+          {
+            "selected": false,
+            "text": "1356",
+            "value": "1356"
+          },
+          {
+            "selected": false,
+            "text": "1360",
+            "value": "1360"
+          },
+          {
+            "selected": false,
+            "text": "1362",
+            "value": "1362"
+          },
+          {
+            "selected": false,
+            "text": "1366",
+            "value": "1366"
+          },
+          {
+            "selected": false,
+            "text": "1368",
+            "value": "1368"
+          },
+          {
+            "selected": false,
+            "text": "1372",
+            "value": "1372"
+          },
+          {
+            "selected": false,
+            "text": "1382",
+            "value": "1382"
+          },
+          {
+            "selected": false,
+            "text": "1397",
+            "value": "1397"
+          },
+          {
+            "selected": false,
+            "text": "1399",
+            "value": "1399"
+          },
+          {
+            "selected": false,
+            "text": "1400",
+            "value": "1400"
+          },
+          {
+            "selected": false,
+            "text": "1407",
+            "value": "1407"
+          },
+          {
+            "selected": false,
+            "text": "1410",
+            "value": "1410"
+          },
+          {
+            "selected": false,
+            "text": "1411",
+            "value": "1411"
+          },
+          {
+            "selected": false,
+            "text": "1412",
+            "value": "1412"
+          },
+          {
+            "selected": false,
+            "text": "1419",
+            "value": "1419"
+          },
+          {
+            "selected": false,
+            "text": "1427",
+            "value": "1427"
+          },
+          {
+            "selected": false,
+            "text": "1430",
+            "value": "1430"
+          },
+          {
+            "selected": false,
+            "text": "1431",
+            "value": "1431"
+          },
+          {
+            "selected": false,
+            "text": "1432",
+            "value": "1432"
+          },
+          {
+            "selected": false,
+            "text": "1435",
+            "value": "1435"
+          },
+          {
+            "selected": false,
+            "text": "1436",
+            "value": "1436"
+          },
+          {
+            "selected": false,
+            "text": "1438",
+            "value": "1438"
+          },
+          {
+            "selected": false,
+            "text": "1453",
+            "value": "1453"
+          },
+          {
+            "selected": false,
+            "text": "1456",
+            "value": "1456"
+          },
+          {
+            "selected": false,
+            "text": "1461",
+            "value": "1461"
+          },
+          {
+            "selected": false,
+            "text": "1472",
+            "value": "1472"
+          },
+          {
+            "selected": false,
+            "text": "1473",
+            "value": "1473"
+          },
+          {
+            "selected": false,
+            "text": "1475",
+            "value": "1475"
+          },
+          {
+            "selected": false,
+            "text": "1476",
+            "value": "1476"
+          },
+          {
+            "selected": false,
+            "text": "1491",
+            "value": "1491"
+          },
+          {
+            "selected": false,
+            "text": "1494",
+            "value": "1494"
+          },
+          {
+            "selected": false,
+            "text": "1501",
+            "value": "1501"
+          },
+          {
+            "selected": false,
+            "text": "1514",
+            "value": "1514"
+          },
+          {
+            "selected": false,
+            "text": "1522",
+            "value": "1522"
+          },
+          {
+            "selected": false,
+            "text": "1524",
+            "value": "1524"
+          },
+          {
+            "selected": false,
+            "text": "1530",
+            "value": "1530"
+          },
+          {
+            "selected": false,
+            "text": "1531",
+            "value": "1531"
+          },
+          {
+            "selected": false,
+            "text": "1547",
+            "value": "1547"
+          },
+          {
+            "selected": false,
+            "text": "1552",
+            "value": "1552"
+          },
+          {
+            "selected": false,
+            "text": "1565",
+            "value": "1565"
+          },
+          {
+            "selected": false,
+            "text": "1577",
+            "value": "1577"
+          },
+          {
+            "selected": false,
+            "text": "1578",
+            "value": "1578"
+          },
+          {
+            "selected": false,
+            "text": "1579",
+            "value": "1579"
+          },
+          {
+            "selected": false,
+            "text": "1580",
+            "value": "1580"
+          },
+          {
+            "selected": false,
+            "text": "1587",
+            "value": "1587"
+          },
+          {
+            "selected": false,
+            "text": "1588",
+            "value": "1588"
+          },
+          {
+            "selected": false,
+            "text": "1595",
+            "value": "1595"
+          },
+          {
+            "selected": false,
+            "text": "1605",
+            "value": "1605"
+          },
+          {
+            "selected": false,
+            "text": "1610",
+            "value": "1610"
+          },
+          {
+            "selected": false,
+            "text": "1612",
+            "value": "1612"
+          },
+          {
+            "selected": false,
+            "text": "1619",
+            "value": "1619"
+          },
+          {
+            "selected": false,
+            "text": "1620",
+            "value": "1620"
+          },
+          {
+            "selected": false,
+            "text": "1621",
+            "value": "1621"
+          },
+          {
+            "selected": false,
+            "text": "1655",
+            "value": "1655"
+          },
+          {
+            "selected": false,
+            "text": "1664",
+            "value": "1664"
+          },
+          {
+            "selected": false,
+            "text": "1674",
+            "value": "1674"
+          },
+          {
+            "selected": false,
+            "text": "1675",
+            "value": "1675"
+          },
+          {
+            "selected": false,
+            "text": "1679",
+            "value": "1679"
+          },
+          {
+            "selected": false,
+            "text": "1690",
+            "value": "1690"
+          },
+          {
+            "selected": false,
+            "text": "1691",
+            "value": "1691"
+          },
+          {
+            "selected": false,
+            "text": "1696",
+            "value": "1696"
+          },
+          {
+            "selected": false,
+            "text": "1697",
+            "value": "1697"
+          },
+          {
+            "selected": false,
+            "text": "1698",
+            "value": "1698"
+          },
+          {
+            "selected": false,
+            "text": "1709",
+            "value": "1709"
+          },
+          {
+            "selected": false,
+            "text": "1717",
+            "value": "1717"
+          },
+          {
+            "selected": false,
+            "text": "1723",
+            "value": "1723"
+          },
+          {
+            "selected": false,
+            "text": "1730",
+            "value": "1730"
+          },
+          {
+            "selected": false,
+            "text": "1734",
+            "value": "1734"
+          },
+          {
+            "selected": false,
+            "text": "1740",
+            "value": "1740"
+          },
+          {
+            "selected": false,
+            "text": "1761",
+            "value": "1761"
+          },
+          {
+            "selected": false,
+            "text": "1788",
+            "value": "1788"
+          },
+          {
+            "selected": false,
+            "text": "1789",
+            "value": "1789"
+          },
+          {
+            "selected": false,
+            "text": "1790",
+            "value": "1790"
+          },
+          {
+            "selected": false,
+            "text": "1791",
+            "value": "1791"
+          },
+          {
+            "selected": false,
+            "text": "1792",
+            "value": "1792"
+          },
+          {
+            "selected": false,
+            "text": "1806",
+            "value": "1806"
+          },
+          {
+            "selected": false,
+            "text": "1816",
+            "value": "1816"
+          },
+          {
+            "selected": false,
+            "text": "1819",
+            "value": "1819"
+          },
+          {
+            "selected": false,
+            "text": "1828",
+            "value": "1828"
+          },
+          {
+            "selected": false,
+            "text": "1835",
+            "value": "1835"
+          },
+          {
+            "selected": false,
+            "text": "1840",
+            "value": "1840"
+          },
+          {
+            "selected": false,
+            "text": "1848",
+            "value": "1848"
+          },
+          {
+            "selected": false,
+            "text": "1857",
+            "value": "1857"
+          },
+          {
+            "selected": false,
+            "text": "1866",
+            "value": "1866"
+          },
+          {
+            "selected": false,
+            "text": "1870",
+            "value": "1870"
+          },
+          {
+            "selected": false,
+            "text": "1872",
+            "value": "1872"
+          },
+          {
+            "selected": false,
+            "text": "1873",
+            "value": "1873"
+          },
+          {
+            "selected": false,
+            "text": "1885",
+            "value": "1885"
+          },
+          {
+            "selected": false,
+            "text": "1896",
+            "value": "1896"
+          },
+          {
+            "selected": false,
+            "text": "1898",
+            "value": "1898"
+          },
+          {
+            "selected": false,
+            "text": "1910",
+            "value": "1910"
+          },
+          {
+            "selected": false,
+            "text": "1911",
+            "value": "1911"
+          },
+          {
+            "selected": false,
+            "text": "1914",
+            "value": "1914"
+          },
+          {
+            "selected": false,
+            "text": "1915",
+            "value": "1915"
+          },
+          {
+            "selected": false,
+            "text": "1917",
+            "value": "1917"
+          },
+          {
+            "selected": false,
+            "text": "1918",
+            "value": "1918"
+          },
+          {
+            "selected": false,
+            "text": "1932",
+            "value": "1932"
+          },
+          {
+            "selected": false,
+            "text": "1960",
+            "value": "1960"
+          },
+          {
+            "selected": false,
+            "text": "1962",
+            "value": "1962"
+          },
+          {
+            "selected": false,
+            "text": "1965",
+            "value": "1965"
+          },
+          {
+            "selected": false,
+            "text": "1966",
+            "value": "1966"
+          },
+          {
+            "selected": false,
+            "text": "1967",
+            "value": "1967"
+          },
+          {
+            "selected": false,
+            "text": "1972",
+            "value": "1972"
+          },
+          {
+            "selected": false,
+            "text": "1974",
+            "value": "1974"
+          },
+          {
+            "selected": false,
+            "text": "1976",
+            "value": "1976"
+          },
+          {
+            "selected": false,
+            "text": "1978",
+            "value": "1978"
+          },
+          {
+            "selected": false,
+            "text": "2003",
+            "value": "2003"
+          },
+          {
+            "selected": false,
+            "text": "2005",
+            "value": "2005"
+          },
+          {
+            "selected": false,
+            "text": "2018",
+            "value": "2018"
+          },
+          {
+            "selected": false,
+            "text": "2019",
+            "value": "2019"
+          },
+          {
+            "selected": false,
+            "text": "2021",
+            "value": "2021"
+          },
+          {
+            "selected": false,
+            "text": "2030",
+            "value": "2030"
+          },
+          {
+            "selected": false,
+            "text": "2038",
+            "value": "2038"
+          },
+          {
+            "selected": false,
+            "text": "2039",
+            "value": "2039"
+          },
+          {
+            "selected": false,
+            "text": "2040",
+            "value": "2040"
+          },
+          {
+            "selected": false,
+            "text": "2042",
+            "value": "2042"
+          },
+          {
+            "selected": false,
+            "text": "2044",
+            "value": "2044"
+          },
+          {
+            "selected": false,
+            "text": "2045",
+            "value": "2045"
+          },
+          {
+            "selected": false,
+            "text": "2046",
+            "value": "2046"
+          },
+          {
+            "selected": false,
+            "text": "2047",
+            "value": "2047"
+          },
+          {
+            "selected": false,
+            "text": "2048",
+            "value": "2048"
+          },
+          {
+            "selected": false,
+            "text": "2049",
+            "value": "2049"
+          },
+          {
+            "selected": false,
+            "text": "2050",
+            "value": "2050"
+          },
+          {
+            "selected": false,
+            "text": "2051",
+            "value": "2051"
+          },
+          {
+            "selected": false,
+            "text": "2052",
+            "value": "2052"
+          },
+          {
+            "selected": false,
+            "text": "2053",
+            "value": "2053"
+          },
+          {
+            "selected": false,
+            "text": "2054",
+            "value": "2054"
+          },
+          {
+            "selected": false,
+            "text": "2055",
+            "value": "2055"
+          },
+          {
+            "selected": false,
+            "text": "2056",
+            "value": "2056"
+          },
+          {
+            "selected": false,
+            "text": "2057",
+            "value": "2057"
+          },
+          {
+            "selected": false,
+            "text": "2058",
+            "value": "2058"
+          },
+          {
+            "selected": false,
+            "text": "2059",
+            "value": "2059"
+          },
+          {
+            "selected": false,
+            "text": "2060",
+            "value": "2060"
+          },
+          {
+            "selected": false,
+            "text": "2061",
+            "value": "2061"
+          },
+          {
+            "selected": false,
+            "text": "2064",
+            "value": "2064"
+          },
+          {
+            "selected": false,
+            "text": "2065",
+            "value": "2065"
+          },
+          {
+            "selected": false,
+            "text": "2066",
+            "value": "2066"
+          },
+          {
+            "selected": false,
+            "text": "2067",
+            "value": "2067"
+          },
+          {
+            "selected": false,
+            "text": "2068",
+            "value": "2068"
+          },
+          {
+            "selected": false,
+            "text": "2069",
+            "value": "2069"
+          },
+          {
+            "selected": false,
+            "text": "2070",
+            "value": "2070"
+          },
+          {
+            "selected": false,
+            "text": "2071",
+            "value": "2071"
+          },
+          {
+            "selected": false,
+            "text": "2072",
+            "value": "2072"
+          },
+          {
+            "selected": false,
+            "text": "2073",
+            "value": "2073"
+          },
+          {
+            "selected": false,
+            "text": "2074",
+            "value": "2074"
+          },
+          {
+            "selected": false,
+            "text": "2075",
+            "value": "2075"
+          },
+          {
+            "selected": false,
+            "text": "2076",
+            "value": "2076"
+          },
+          {
+            "selected": false,
+            "text": "2077",
+            "value": "2077"
+          },
+          {
+            "selected": false,
+            "text": "2078",
+            "value": "2078"
+          },
+          {
+            "selected": false,
+            "text": "2079",
+            "value": "2079"
+          },
+          {
+            "selected": false,
+            "text": "2080",
+            "value": "2080"
+          },
+          {
+            "selected": false,
+            "text": "2081",
+            "value": "2081"
+          },
+          {
+            "selected": false,
+            "text": "2082",
+            "value": "2082"
+          },
+          {
+            "selected": false,
+            "text": "2083",
+            "value": "2083"
+          },
+          {
+            "selected": false,
+            "text": "2084",
+            "value": "2084"
+          },
+          {
+            "selected": false,
+            "text": "2085",
+            "value": "2085"
+          },
+          {
+            "selected": false,
+            "text": "2086",
+            "value": "2086"
+          },
+          {
+            "selected": false,
+            "text": "2087",
+            "value": "2087"
+          },
+          {
+            "selected": false,
+            "text": "2088",
+            "value": "2088"
+          },
+          {
+            "selected": false,
+            "text": "2089",
+            "value": "2089"
+          },
+          {
+            "selected": false,
+            "text": "2090",
+            "value": "2090"
+          },
+          {
+            "selected": false,
+            "text": "2091",
+            "value": "2091"
+          },
+          {
+            "selected": false,
+            "text": "2092",
+            "value": "2092"
+          },
+          {
+            "selected": false,
+            "text": "2093",
+            "value": "2093"
+          },
+          {
+            "selected": false,
+            "text": "2094",
+            "value": "2094"
+          },
+          {
+            "selected": false,
+            "text": "2095",
+            "value": "2095"
+          },
+          {
+            "selected": false,
+            "text": "2096",
+            "value": "2096"
+          },
+          {
+            "selected": false,
+            "text": "2097",
+            "value": "2097"
+          },
+          {
+            "selected": false,
+            "text": "2098",
+            "value": "2098"
+          },
+          {
+            "selected": false,
+            "text": "2100",
+            "value": "2100"
+          },
+          {
+            "selected": false,
+            "text": "2101",
+            "value": "2101"
+          },
+          {
+            "selected": false,
+            "text": "2102",
+            "value": "2102"
+          },
+          {
+            "selected": false,
+            "text": "2104",
+            "value": "2104"
+          },
+          {
+            "selected": false,
+            "text": "2106",
+            "value": "2106"
+          },
+          {
+            "selected": false,
+            "text": "2108",
+            "value": "2108"
+          },
+          {
+            "selected": false,
+            "text": "2109",
+            "value": "2109"
+          },
+          {
+            "selected": false,
+            "text": "2110",
+            "value": "2110"
+          },
+          {
+            "selected": false,
+            "text": "2111",
+            "value": "2111"
+          },
+          {
+            "selected": false,
+            "text": "2112",
+            "value": "2112"
+          },
+          {
+            "selected": false,
+            "text": "2113",
+            "value": "2113"
+          },
+          {
+            "selected": false,
+            "text": "2114",
+            "value": "2114"
+          },
+          {
+            "selected": false,
+            "text": "2115",
+            "value": "2115"
+          },
+          {
+            "selected": false,
+            "text": "2116",
+            "value": "2116"
+          },
+          {
+            "selected": false,
+            "text": "2117",
+            "value": "2117"
+          },
+          {
+            "selected": false,
+            "text": "2118",
+            "value": "2118"
+          },
+          {
+            "selected": false,
+            "text": "2119",
+            "value": "2119"
+          },
+          {
+            "selected": false,
+            "text": "2120",
+            "value": "2120"
+          },
+          {
+            "selected": false,
+            "text": "2121",
+            "value": "2121"
+          },
+          {
+            "selected": false,
+            "text": "2122",
+            "value": "2122"
+          },
+          {
+            "selected": false,
+            "text": "2123",
+            "value": "2123"
+          },
+          {
+            "selected": false,
+            "text": "2124",
+            "value": "2124"
+          },
+          {
+            "selected": false,
+            "text": "2131",
+            "value": "2131"
+          },
+          {
+            "selected": false,
+            "text": "2154",
+            "value": "2154"
+          },
+          {
+            "selected": false,
+            "text": "2163",
+            "value": "2163"
+          },
+          {
+            "selected": false,
+            "text": "2165",
+            "value": "2165"
+          },
+          {
+            "selected": false,
+            "text": "2166",
+            "value": "2166"
+          },
+          {
+            "selected": false,
+            "text": "2167",
+            "value": "2167"
+          },
+          {
+            "selected": false,
+            "text": "2168",
+            "value": "2168"
+          },
+          {
+            "selected": false,
+            "text": "2169",
+            "value": "2169"
+          },
+          {
+            "selected": false,
+            "text": "2170",
+            "value": "2170"
+          },
+          {
+            "selected": false,
+            "text": "2171",
+            "value": "2171"
+          },
+          {
+            "selected": false,
+            "text": "2172",
+            "value": "2172"
+          },
+          {
+            "selected": false,
+            "text": "2173",
+            "value": "2173"
+          },
+          {
+            "selected": false,
+            "text": "2174",
+            "value": "2174"
+          },
+          {
+            "selected": false,
+            "text": "2175",
+            "value": "2175"
+          },
+          {
+            "selected": false,
+            "text": "2176",
+            "value": "2176"
+          },
+          {
+            "selected": false,
+            "text": "2177",
+            "value": "2177"
+          },
+          {
+            "selected": false,
+            "text": "2178",
+            "value": "2178"
+          },
+          {
+            "selected": false,
+            "text": "2179",
+            "value": "2179"
+          },
+          {
+            "selected": false,
+            "text": "2180",
+            "value": "2180"
+          },
+          {
+            "selected": false,
+            "text": "2181",
+            "value": "2181"
+          },
+          {
+            "selected": false,
+            "text": "2182",
+            "value": "2182"
+          },
+          {
+            "selected": false,
+            "text": "2183",
+            "value": "2183"
+          },
+          {
+            "selected": false,
+            "text": "2184",
+            "value": "2184"
+          },
+          {
+            "selected": false,
+            "text": "2185",
+            "value": "2185"
+          },
+          {
+            "selected": false,
+            "text": "2186",
+            "value": "2186"
+          },
+          {
+            "selected": false,
+            "text": "2187",
+            "value": "2187"
+          },
+          {
+            "selected": false,
+            "text": "2188",
+            "value": "2188"
+          },
+          {
+            "selected": false,
+            "text": "2189",
+            "value": "2189"
+          },
+          {
+            "selected": false,
+            "text": "2190",
+            "value": "2190"
+          },
+          {
+            "selected": false,
+            "text": "2191",
+            "value": "2191"
+          },
+          {
+            "selected": false,
+            "text": "2192",
+            "value": "2192"
+          },
+          {
+            "selected": false,
+            "text": "2193",
+            "value": "2193"
+          },
+          {
+            "selected": false,
+            "text": "2194",
+            "value": "2194"
+          },
+          {
+            "selected": false,
+            "text": "2195",
+            "value": "2195"
+          },
+          {
+            "selected": false,
+            "text": "2196",
+            "value": "2196"
+          },
+          {
+            "selected": false,
+            "text": "2197",
+            "value": "2197"
+          },
+          {
+            "selected": false,
+            "text": "2198",
+            "value": "2198"
+          },
+          {
+            "selected": false,
+            "text": "2199",
+            "value": "2199"
+          },
+          {
+            "selected": false,
+            "text": "2200",
+            "value": "2200"
+          },
+          {
+            "selected": false,
+            "text": "2201",
+            "value": "2201"
+          },
+          {
+            "selected": false,
+            "text": "2202",
+            "value": "2202"
+          },
+          {
+            "selected": false,
+            "text": "2203",
+            "value": "2203"
+          },
+          {
+            "selected": false,
+            "text": "2204",
+            "value": "2204"
+          },
+          {
+            "selected": false,
+            "text": "2205",
+            "value": "2205"
+          },
+          {
+            "selected": false,
+            "text": "2206",
+            "value": "2206"
+          },
+          {
+            "selected": false,
+            "text": "2207",
+            "value": "2207"
+          },
+          {
+            "selected": false,
+            "text": "2208",
+            "value": "2208"
+          },
+          {
+            "selected": false,
+            "text": "2209",
+            "value": "2209"
+          },
+          {
+            "selected": false,
+            "text": "2210",
+            "value": "2210"
+          },
+          {
+            "selected": false,
+            "text": "2211",
+            "value": "2211"
+          },
+          {
+            "selected": false,
+            "text": "2212",
+            "value": "2212"
+          },
+          {
+            "selected": false,
+            "text": "2213",
+            "value": "2213"
+          },
+          {
+            "selected": false,
+            "text": "2214",
+            "value": "2214"
+          },
+          {
+            "selected": false,
+            "text": "2215",
+            "value": "2215"
+          },
+          {
+            "selected": false,
+            "text": "2216",
+            "value": "2216"
+          },
+          {
+            "selected": false,
+            "text": "2217",
+            "value": "2217"
+          },
+          {
+            "selected": false,
+            "text": "2218",
+            "value": "2218"
+          },
+          {
+            "selected": false,
+            "text": "2219",
+            "value": "2219"
+          },
+          {
+            "selected": false,
+            "text": "2220",
+            "value": "2220"
+          },
+          {
+            "selected": false,
+            "text": "2221",
+            "value": "2221"
+          },
+          {
+            "selected": false,
+            "text": "2222",
+            "value": "2222"
+          },
+          {
+            "selected": false,
+            "text": "2223",
+            "value": "2223"
+          },
+          {
+            "selected": false,
+            "text": "2224",
+            "value": "2224"
+          },
+          {
+            "selected": false,
+            "text": "2225",
+            "value": "2225"
+          },
+          {
+            "selected": false,
+            "text": "2226",
+            "value": "2226"
+          },
+          {
+            "selected": false,
+            "text": "2227",
+            "value": "2227"
+          },
+          {
+            "selected": false,
+            "text": "2228",
+            "value": "2228"
+          },
+          {
+            "selected": false,
+            "text": "2229",
+            "value": "2229"
+          },
+          {
+            "selected": false,
+            "text": "2230",
+            "value": "2230"
+          },
+          {
+            "selected": false,
+            "text": "2231",
+            "value": "2231"
+          },
+          {
+            "selected": false,
+            "text": "2232",
+            "value": "2232"
+          },
+          {
+            "selected": false,
+            "text": "2233",
+            "value": "2233"
+          },
+          {
+            "selected": false,
+            "text": "2234",
+            "value": "2234"
+          },
+          {
+            "selected": false,
+            "text": "2235",
+            "value": "2235"
+          },
+          {
+            "selected": false,
+            "text": "2236",
+            "value": "2236"
+          },
+          {
+            "selected": false,
+            "text": "2237",
+            "value": "2237"
+          },
+          {
+            "selected": false,
+            "text": "2238",
+            "value": "2238"
+          },
+          {
+            "selected": false,
+            "text": "2239",
+            "value": "2239"
+          },
+          {
+            "selected": false,
+            "text": "2240",
+            "value": "2240"
+          },
+          {
+            "selected": false,
+            "text": "2241",
+            "value": "2241"
+          },
+          {
+            "selected": false,
+            "text": "2249",
+            "value": "2249"
+          },
+          {
+            "selected": false,
+            "text": "2252",
+            "value": "2252"
+          },
+          {
+            "selected": false,
+            "text": "2260",
+            "value": "2260"
+          },
+          {
+            "selected": false,
+            "text": "2261",
+            "value": "2261"
+          },
+          {
+            "selected": false,
+            "text": "2262",
+            "value": "2262"
+          },
+          {
+            "selected": false,
+            "text": "2268",
+            "value": "2268"
+          },
+          {
+            "selected": false,
+            "text": "2269",
+            "value": "2269"
+          },
+          {
+            "selected": false,
+            "text": "2271",
+            "value": "2271"
+          },
+          {
+            "selected": false,
+            "text": "2272",
+            "value": "2272"
+          },
+          {
+            "selected": false,
+            "text": "2279",
+            "value": "2279"
+          },
+          {
+            "selected": false,
+            "text": "2280",
+            "value": "2280"
+          },
+          {
+            "selected": false,
+            "text": "2281",
+            "value": "2281"
+          },
+          {
+            "selected": false,
+            "text": "2282",
+            "value": "2282"
+          },
+          {
+            "selected": false,
+            "text": "2283",
+            "value": "2283"
+          },
+          {
+            "selected": false,
+            "text": "2284",
+            "value": "2284"
+          },
+          {
+            "selected": false,
+            "text": "2285",
+            "value": "2285"
+          },
+          {
+            "selected": false,
+            "text": "2286",
+            "value": "2286"
+          },
+          {
+            "selected": false,
+            "text": "2287",
+            "value": "2287"
+          },
+          {
+            "selected": false,
+            "text": "2288",
+            "value": "2288"
+          },
+          {
+            "selected": false,
+            "text": "2289",
+            "value": "2289"
+          },
+          {
+            "selected": false,
+            "text": "2290",
+            "value": "2290"
+          },
+          {
+            "selected": false,
+            "text": "2291",
+            "value": "2291"
+          },
+          {
+            "selected": false,
+            "text": "2292",
+            "value": "2292"
+          },
+          {
+            "selected": false,
+            "text": "2293",
+            "value": "2293"
+          },
+          {
+            "selected": false,
+            "text": "2294",
+            "value": "2294"
+          },
+          {
+            "selected": false,
+            "text": "2295",
+            "value": "2295"
+          },
+          {
+            "selected": false,
+            "text": "2296",
+            "value": "2296"
+          },
+          {
+            "selected": false,
+            "text": "2297",
+            "value": "2297"
+          },
+          {
+            "selected": false,
+            "text": "2298",
+            "value": "2298"
+          },
+          {
+            "selected": false,
+            "text": "2299",
+            "value": "2299"
+          },
+          {
+            "selected": false,
+            "text": "2300",
+            "value": "2300"
+          },
+          {
+            "selected": false,
+            "text": "2301",
+            "value": "2301"
+          },
+          {
+            "selected": false,
+            "text": "2302",
+            "value": "2302"
+          },
+          {
+            "selected": false,
+            "text": "2303",
+            "value": "2303"
+          },
+          {
+            "selected": false,
+            "text": "2304",
+            "value": "2304"
+          },
+          {
+            "selected": false,
+            "text": "2305",
+            "value": "2305"
+          },
+          {
+            "selected": false,
+            "text": "2306",
+            "value": "2306"
+          },
+          {
+            "selected": false,
+            "text": "2307",
+            "value": "2307"
+          },
+          {
+            "selected": false,
+            "text": "2308",
+            "value": "2308"
+          },
+          {
+            "selected": false,
+            "text": "2309",
+            "value": "2309"
+          },
+          {
+            "selected": false,
+            "text": "2310",
+            "value": "2310"
+          },
+          {
+            "selected": false,
+            "text": "2311",
+            "value": "2311"
+          },
+          {
+            "selected": false,
+            "text": "2312",
+            "value": "2312"
+          },
+          {
+            "selected": false,
+            "text": "2313",
+            "value": "2313"
+          },
+          {
+            "selected": false,
+            "text": "2314",
+            "value": "2314"
+          },
+          {
+            "selected": false,
+            "text": "2315",
+            "value": "2315"
+          },
+          {
+            "selected": false,
+            "text": "2316",
+            "value": "2316"
+          },
+          {
+            "selected": false,
+            "text": "2317",
+            "value": "2317"
+          },
+          {
+            "selected": false,
+            "text": "2318",
+            "value": "2318"
+          },
+          {
+            "selected": false,
+            "text": "2319",
+            "value": "2319"
+          },
+          {
+            "selected": false,
+            "text": "2320",
+            "value": "2320"
+          },
+          {
+            "selected": false,
+            "text": "2321",
+            "value": "2321"
+          },
+          {
+            "selected": false,
+            "text": "2322",
+            "value": "2322"
+          },
+          {
+            "selected": false,
+            "text": "2323",
+            "value": "2323"
+          },
+          {
+            "selected": false,
+            "text": "2324",
+            "value": "2324"
+          },
+          {
+            "selected": false,
+            "text": "2325",
+            "value": "2325"
+          },
+          {
+            "selected": false,
+            "text": "2326",
+            "value": "2326"
+          },
+          {
+            "selected": false,
+            "text": "2327",
+            "value": "2327"
+          },
+          {
+            "selected": false,
+            "text": "2328",
+            "value": "2328"
+          },
+          {
+            "selected": false,
+            "text": "2329",
+            "value": "2329"
+          },
+          {
+            "selected": false,
+            "text": "2330",
+            "value": "2330"
+          },
+          {
+            "selected": false,
+            "text": "2331",
+            "value": "2331"
+          },
+          {
+            "selected": false,
+            "text": "2332",
+            "value": "2332"
+          },
+          {
+            "selected": false,
+            "text": "2333",
+            "value": "2333"
+          },
+          {
+            "selected": false,
+            "text": "2334",
+            "value": "2334"
+          },
+          {
+            "selected": false,
+            "text": "2335",
+            "value": "2335"
+          },
+          {
+            "selected": false,
+            "text": "2336",
+            "value": "2336"
+          },
+          {
+            "selected": false,
+            "text": "2337",
+            "value": "2337"
+          },
+          {
+            "selected": false,
+            "text": "2338",
+            "value": "2338"
+          },
+          {
+            "selected": false,
+            "text": "2339",
+            "value": "2339"
+          },
+          {
+            "selected": false,
+            "text": "2340",
+            "value": "2340"
+          },
+          {
+            "selected": false,
+            "text": "2341",
+            "value": "2341"
+          },
+          {
+            "selected": false,
+            "text": "2342",
+            "value": "2342"
+          },
+          {
+            "selected": false,
+            "text": "2343",
+            "value": "2343"
+          },
+          {
+            "selected": false,
+            "text": "2344",
+            "value": "2344"
+          },
+          {
+            "selected": false,
+            "text": "2345",
+            "value": "2345"
+          },
+          {
+            "selected": false,
+            "text": "2346",
+            "value": "2346"
+          },
+          {
+            "selected": false,
+            "text": "2347",
+            "value": "2347"
+          },
+          {
+            "selected": false,
+            "text": "2348",
+            "value": "2348"
+          },
+          {
+            "selected": false,
+            "text": "2349",
+            "value": "2349"
+          },
+          {
+            "selected": false,
+            "text": "2350",
+            "value": "2350"
+          },
+          {
+            "selected": false,
+            "text": "2351",
+            "value": "2351"
+          },
+          {
+            "selected": false,
+            "text": "2352",
+            "value": "2352"
+          },
+          {
+            "selected": false,
+            "text": "2353",
+            "value": "2353"
+          },
+          {
+            "selected": false,
+            "text": "2360",
+            "value": "2360"
+          },
+          {
+            "selected": false,
+            "text": "2361",
+            "value": "2361"
+          },
+          {
+            "selected": false,
+            "text": "2373",
+            "value": "2373"
+          },
+          {
+            "selected": false,
+            "text": "2375",
+            "value": "2375"
+          },
+          {
+            "selected": false,
+            "text": "2380",
+            "value": "2380"
+          },
+          {
+            "selected": false,
+            "text": "2383",
+            "value": "2383"
+          },
+          {
+            "selected": false,
+            "text": "2391",
+            "value": "2391"
+          },
+          {
+            "selected": false,
+            "text": "2392",
+            "value": "2392"
+          },
+          {
+            "selected": false,
+            "text": "2393",
+            "value": "2393"
+          },
+          {
+            "selected": false,
+            "text": "2394",
+            "value": "2394"
+          },
+          {
+            "selected": false,
+            "text": "2395",
+            "value": "2395"
+          },
+          {
+            "selected": false,
+            "text": "2396",
+            "value": "2396"
+          },
+          {
+            "selected": false,
+            "text": "2397",
+            "value": "2397"
+          },
+          {
+            "selected": false,
+            "text": "2398",
+            "value": "2398"
+          },
+          {
+            "selected": false,
+            "text": "2399",
+            "value": "2399"
+          },
+          {
+            "selected": false,
+            "text": "2400",
+            "value": "2400"
+          },
+          {
+            "selected": false,
+            "text": "2401",
+            "value": "2401"
+          },
+          {
+            "selected": false,
+            "text": "2402",
+            "value": "2402"
+          },
+          {
+            "selected": false,
+            "text": "2403",
+            "value": "2403"
+          },
+          {
+            "selected": false,
+            "text": "2404",
+            "value": "2404"
+          },
+          {
+            "selected": false,
+            "text": "2405",
+            "value": "2405"
+          },
+          {
+            "selected": false,
+            "text": "2406",
+            "value": "2406"
+          },
+          {
+            "selected": false,
+            "text": "2407",
+            "value": "2407"
+          },
+          {
+            "selected": false,
+            "text": "2408",
+            "value": "2408"
+          },
+          {
+            "selected": false,
+            "text": "2409",
+            "value": "2409"
+          },
+          {
+            "selected": false,
+            "text": "2410",
+            "value": "2410"
+          },
+          {
+            "selected": false,
+            "text": "2411",
+            "value": "2411"
+          },
+          {
+            "selected": false,
+            "text": "2412",
+            "value": "2412"
+          },
+          {
+            "selected": false,
+            "text": "2413",
+            "value": "2413"
+          },
+          {
+            "selected": false,
+            "text": "2414",
+            "value": "2414"
+          },
+          {
+            "selected": false,
+            "text": "2415",
+            "value": "2415"
+          },
+          {
+            "selected": false,
+            "text": "2416",
+            "value": "2416"
+          },
+          {
+            "selected": false,
+            "text": "2417",
+            "value": "2417"
+          },
+          {
+            "selected": false,
+            "text": "2418",
+            "value": "2418"
+          },
+          {
+            "selected": false,
+            "text": "2419",
+            "value": "2419"
+          },
+          {
+            "selected": false,
+            "text": "2420",
+            "value": "2420"
+          },
+          {
+            "selected": false,
+            "text": "2421",
+            "value": "2421"
+          },
+          {
+            "selected": false,
+            "text": "2422",
+            "value": "2422"
+          },
+          {
+            "selected": false,
+            "text": "2423",
+            "value": "2423"
+          },
+          {
+            "selected": false,
+            "text": "2424",
+            "value": "2424"
+          },
+          {
+            "selected": false,
+            "text": "2425",
+            "value": "2425"
+          },
+          {
+            "selected": false,
+            "text": "2426",
+            "value": "2426"
+          },
+          {
+            "selected": false,
+            "text": "2427",
+            "value": "2427"
+          },
+          {
+            "selected": false,
+            "text": "2428",
+            "value": "2428"
+          },
+          {
+            "selected": false,
+            "text": "2429",
+            "value": "2429"
+          },
+          {
+            "selected": false,
+            "text": "2430",
+            "value": "2430"
+          },
+          {
+            "selected": false,
+            "text": "2431",
+            "value": "2431"
+          },
+          {
+            "selected": false,
+            "text": "2432",
+            "value": "2432"
+          },
+          {
+            "selected": false,
+            "text": "2433",
+            "value": "2433"
+          },
+          {
+            "selected": false,
+            "text": "2435",
+            "value": "2435"
+          },
+          {
+            "selected": false,
+            "text": "2436",
+            "value": "2436"
+          },
+          {
+            "selected": false,
+            "text": "2437",
+            "value": "2437"
+          },
+          {
+            "selected": false,
+            "text": "2438",
+            "value": "2438"
+          },
+          {
+            "selected": false,
+            "text": "2439",
+            "value": "2439"
+          },
+          {
+            "selected": false,
+            "text": "2440",
+            "value": "2440"
+          }
+        ],
+        "query": "{\"find\": \"terms\", \"field\": \"clientPort\", \"query\": \"\"}",
+        "refresh": 0,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "datasource": "TD-SMB-Resp",
+        "filters": [],
+        "hide": 0,
+        "label": "",
+        "name": "Filter",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"]
+  },
+  "timezone": "",
+  "title": "SMB-Monitor",
+  "uid": "smb-monitor",
+  "version": 3
+}

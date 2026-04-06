@@ -1,0 +1,1867 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "sap-hana-dashboard",
+    "url": "/d/ybLJkoJ4k/sap-hana-dashboard",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2023-02-16T04:56:25Z",
+    "updated": "2023-02-16T04:56:25Z",
+    "updatedBy": "admin",
+    "createdBy": "admin",
+    "version": 1,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": ""
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "hideControls": false,
+  "id": 2441,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "TD-sap_host_services",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "UsedSize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AllocMem"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 196
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 9,
+        "x": 0,
+        "y": 0
+      },
+      "id": 8,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Transaction ID"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:142",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:140",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "logs"
+            }
+          ],
+          "query": "",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "SAP Services",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "ACTIVE_STATUS": 8,
+              "COORDINATOR_TYPE": 9,
+              "DETAIL": 10,
+              "IS_DATABASE_LOCAL": 11,
+              "PORT": 12,
+              "SQL_PORT": 13,
+              "_id": 0,
+              "_index": 1,
+              "_source": 2,
+              "_type": 3,
+              "i_HOST": 14,
+              "i_PROCESS_ID": 7,
+              "i_SERVICE_NAME": 6,
+              "i_url": 4,
+              "ts": 5
+            },
+            "renameByName": {
+              "ACQUIRED_LOCK_COUNT": "LockCount",
+              "ACTIVE_STATEMENT_COUNT": "ActStatementCount",
+              "ACTIVE_STATUS": "",
+              "ALLOCATED_MEMORY_SIZE": "AllocMem",
+              "CURRENT_STATEMENT_SEQUENCE": "CurrStatSeq",
+              "EXECUTED_STATEMENT_COUNT": "ExecStatmentCount",
+              "LOCK_WAIT_COUNT": "LockWaitCount",
+              "LOCK_WAIT_TIME": "LocakWaittime",
+              "LOGGING_ENABLED": "LogEnabled",
+              "LOG_SIZE": "LogSize",
+              "PORT": "Port",
+              "PRIMARY_TRANSACTION_ID": "PrimTranID",
+              "TRANSACTION_ID": "Transaction ID",
+              "TRANSACTION_SEQUENCE": "TranSeq",
+              "UPDATE_TRANSACTION_ID": "UpdTranID",
+              "USED_SIZE": "UsedSize",
+              "VOLUME_ID": "VolID",
+              "d_ALERT_TIMESTAMP": "Time",
+              "d_END_TIME": "EndTime",
+              "d_SERVER_TIMESTAMP": "Time",
+              "d_START_TIME": "StartTime",
+              "i_ALERT_HOST": "Host",
+              "i_ALERT_ID": "ID",
+              "i_ALERT_NAME   ": "Name",
+              "i_ALERT_RATING": "AlertLevel",
+              "i_ALERT_USERACTION": "UserAction",
+              "i_CONNECTION_ID": "ConnID",
+              "i_HOST": "Host",
+              "i_INDEX": "Index",
+              "i_PROCESS_ID": "PID",
+              "i_SERVICE_NAME": "ServiceName",
+              "i_TRANSACTION_STATUS": "Status",
+              "i_TRANSACTION_TYPE": "Type",
+              "i_USAGE_TYPE": "UsedType",
+              "i_url": "URL",
+              "index,TRANSACTION_ID": "ID",
+              "ts": "Time"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-sap_alerts",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "UsedSize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AllocMem"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 196
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 15,
+        "x": 9,
+        "y": 0
+      },
+      "id": 10,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Transaction ID"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:142",
+              "field": "d_ALERT_TIMESTAMP",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:140",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "logs"
+            }
+          ],
+          "query": "",
+          "refId": "A",
+          "timeField": "d_ALERT_TIMESTAMP"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "SAP Alerts",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "ALERT_DESCRIPTION": 7,
+              "ALERT_DETAILS": 8,
+              "ALERT_PORT": 9,
+              "SCHEDULE": 10,
+              "SNAPSHOT_ID": 11,
+              "_id": 0,
+              "_index": 1,
+              "_source": 2,
+              "_type": 3,
+              "d_ALERT_TIMESTAMP": 6,
+              "i_ALERT_HOST": 12,
+              "i_ALERT_ID": 13,
+              "i_ALERT_NAME   ": 14,
+              "i_ALERT_RATING": 5,
+              "i_ALERT_USERACTION": 15,
+              "i_INDEX": 16,
+              "i_url": 4,
+              "ts": 17
+            },
+            "renameByName": {
+              "ACQUIRED_LOCK_COUNT": "LockCount",
+              "ACTIVE_STATEMENT_COUNT": "ActStatementCount",
+              "ALLOCATED_MEMORY_SIZE": "AllocMem",
+              "CURRENT_STATEMENT_SEQUENCE": "CurrStatSeq",
+              "EXECUTED_STATEMENT_COUNT": "ExecStatmentCount",
+              "LOCK_WAIT_COUNT": "LockWaitCount",
+              "LOCK_WAIT_TIME": "LocakWaittime",
+              "LOGGING_ENABLED": "LogEnabled",
+              "LOG_SIZE": "LogSize",
+              "PORT": "Port",
+              "PRIMARY_TRANSACTION_ID": "PrimTranID",
+              "TRANSACTION_ID": "Transaction ID",
+              "TRANSACTION_SEQUENCE": "TranSeq",
+              "UPDATE_TRANSACTION_ID": "UpdTranID",
+              "USED_SIZE": "UsedSize",
+              "VOLUME_ID": "VolID",
+              "d_ALERT_TIMESTAMP": "Time",
+              "d_END_TIME": "EndTime",
+              "d_SERVER_TIMESTAMP": "Time",
+              "d_START_TIME": "StartTime",
+              "i_ALERT_HOST": "Host",
+              "i_ALERT_ID": "ID",
+              "i_ALERT_NAME   ": "Name",
+              "i_ALERT_RATING": "AlertLevel",
+              "i_ALERT_USERACTION": "UserAction",
+              "i_CONNECTION_ID": "ConnID",
+              "i_HOST": "Host",
+              "i_INDEX": "Index",
+              "i_TRANSACTION_STATUS": "Status",
+              "i_TRANSACTION_TYPE": "Type",
+              "i_USAGE_TYPE": "UsedType",
+              "i_url": "URL",
+              "index,TRANSACTION_ID": "ID",
+              "ts": ""
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-sap-host-disk-usage",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "UsedSize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AllocMem"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 196
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 9,
+        "x": 0,
+        "y": 6
+      },
+      "id": 9,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "UsedSize"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:142",
+              "field": "d_SERVER_TIMESTAMP",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:140",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "logs"
+            }
+          ],
+          "query": "",
+          "refId": "A",
+          "timeField": "d_SERVER_TIMESTAMP"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Disk Usage Stats",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "USED_SIZE": 2,
+              "_id": 3,
+              "_index": 4,
+              "_source": 5,
+              "_type": 6,
+              "d_SERVER_TIMESTAMP": 8,
+              "i_HOST": 0,
+              "i_USAGE_TYPE": 1,
+              "i_url": 7
+            },
+            "renameByName": {
+              "ACQUIRED_LOCK_COUNT": "LockCount",
+              "ACTIVE_STATEMENT_COUNT": "ActStatementCount",
+              "ALLOCATED_MEMORY_SIZE": "AllocMem",
+              "CURRENT_STATEMENT_SEQUENCE": "CurrStatSeq",
+              "EXECUTED_STATEMENT_COUNT": "ExecStatmentCount",
+              "LOCK_WAIT_COUNT": "LockWaitCount",
+              "LOCK_WAIT_TIME": "LocakWaittime",
+              "LOGGING_ENABLED": "LogEnabled",
+              "LOG_SIZE": "LogSize",
+              "PORT": "Port",
+              "PRIMARY_TRANSACTION_ID": "PrimTranID",
+              "TRANSACTION_ID": "Transaction ID",
+              "TRANSACTION_SEQUENCE": "TranSeq",
+              "UPDATE_TRANSACTION_ID": "UpdTranID",
+              "USED_SIZE": "UsedSize",
+              "VOLUME_ID": "VolID",
+              "d_END_TIME": "EndTime",
+              "d_SERVER_TIMESTAMP": "Time",
+              "d_START_TIME": "StartTime",
+              "i_CONNECTION_ID": "ConnID",
+              "i_HOST": "Host",
+              "i_TRANSACTION_STATUS": "Status",
+              "i_TRANSACTION_TYPE": "Type",
+              "i_USAGE_TYPE": "UsedType",
+              "i_url": "URL",
+              "index,TRANSACTION_ID": "ID"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sap_host_load_history",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max DISK_SIZE"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max DISK_USED"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MEMORY_ALLOCATION_LIMIT"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MEMORY_TOTAL_RESIDENT"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MEMORY_USED"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "NETWORK_IN"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "NETWORK_OUT"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average CPU"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 14,
+        "w": 15,
+        "x": 9,
+        "y": 6
+      },
+      "hiddenSeries": false,
+      "id": 12,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "alias": "Average CPU",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:142",
+              "field": "d_TIME",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:140",
+              "field": "DISK_SIZE",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:540",
+              "field": "DISK_USED",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:552",
+              "field": "MEMORY_SIZE",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:559",
+              "field": "MEMORY_USED",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:574",
+              "field": "CPU",
+              "id": "6",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "",
+          "refId": "A",
+          "timeField": "d_TIME"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "SAP Host Load Statistics",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "USED_SIZE": 2,
+              "_id": 3,
+              "_index": 4,
+              "_source": 5,
+              "_type": 6,
+              "d_SERVER_TIMESTAMP": 8,
+              "i_HOST": 0,
+              "i_USAGE_TYPE": 1,
+              "i_url": 7
+            },
+            "renameByName": {
+              "ACQUIRED_LOCK_COUNT": "LockCount",
+              "ACTIVE_STATEMENT_COUNT": "ActStatementCount",
+              "ALLOCATED_MEMORY_SIZE": "AllocMem",
+              "CURRENT_STATEMENT_SEQUENCE": "CurrStatSeq",
+              "EXECUTED_STATEMENT_COUNT": "ExecStatmentCount",
+              "LOCK_WAIT_COUNT": "LockWaitCount",
+              "LOCK_WAIT_TIME": "LocakWaittime",
+              "LOGGING_ENABLED": "LogEnabled",
+              "LOG_SIZE": "LogSize",
+              "PORT": "Port",
+              "PRIMARY_TRANSACTION_ID": "PrimTranID",
+              "TRANSACTION_ID": "Transaction ID",
+              "TRANSACTION_SEQUENCE": "TranSeq",
+              "UPDATE_TRANSACTION_ID": "UpdTranID",
+              "USED_SIZE": "UsedSize",
+              "VOLUME_ID": "VolID",
+              "d_END_TIME": "EndTime",
+              "d_SERVER_TIMESTAMP": "Time",
+              "d_START_TIME": "StartTime",
+              "d_TIME": "Time",
+              "i_CONNECTION_ID": "ConnID",
+              "i_HOST": "Host",
+              "i_TRANSACTION_STATUS": "Status",
+              "i_TRANSACTION_TYPE": "Type",
+              "i_USAGE_TYPE": "UsedType",
+              "i_url": "URL",
+              "index,TRANSACTION_ID": "ID"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:508",
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:509",
+          "format": "percent",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-sap_transactions",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "EndTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AllocMem"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 196
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 20
+      },
+      "id": 7,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Transaction ID"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:142",
+              "field": "d_START_TIME",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:140",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "logs"
+            }
+          ],
+          "query": "",
+          "refId": "A",
+          "timeField": "d_START_TIME"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Transaction Status",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "ACQUIRED_LOCK_COUNT": 7,
+              "ACTIVE_STATEMENT_COUNT": 8,
+              "ALLOCATED_MEMORY_SIZE": 9,
+              "CURRENT_STATEMENT_SEQUENCE": 11,
+              "EXECUTED_STATEMENT_COUNT": 10,
+              "LOCK_WAIT_COUNT": 12,
+              "LOCK_WAIT_TIME": 13,
+              "LOGGING_ENABLED": 14,
+              "LOG_SIZE": 15,
+              "PORT": 16,
+              "PRIMARY_TRANSACTION_ID": 17,
+              "TRANSACTION_ID": 0,
+              "TRANSACTION_SEQUENCE": 18,
+              "UPDATE_TRANSACTION_ID": 19,
+              "VOLUME_ID": 20,
+              "_id": 21,
+              "_index": 22,
+              "_source": 23,
+              "_type": 24,
+              "d_END_TIME": 5,
+              "d_START_TIME": 4,
+              "i_CONNECTION_ID": 1,
+              "i_HOST": 6,
+              "i_TRANSACTION_STATUS": 3,
+              "i_TRANSACTION_TYPE": 2,
+              "i_url": 25,
+              "index,TRANSACTION_ID": 26
+            },
+            "renameByName": {
+              "ACQUIRED_LOCK_COUNT": "LockCount",
+              "ACTIVE_STATEMENT_COUNT": "ActStatementCount",
+              "ALLOCATED_MEMORY_SIZE": "AllocMem",
+              "CURRENT_STATEMENT_SEQUENCE": "CurrStatSeq",
+              "EXECUTED_STATEMENT_COUNT": "ExecStatmentCount",
+              "LOCK_WAIT_COUNT": "LockWaitCount",
+              "LOCK_WAIT_TIME": "LocakWaittime",
+              "LOGGING_ENABLED": "LogEnabled",
+              "LOG_SIZE": "LogSize",
+              "PORT": "Port",
+              "PRIMARY_TRANSACTION_ID": "PrimTranID",
+              "TRANSACTION_ID": "Transaction ID",
+              "TRANSACTION_SEQUENCE": "TranSeq",
+              "UPDATE_TRANSACTION_ID": "UpdTranID",
+              "VOLUME_ID": "VolID",
+              "d_END_TIME": "EndTime",
+              "d_START_TIME": "StartTime",
+              "i_CONNECTION_ID": "ConnID",
+              "i_HOST": "Host",
+              "i_TRANSACTION_STATUS": "Status",
+              "i_TRANSACTION_TYPE": "Type",
+              "index,TRANSACTION_ID": "ID"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-sap_host_load_history",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DISK_SIZE"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DISK_USED"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MEMORY_ALLOCATION_LIMIT"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MEMORY_TOTAL_RESIDENT"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MEMORY_USED"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "NETWORK_IN"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "NETWORK_OUT"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MEMORY_RESIDENT"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MEMORY_SIZE"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 34
+      },
+      "id": 11,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "CPU"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:142",
+              "field": "d_TIME",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:140",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "logs"
+            }
+          ],
+          "query": "",
+          "refId": "A",
+          "timeField": "d_TIME"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "SAP Host Load Statistics",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "USED_SIZE": 2,
+              "_id": 3,
+              "_index": 4,
+              "_source": 5,
+              "_type": 6,
+              "d_SERVER_TIMESTAMP": 8,
+              "i_HOST": 0,
+              "i_USAGE_TYPE": 1,
+              "i_url": 7
+            },
+            "renameByName": {
+              "ACQUIRED_LOCK_COUNT": "LockCount",
+              "ACTIVE_STATEMENT_COUNT": "ActStatementCount",
+              "ALLOCATED_MEMORY_SIZE": "AllocMem",
+              "CURRENT_STATEMENT_SEQUENCE": "CurrStatSeq",
+              "EXECUTED_STATEMENT_COUNT": "ExecStatmentCount",
+              "LOCK_WAIT_COUNT": "LockWaitCount",
+              "LOCK_WAIT_TIME": "LocakWaittime",
+              "LOGGING_ENABLED": "LogEnabled",
+              "LOG_SIZE": "LogSize",
+              "PORT": "Port",
+              "PRIMARY_TRANSACTION_ID": "PrimTranID",
+              "TRANSACTION_ID": "Transaction ID",
+              "TRANSACTION_SEQUENCE": "TranSeq",
+              "UPDATE_TRANSACTION_ID": "UpdTranID",
+              "USED_SIZE": "UsedSize",
+              "VOLUME_ID": "VolID",
+              "d_END_TIME": "EndTime",
+              "d_SERVER_TIMESTAMP": "Time",
+              "d_START_TIME": "StartTime",
+              "d_TIME": "Time",
+              "i_CONNECTION_ID": "ConnID",
+              "i_HOST": "Host",
+              "i_TRANSACTION_STATUS": "Status",
+              "i_TRANSACTION_TYPE": "Type",
+              "i_USAGE_TYPE": "UsedType",
+              "i_url": "URL",
+              "index,TRANSACTION_ID": "ID"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sap_connections",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 13,
+        "w": 12,
+        "x": 0,
+        "y": 48
+      },
+      "hiddenSeries": false,
+      "id": 2,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_USER_NAME}}-{{i_CONNECTION_STATUS}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:551",
+              "fake": true,
+              "field": "i_USER_NAME",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": null,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:368",
+              "fake": true,
+              "field": "i_CONNECTION_STATUS",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:285",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:283",
+              "field": "c",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Database Connections",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sql_plan_cache",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "µs"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MIN_CURSOR_DURATION"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionMemorySize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 13,
+        "w": 12,
+        "x": 12,
+        "y": 48
+      },
+      "hiddenSeries": false,
+      "id": 4,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:402",
+              "fake": true,
+              "field": "text_STATEMENT_STRING.keyword",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:181",
+              "field": "d_LAST_EXECUTION_TIMESTAMP",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:179",
+              "field": "i_TOTAL_EXECUTION_TIME",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "refId": "A",
+          "timeField": "d_LAST_EXECUTION_TIMESTAMP"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Worst Top 10 Query Performance",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "COMPILATION_OPTIONS": 12,
+              "LAST_INVALIDATION_REASON": 13,
+              "MIN_CURSOR_DURATION": 14,
+              "MIN_EXECUTION_CLOSE_TIME": 15,
+              "MIN_EXECUTION_FETCH_TIME": 16,
+              "MIN_EXECUTION_MEMORY_SIZE": 17,
+              "MIN_EXECUTION_OPEN_TIME": 18,
+              "MIN_EXECUTION_TIME": 19,
+              "MIN_PREPARATION_TIME": 20,
+              "MIN_TABLE_LOAD_TIME_DURING_PREPARATION": 21,
+              "PORT": 22,
+              "SESSION_PROPERTIES": 23,
+              "STATEMENT_HASH": 24,
+              "_id": 25,
+              "_index": 26,
+              "_source": 27,
+              "_type": 28,
+              "d_LAST_EXECUTION_TIMESTAMP": 0,
+              "d_LAST_PREPARATION_TIMESTAMP": 29,
+              "i_ABAP_VARCHAR_MODE": 30,
+              "i_ACCESSED_OBJECTS": 39,
+              "i_ACCESSED_OBJECT_NAMES": 2,
+              "i_ACCESSED_TABLES": 31,
+              "i_ACCESSED_TABLE_NAMES": 3,
+              "i_APPLICATION_NAME": 4,
+              "i_APPLICATION_SOURCE": 33,
+              "i_AVG_BATCH_EXECUTION_COUNT": 32,
+              "i_AVG_CALLED_THREAD_COUNT": 34,
+              "i_AVG_CURSOR_DURATION": 35,
+              "i_AVG_EXECUTION_CLOSE_TIME": 36,
+              "i_AVG_EXECUTION_FETCH_TIME": 37,
+              "i_AVG_EXECUTION_MEMORY_SIZE": 38,
+              "i_AVG_EXECUTION_OPEN_TIME": 40,
+              "i_AVG_EXECUTION_TIME": 8,
+              "i_AVG_PREPARATION_TIME": 6,
+              "i_AVG_SERVICE_NETWORK_REQUEST_COUNT": 41,
+              "i_AVG_SERVICE_NETWORK_REQUEST_DURATION": 42,
+              "i_AVG_SERVICE_NETWORK_REQUEST_SIZE": 43,
+              "i_AVG_TABLE_LOAD_TIME_DURING_PREPARATION": 44,
+              "i_EXECUTION_COUNT": 45,
+              "i_EXECUTION_COUNT_BY_ROUTING": 46,
+              "i_HOST": 11,
+              "i_IS_DISTRIBUTED_EXECUTION": 47,
+              "i_IS_INTERNAL": 48,
+              "i_IS_PINNED_PLAN": 49,
+              "i_IS_VALID": 50,
+              "i_LAST_CONNECTION_ID": 51,
+              "i_LOGICAL_CONNECTION_VOLUME_ID": 52,
+              "i_MAX_BATCH_EXECUTION_COUNT": 53,
+              "i_MAX_CALLED_THREAD_COUNT": 54,
+              "i_MAX_CURSOR_DURATION": 55,
+              "i_MAX_EXECUTION_CLOSE_TIME": 56,
+              "i_MAX_EXECUTION_FETCH_TIME": 57,
+              "i_MAX_EXECUTION_MEMORY_SIZE": 58,
+              "i_MAX_EXECUTION_OPEN_TIME": 59,
+              "i_MAX_EXECUTION_TIME": 9,
+              "i_MAX_PREPARATION_TIME": 5,
+              "i_MAX_SERVICE_NETWORK_REQUEST_COUNT": 60,
+              "i_MAX_SERVICE_NETWORK_REQUEST_DURATION": 61,
+              "i_MAX_SERVICE_NETWORK_REQUEST_SIZE": 62,
+              "i_MAX_TABLE_LOAD_TIME_DURING_PREPARATION": 63,
+              "i_OWNER_CONNECTION_ID": 64,
+              "i_PARAMETER_COUNT": 65,
+              "i_PINNED_PLAN_ID": 66,
+              "i_PLAN_ID": 67,
+              "i_PLAN_MEMORY_SIZE": 68,
+              "i_PLAN_SHARING_TYPE": 69,
+              "i_PREPARATION_COUNT": 70,
+              "i_REFERENCE_COUNT": 71,
+              "i_SCHEMA_NAME": 72,
+              "i_SESSION_USER_NAME": 73,
+              "i_TABLE_LOCATIONS": 74,
+              "i_TABLE_TYPES": 75,
+              "i_TOTAL_BATCH_EXECUTION_COUNT": 76,
+              "i_TOTAL_CALLED_THREAD_COUNT": 77,
+              "i_TOTAL_CURSOR_DURATION": 78,
+              "i_TOTAL_EXECUTION_CLOSE_TIME": 79,
+              "i_TOTAL_EXECUTION_FETCH_TIME": 80,
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": 10,
+              "i_TOTAL_EXECUTION_OPEN_TIME": 81,
+              "i_TOTAL_EXECUTION_TIME": 7,
+              "i_TOTAL_LOCK_WAIT_COUNT": 82,
+              "i_TOTAL_LOCK_WAIT_DURATION": 83,
+              "i_TOTAL_METADATA_CACHE_MISS_COUNT": 84,
+              "i_TOTAL_PREPARATION_TIME": 85,
+              "i_TOTAL_RESULT_RECORD_COUNT": 86,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": 87,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_DURATION": 88,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": 89,
+              "i_TOTAL_TABLE_LOAD_TIME_DURING_PREPARATION": 90,
+              "i_UPDATED_TABLE_OID": 91,
+              "i_USER_NAME": 92,
+              "i_VOLUME_ID": 93,
+              "i_url": 94,
+              "text_STATEMENT_STRING": 1
+            },
+            "renameByName": {
+              "COMPILATION_OPTIONS": "",
+              "d_LAST_EXECUTION_TIMESTAMP": "LastExecutedTime",
+              "i_ACCESSED_OBJECTS": "",
+              "i_ACCESSED_OBJECT_NAMES": "AccessedObjects",
+              "i_ACCESSED_TABLE_NAMES": "AccessedTables",
+              "i_APPLICATION_NAME": "AppName",
+              "i_AVG_EXECUTION_TIME": "AvgExecutionTime",
+              "i_AVG_PREPARATION_TIME": "AvgPreparationTime",
+              "i_HOST": "Host",
+              "i_MAX_EXECUTION_TIME": "MaxExecutionTime",
+              "i_MAX_PREPARATION_TIME": "MaxPreparationTime",
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecutionMemorySize",
+              "i_TOTAL_EXECUTION_TIME": "TotalExecutionTime",
+              "text_STATEMENT_STRING": "Query"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:370",
+          "format": "µs",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:371",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    }
+  ],
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "SAP-HANA-Dashboard",
+  "uid": "ybLJkoJ4k",
+  "version": 1
+}

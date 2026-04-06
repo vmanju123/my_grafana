@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "rum-span-details",
+    "url": "/d/rum-span-details/rum-span-details",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2022-07-27T12:17:15+02:00",
+    "updated": "2022-08-16T07:38:09+02:00",
+    "updatedBy": "admin",
+    "createdBy": "Anonymous",
+    "version": 4,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "RUM Span Details.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 944,
+  "iteration": 1660628125661,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "APM-Span",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg RT"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 88
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "context.destination.service.resource"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 248
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 22,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:43",
+              "fake": true,
+              "field": "id.keyword",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "50"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:41",
+              "field": "span.duration.us",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "logs"
+            }
+          ],
+          "query": "id.keyword:$spanid",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "APM Spans with Response Time",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "@timestamp": false,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "agent.ephemeral_id": true,
+              "agent.name": false,
+              "agent.version": true,
+              "context.db.type": true,
+              "context.destination.service.resource": true,
+              "context.tags": true,
+              "ecs.version": true,
+              "event.outcome": true,
+              "id": true,
+              "observer.ephemeral_id": true,
+              "observer.hostname": true,
+              "observer.id": true,
+              "observer.type": true,
+              "observer.version": true,
+              "observer.version_major": true,
+              "parent.id": true,
+              "process.title": true,
+              "processor.event": true,
+              "service.name": true,
+              "stacktrace": true,
+              "timestamp": true,
+              "type": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "agent.name": "Agent",
+              "context.db.statement": "Query",
+              "context.db.type": "DB Type",
+              "context.db.user": "DB User",
+              "context.destination.address": "Destination IP",
+              "context.destination.port": "Destination Port",
+              "context.destination.service.name": "Destination  Service",
+              "context.destination.service.resource": "",
+              "context.destination.service.type": "Destination Service Type",
+              "context.http.method": "HTTP method",
+              "context.http.status_code": "HTTP status code",
+              "context.http.url": "HTTP URL",
+              "context.message.queue.name": "",
+              "duration": "Avg RT",
+              "host.hostname": "HostName",
+              "host.os.platform": "Host OS",
+              "id": "",
+              "name": "Transaction Name",
+              "outcome": "Result",
+              "parent_id": "parent-id",
+              "process.pid": "process.pid",
+              "process.title": "",
+              "sample_rate": "",
+              "service.name": "service.name",
+              "span.action": "action",
+              "span.subtype": "subtype",
+              "span.type": "type",
+              "trace_id": "trace.id",
+              "transaction_id": "transaction.id",
+              "ts": "",
+              "type": ""
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "000269714a68ad07",
+          "value": "000269714a68ad07"
+        },
+        "datasource": "APM-Span",
+        "definition": "{\"find\": \"terms\", \"field\": \"id.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Span ID",
+        "multi": true,
+        "name": "spanid",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"id.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "RUM Span Details",
+  "uid": "rum-span-details",
+  "version": 4
+}

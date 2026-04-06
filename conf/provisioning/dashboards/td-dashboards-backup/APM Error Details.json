@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "apm-error-details",
+    "url": "/d/apm-error-details/apm-error-details",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2024-01-10T05:02:14Z",
+    "updated": "2024-03-04T06:16:09Z",
+    "updatedBy": "admin",
+    "createdBy": "Anonymous",
+    "version": 3,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 426,
+    "folderTitle": "APM",
+    "folderUrl": "/dashboards/f/BRRfJNdIk/apm",
+    "provisioned": false,
+    "provisionedExternalId": "APM Error Details.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 585,
+  "iteration": 1709532863279,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "APM-Error",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "context.request.url.pathname"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 235
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 162
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "id"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Trace",
+                    "url": "/d/apm-error-trace/apm-error-trace?orgId=1&from=${__from}&to=${__to}&var-errorid=${__value.raw}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "exception.message"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 283
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 26,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "id"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [],
+          "metrics": [
+            {
+              "$$hashKey": "object:4938",
+              "field": "span.duration.us",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "size": 500
+              },
+              "type": "raw_data"
+            }
+          ],
+          "query": "transaction_id.keyword:$transactionid AND id.keyword:$errorid AND exception.type.keyword:$exception_type AND ((!_exists_.transaction.type.keyword) OR transaction.type.keyword:$transaction_type)",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "APM Error details",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "context.tags": true,
+              "exception.cause": true,
+              "exception.stacktrace": true,
+              "timestamp": true
+            },
+            "indexByName": {
+              "_id": 10,
+              "_index": 11,
+              "_type": 12,
+              "agent.name": 13,
+              "client.ip": 14,
+              "context.custom": 15,
+              "context.request.body": 80,
+              "context.request.headers.accept": 16,
+              "context.request.headers.accept-encoding": 17,
+              "context.request.headers.accept-language": 18,
+              "context.request.headers.authorization": 19,
+              "context.request.headers.content-length": 81,
+              "context.request.headers.content-type": 82,
+              "context.request.headers.host": 20,
+              "context.request.headers.origin": 21,
+              "context.request.headers.referer": 22,
+              "context.request.headers.sec-ch-ua": 23,
+              "context.request.headers.sec-ch-ua-mobile": 24,
+              "context.request.headers.sec-fetch-dest": 25,
+              "context.request.headers.sec-fetch-mode": 26,
+              "context.request.headers.sec-fetch-site": 27,
+              "context.request.headers.user-agent": 28,
+              "context.request.headers.x-amzn-trace-id": 29,
+              "context.request.headers.x-app-version": 30,
+              "context.request.headers.x-client-type": 31,
+              "context.request.headers.x-custom-app-language": 32,
+              "context.request.headers.x-forwarded-for": 33,
+              "context.request.headers.x-forwarded-port": 34,
+              "context.request.headers.x-forwarded-proto": 35,
+              "context.request.headers.x-kyc-flow-version": 83,
+              "context.request.headers.x-requested-with": 84,
+              "context.request.http_version": 36,
+              "context.request.method": 37,
+              "context.request.socket.remote_address": 38,
+              "context.request.url.full": 39,
+              "context.request.url.hostname": 40,
+              "context.request.url.pathname": 2,
+              "context.request.url.port": 41,
+              "context.request.url.protocol": 42,
+              "context.request.url.raw": 43,
+              "context.response.finished": 44,
+              "context.response.headers.connection": 45,
+              "context.response.headers.content-length": 85,
+              "context.response.headers.content-security-policy": 46,
+              "context.response.headers.content-type": 86,
+              "context.response.headers.date": 47,
+              "context.response.headers.etag": 48,
+              "context.response.headers.expect-ct": 49,
+              "context.response.headers.keep-alive": 50,
+              "context.response.headers.referrer-policy": 51,
+              "context.response.headers.strict-transport-security": 52,
+              "context.response.headers.x-content-type-options": 53,
+              "context.response.headers.x-dns-prefetch-control": 54,
+              "context.response.headers.x-download-options": 55,
+              "context.response.headers.x-frame-options": 56,
+              "context.response.headers.x-permitted-cross-domain-policies": 57,
+              "context.response.headers.x-ratelimit-limit": 58,
+              "context.response.headers.x-ratelimit-remaining": 59,
+              "context.response.headers.x-ratelimit-reset": 60,
+              "context.response.headers.x-xss-protection": 61,
+              "context.response.headers_sent": 62,
+              "context.response.status_code": 63,
+              "context.tags": 64,
+              "context.user": 65,
+              "culprit": 66,
+              "exception.attributes.expected": 87,
+              "exception.attributes.length": 88,
+              "exception.attributes.message": 3,
+              "exception.attributes.received": 89,
+              "exception.attributes.type": 90,
+              "exception.code": 6,
+              "exception.handled": 5,
+              "exception.message": 4,
+              "exception.module": 7,
+              "exception.stacktrace": 9,
+              "exception.type": 67,
+              "host.hostname": 68,
+              "host.ip": 69,
+              "host.os.platform": 70,
+              "id": 1,
+              "parent_id": 71,
+              "process.pid": 72,
+              "process.title": 73,
+              "service.name": 74,
+              "timestamp": 75,
+              "trace_id": 76,
+              "transaction.name": 8,
+              "transaction.sampled": 77,
+              "transaction.type": 78,
+              "transaction_id": 79,
+              "ts": 0
+            },
+            "renameByName": {
+              "exception.attributes.message": "Error Message"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Error",
+        "definition": "{\"find\": \"terms\", \"field\": \"id.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Error ID",
+        "multi": false,
+        "name": "errorid",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"id.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Error",
+        "definition": "{\"find\": \"terms\", \"field\": \"exception.type.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Exception Type",
+        "multi": false,
+        "name": "exception_type",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"exception.type.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "webwork.config.WebworkConfigurationNotFoundException",
+          "value": "webwork.config.WebworkConfigurationNotFoundException"
+        },
+        "datasource": "APM-Error",
+        "definition": "{\"find\": \"terms\", \"field\": \"transaction.type.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Transactiion Type",
+        "multi": false,
+        "name": "transaction_type",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"transaction.type.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "datasource": "APM-Error",
+        "filters": [],
+        "hide": 0,
+        "label": "",
+        "name": "Filter",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Error",
+        "definition": "{\"find\": \"terms\", \"field\": \"transaction_id.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Transactiion ID",
+        "multi": false,
+        "name": "transactionid",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"transaction_id.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "APM Error Details",
+  "uid": "apm-error-details",
+  "version": 3
+}

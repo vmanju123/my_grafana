@@ -1,0 +1,5339 @@
+{
+  "meta": {
+    "canAdmin": true,
+    "canEdit": true,
+    "canSave": true,
+    "canStar": true,
+    "created": "2021-07-01T11:23:24+02:00",
+    "createdBy": "Anonymous",
+    "expires": "0001-01-01T00:00:00Z",
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "hasAcl": false,
+    "isFolder": false,
+    "provisioned": false,
+    "provisionedExternalId": "FTP-Monitor.json",
+    "slug": "ftp-monitor",
+    "type": "db",
+    "updated": "2021-07-15T13:47:55+02:00",
+    "updatedBy": "admin",
+    "url": "/d/ftp-monitor/ftp-monitor",
+    "version": 10
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 66,
+  "iteration": 1626349632835,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "external link",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": true,
+      "title": "Enterprise360",
+      "type": "dashboards"
+    }
+  ],
+  "panels": [
+    {
+      "datasource": "TD-FTP",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "displayName": "Avg FTP Latency",
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "dark-orange",
+                "value": 100000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 250000
+              },
+              {
+                "color": "dark-red",
+                "value": 500000
+              }
+            ]
+          },
+          "unit": "µs"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average responseTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 0,
+        "y": 0
+      },
+      "id": 23,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2391",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2389",
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "displayName": "Connection Resets",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "dark-red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 3,
+        "y": 0
+      },
+      "id": 74,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "application:11 AND connectionState:11 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-FTP",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "decimals": 0,
+          "displayName": "#FTP Servers",
+          "mappings": [
+            {
+              "id": 0,
+              "op": "=",
+              "text": "N/A",
+              "type": 1,
+              "value": "null"
+            }
+          ],
+          "max": 100,
+          "min": 0,
+          "nullValueMode": "connected",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 6,
+        "y": 0
+      },
+      "id": 53,
+      "links": [],
+      "options": {
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "serverIp",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-FTP",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "decimals": 0,
+          "displayName": "#FTP Clients",
+          "mappings": [
+            {
+              "id": 0,
+              "op": "=",
+              "text": "N/A",
+              "type": 1,
+              "value": "null"
+            }
+          ],
+          "max": 100,
+          "min": 0,
+          "nullValueMode": "connected",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 9,
+        "y": 0
+      },
+      "id": 13,
+      "links": [],
+      "options": {
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientSite",
+              "id": "3",
+              "meta": {},
+              "settings": {
+                "precision_threshold": 3
+              },
+              "type": "cardinality"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#299c46", "rgba(237, 129, 40, 0.89)", "#d44a3a"],
+      "datasource": "TD-Connection",
+      "decimals": 2,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "short",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 12,
+        "y": 0
+      },
+      "id": 83,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "pluginVersion": "6.5.2",
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "#C4162A",
+        "full": false,
+        "lineColor": "#C4162A",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "sum_clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "connectionState:14 AND application:11 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "50,100",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total TCP Timeouts",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#d44a3a", "rgba(237, 129, 40, 0.89)", "#299c46"],
+      "datasource": "TD-Connection",
+      "decimals": 2,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "short",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 15,
+        "y": 0
+      },
+      "id": 48,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "rgba(31, 118, 189, 0.18)",
+        "full": false,
+        "lineColor": "rgb(31, 120, 193)",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "application:11 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "1000,2000",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total FTP Connections",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#d44a3a", "rgba(237, 129, 40, 0.89)", "#299c46"],
+      "datasource": "TD-Connection",
+      "decimals": 2,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "bytes",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 18,
+        "y": 0
+      },
+      "id": 50,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "pluginVersion": "6.5.2",
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "rgba(31, 118, 189, 0.18)",
+        "full": false,
+        "lineColor": "rgb(31, 120, 193)",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "serverTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:11 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "50,100",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total FTP Server Traffic",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#d44a3a", "rgba(237, 129, 40, 0.89)", "#299c46"],
+      "datasource": "TD-Connection",
+      "decimals": 2,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "bytes",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 21,
+        "y": 0
+      },
+      "id": 52,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "pluginVersion": "6.5.2",
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "rgba(31, 118, 189, 0.18)",
+        "full": false,
+        "lineColor": "rgb(31, 120, 193)",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:11 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "50,100",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total FTP Client Traffic",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "bars": true,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-FTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 4
+      },
+      "hiddenSeries": false,
+      "id": 40,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "hideEmpty": true,
+        "hideZero": true,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": false,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "alias": "[CLIENT ERROR]Not Found Sum serverTransportBytes",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "status",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "0"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "FTP Errors over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 2,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "short",
+          "label": "#Connections",
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {
+        "Sum ConnInComingIpBytes": "dark-orange",
+        "Sum ConnOutgoingIpBytes": "dark-green"
+      },
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "-- Mixed --",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": [
+            {
+              "targetBlank": true,
+              "title": "App Monitor",
+              "url": "/d/${__field.name}-monitor/${__field.name}-monitor?&from=${__from}&to=${__to}"
+            },
+            {
+              "targetBlank": true,
+              "title": "App Log Monitor",
+              "url": "/d/${__field.name}-log-monitor/${__field.name}-log-monitor?&from=${__from}&to=${__to}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 4
+      },
+      "hiddenSeries": false,
+      "id": 85,
+      "legend": {
+        "alignAsTable": false,
+        "avg": true,
+        "current": false,
+        "hideEmpty": true,
+        "hideZero": true,
+        "max": true,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": true
+      },
+      "lines": true,
+      "linewidth": 2,
+      "nullPointMode": "null as zero",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "CRT",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-Connection",
+          "metrics": [
+            {
+              "field": "clientResponseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "application:ftp AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "E",
+          "timeField": "ts"
+        },
+        {
+          "alias": "SRT",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-Connection",
+          "metrics": [
+            {
+              "field": "serverResponseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "application:ftp AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "NRT",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-Connection",
+          "metrics": [
+            {
+              "field": "tcpHandshakeTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "application:ftp AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "B",
+          "timeField": "ts"
+        },
+        {
+          "alias": "ART",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-FTP",
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "refId": "C",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "FTP EURT over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 2,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "µs",
+          "label": "Avg EURT",
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": false
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": 100
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "hiddenSeries": false,
+      "id": 25,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "alias": "Sum serverResponseBytes",
+          "yaxis": 2
+        },
+        {
+          "alias": "Moving Average Sum serverResponseBytes",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "serverTransportBytes",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:11 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 1,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 1
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 2,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 2
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 3,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 3
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 4,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 4
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 5,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 5
+        }
+      ],
+      "timeShift": null,
+      "title": "FTP Client Vs Server Traffic",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-FTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      },
+      "hiddenSeries": false,
+      "id": 27,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "3",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {
+                "avg": true,
+                "max": true,
+                "min": false,
+                "std_deviation": false,
+                "std_deviation_bounds_lower": false,
+                "std_deviation_bounds_upper": false
+              },
+              "settings": {},
+              "type": "extended_stats"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "FTP Latency over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "µs",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-FTP",
+      "decimals": null,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 20
+      },
+      "id": 66,
+      "interval": null,
+      "legend": {
+        "percentage": false,
+        "show": true,
+        "sort": "total",
+        "sortDesc": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "serverIp",
+              "id": "7",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "error",
+              "id": "5",
+              "meta": {},
+              "pipelineAgg": "select metric",
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "status:[400 TO 11000] AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top FTP Servers with Errors",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-FTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 20
+      },
+      "hiddenSeries": false,
+      "id": 71,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "fileOperation",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "bytesRead",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 1,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 1
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 2,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 2
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 3,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 3
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 4,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 4
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 5,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 5
+        }
+      ],
+      "timeShift": null,
+      "title": "FTP Connections - by command",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": false
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "bytes",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 28
+      },
+      "id": 34,
+      "interval": null,
+      "legend": {
+        "percentage": false,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "serverIp",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "5",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "serverTransportBytes",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:11 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top FTP Servers by traffic",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-FTP",
+      "decimals": null,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 28
+      },
+      "id": 67,
+      "interval": null,
+      "legend": {
+        "percentage": false,
+        "show": true,
+        "sort": "total",
+        "sortDesc": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "clientSite",
+              "id": "6",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "error",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "status:[400 TO 11000] AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top FTP ClientSites by Errors",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-FTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 36
+      },
+      "id": 57,
+      "interval": null,
+      "legend": {
+        "header": "#Connections",
+        "percentage": false,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "userName",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "5"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "FTP Top Users by Conenctions",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "bytes",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 36
+      },
+      "id": 42,
+      "interval": null,
+      "legend": {
+        "percentage": false,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "clientSite",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "5",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientTransportBytes",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:11 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top FTP ClientSites by traffic",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-FTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 44
+      },
+      "id": 80,
+      "interval": null,
+      "legend": {
+        "header": "#Connections",
+        "percentage": false,
+        "show": true,
+        "sort": null,
+        "sortDesc": null,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:5177",
+              "fake": true,
+              "field": "serverIp",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:5178",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:5175",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Servers for FTP Connections",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "bars": true,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 44
+      },
+      "hiddenSeries": false,
+      "id": 30,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": false,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "connectionState",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "application:11 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "TCP Connection States for FTP Sessions",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "short",
+          "label": "#Connections",
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-FTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 88
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "serverIp"
+            },
+            "properties": []
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "fileOperation"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "clientSite"
+            },
+            "properties": []
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "userName"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 91
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average responseTime"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 121
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 87
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Sessions"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 122
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "FTP Sessions",
+                    "url": "/d/ftp-session-analysis/ftp-session-analysis?orgId=1&from=${__from}&to=${__to}&var-Filter=serverIp|=|${__data.fields.serverIp}&var-Filter=clientSite|=|${__data.fields.clientSite}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#FailureSessions"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 121
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "FTP Sessions",
+                    "url": "/d/ftp-session-analysis/ftp-session-analysis?orgId=1&from=${__from}﻿&to=﻿${__to}﻿&var-Filter=serverIp|=|﻿${__data.fields.serverIp}﻿&var-Filter=clientSite|=|﻿${__data.fields.clientSite}﻿&var-Filter=failureCount|>|0"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 52
+      },
+      "id": 73,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:5222",
+              "fake": true,
+              "field": "serverIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:5225",
+              "fake": true,
+              "field": "clientSite",
+              "id": "13",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:5226",
+              "fake": true,
+              "field": "userName",
+              "id": "9",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:5216",
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:5217",
+              "field": "fileSize",
+              "id": "10",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:5218",
+              "field": "failureCount",
+              "id": "11",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:5468",
+              "field": "select field",
+              "id": "14",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top FTP Conversations with Errors/Worst Latency",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "Average fileSize": 4,
+              "Average responseTime": 3,
+              "Count": 6,
+              "Sum": 5,
+              "clientSite": 0,
+              "serverIp": 1,
+              "userName": 2
+            },
+            "renameByName": {
+              "Average fileSize": "Avg File Size",
+              "Average responseTime": "Avg Resp Time",
+              "Count": "#Sessions",
+              "Sum": "#FailureSessions"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-FTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 52
+      },
+      "id": 81,
+      "interval": null,
+      "legend": {
+        "header": "#Connections",
+        "percentage": false,
+        "show": true,
+        "sort": null,
+        "sortDesc": null,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "clientSite",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Client Sites for FTP Connections",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-FTP",
+        "definition": "{\"find\": \"terms\", \"field\": \"serverIp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Server IP",
+        "multi": false,
+        "name": "serverIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"serverIp\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-FTP",
+        "definition": "{\"find\": \"terms\", \"field\": \"clientSite\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Client Site",
+        "multi": false,
+        "name": "clientSite",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"clientSite\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-FTP",
+        "definition": "{\"find\": \"terms\", \"field\": \"serverPort\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Server Port",
+        "multi": false,
+        "name": "serverPort",
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "21",
+            "value": "21"
+          },
+          {
+            "selected": false,
+            "text": "33321",
+            "value": "33321"
+          }
+        ],
+        "query": "{\"find\": \"terms\", \"field\": \"serverPort\", \"query\": \"\"}",
+        "refresh": 0,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-FTP",
+        "definition": "{\"find\": \"terms\", \"field\": \"clientPort\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Client Port",
+        "multi": false,
+        "name": "clientPort",
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "1028",
+            "value": "1028"
+          },
+          {
+            "selected": false,
+            "text": "1031",
+            "value": "1031"
+          },
+          {
+            "selected": false,
+            "text": "1032",
+            "value": "1032"
+          },
+          {
+            "selected": false,
+            "text": "1034",
+            "value": "1034"
+          },
+          {
+            "selected": false,
+            "text": "1035",
+            "value": "1035"
+          },
+          {
+            "selected": false,
+            "text": "1036",
+            "value": "1036"
+          },
+          {
+            "selected": false,
+            "text": "1037",
+            "value": "1037"
+          },
+          {
+            "selected": false,
+            "text": "1055",
+            "value": "1055"
+          },
+          {
+            "selected": false,
+            "text": "1056",
+            "value": "1056"
+          },
+          {
+            "selected": false,
+            "text": "1068",
+            "value": "1068"
+          },
+          {
+            "selected": false,
+            "text": "1079",
+            "value": "1079"
+          },
+          {
+            "selected": false,
+            "text": "1083",
+            "value": "1083"
+          },
+          {
+            "selected": false,
+            "text": "1103",
+            "value": "1103"
+          },
+          {
+            "selected": false,
+            "text": "1109",
+            "value": "1109"
+          },
+          {
+            "selected": false,
+            "text": "1115",
+            "value": "1115"
+          },
+          {
+            "selected": false,
+            "text": "1138",
+            "value": "1138"
+          },
+          {
+            "selected": false,
+            "text": "1150",
+            "value": "1150"
+          },
+          {
+            "selected": false,
+            "text": "1154",
+            "value": "1154"
+          },
+          {
+            "selected": false,
+            "text": "1171",
+            "value": "1171"
+          },
+          {
+            "selected": false,
+            "text": "1221",
+            "value": "1221"
+          },
+          {
+            "selected": false,
+            "text": "1225",
+            "value": "1225"
+          },
+          {
+            "selected": false,
+            "text": "1227",
+            "value": "1227"
+          },
+          {
+            "selected": false,
+            "text": "1237",
+            "value": "1237"
+          },
+          {
+            "selected": false,
+            "text": "1240",
+            "value": "1240"
+          },
+          {
+            "selected": false,
+            "text": "1250",
+            "value": "1250"
+          },
+          {
+            "selected": false,
+            "text": "1253",
+            "value": "1253"
+          },
+          {
+            "selected": false,
+            "text": "1270",
+            "value": "1270"
+          },
+          {
+            "selected": false,
+            "text": "1286",
+            "value": "1286"
+          },
+          {
+            "selected": false,
+            "text": "1294",
+            "value": "1294"
+          },
+          {
+            "selected": false,
+            "text": "1300",
+            "value": "1300"
+          },
+          {
+            "selected": false,
+            "text": "1385",
+            "value": "1385"
+          },
+          {
+            "selected": false,
+            "text": "1389",
+            "value": "1389"
+          },
+          {
+            "selected": false,
+            "text": "1428",
+            "value": "1428"
+          },
+          {
+            "selected": false,
+            "text": "1434",
+            "value": "1434"
+          },
+          {
+            "selected": false,
+            "text": "1460",
+            "value": "1460"
+          },
+          {
+            "selected": false,
+            "text": "1464",
+            "value": "1464"
+          },
+          {
+            "selected": false,
+            "text": "1530",
+            "value": "1530"
+          },
+          {
+            "selected": false,
+            "text": "1534",
+            "value": "1534"
+          },
+          {
+            "selected": false,
+            "text": "1581",
+            "value": "1581"
+          },
+          {
+            "selected": false,
+            "text": "1584",
+            "value": "1584"
+          },
+          {
+            "selected": false,
+            "text": "1645",
+            "value": "1645"
+          },
+          {
+            "selected": false,
+            "text": "1649",
+            "value": "1649"
+          },
+          {
+            "selected": false,
+            "text": "1716",
+            "value": "1716"
+          },
+          {
+            "selected": false,
+            "text": "1721",
+            "value": "1721"
+          },
+          {
+            "selected": false,
+            "text": "1764",
+            "value": "1764"
+          },
+          {
+            "selected": false,
+            "text": "1768",
+            "value": "1768"
+          },
+          {
+            "selected": false,
+            "text": "1876",
+            "value": "1876"
+          },
+          {
+            "selected": false,
+            "text": "1880",
+            "value": "1880"
+          },
+          {
+            "selected": false,
+            "text": "1918",
+            "value": "1918"
+          },
+          {
+            "selected": false,
+            "text": "1924",
+            "value": "1924"
+          },
+          {
+            "selected": false,
+            "text": "1944",
+            "value": "1944"
+          },
+          {
+            "selected": false,
+            "text": "1948",
+            "value": "1948"
+          },
+          {
+            "selected": false,
+            "text": "1986",
+            "value": "1986"
+          },
+          {
+            "selected": false,
+            "text": "1992",
+            "value": "1992"
+          },
+          {
+            "selected": false,
+            "text": "2018",
+            "value": "2018"
+          },
+          {
+            "selected": false,
+            "text": "2023",
+            "value": "2023"
+          },
+          {
+            "selected": false,
+            "text": "2024",
+            "value": "2024"
+          },
+          {
+            "selected": false,
+            "text": "2046",
+            "value": "2046"
+          },
+          {
+            "selected": false,
+            "text": "2064",
+            "value": "2064"
+          },
+          {
+            "selected": false,
+            "text": "2068",
+            "value": "2068"
+          },
+          {
+            "selected": false,
+            "text": "2086",
+            "value": "2086"
+          },
+          {
+            "selected": false,
+            "text": "2094",
+            "value": "2094"
+          },
+          {
+            "selected": false,
+            "text": "2098",
+            "value": "2098"
+          },
+          {
+            "selected": false,
+            "text": "2115",
+            "value": "2115"
+          },
+          {
+            "selected": false,
+            "text": "2127",
+            "value": "2127"
+          },
+          {
+            "selected": false,
+            "text": "2162",
+            "value": "2162"
+          },
+          {
+            "selected": false,
+            "text": "2166",
+            "value": "2166"
+          },
+          {
+            "selected": false,
+            "text": "2180",
+            "value": "2180"
+          },
+          {
+            "selected": false,
+            "text": "2184",
+            "value": "2184"
+          },
+          {
+            "selected": false,
+            "text": "2191",
+            "value": "2191"
+          },
+          {
+            "selected": false,
+            "text": "2230",
+            "value": "2230"
+          },
+          {
+            "selected": false,
+            "text": "2234",
+            "value": "2234"
+          },
+          {
+            "selected": false,
+            "text": "2246",
+            "value": "2246"
+          },
+          {
+            "selected": false,
+            "text": "2250",
+            "value": "2250"
+          },
+          {
+            "selected": false,
+            "text": "2251",
+            "value": "2251"
+          },
+          {
+            "selected": false,
+            "text": "2253",
+            "value": "2253"
+          },
+          {
+            "selected": false,
+            "text": "2255",
+            "value": "2255"
+          },
+          {
+            "selected": false,
+            "text": "2257",
+            "value": "2257"
+          },
+          {
+            "selected": false,
+            "text": "2259",
+            "value": "2259"
+          },
+          {
+            "selected": false,
+            "text": "2261",
+            "value": "2261"
+          },
+          {
+            "selected": false,
+            "text": "2264",
+            "value": "2264"
+          },
+          {
+            "selected": false,
+            "text": "2298",
+            "value": "2298"
+          },
+          {
+            "selected": false,
+            "text": "2302",
+            "value": "2302"
+          },
+          {
+            "selected": false,
+            "text": "2321",
+            "value": "2321"
+          },
+          {
+            "selected": false,
+            "text": "2325",
+            "value": "2325"
+          },
+          {
+            "selected": false,
+            "text": "2375",
+            "value": "2375"
+          },
+          {
+            "selected": false,
+            "text": "2381",
+            "value": "2381"
+          },
+          {
+            "selected": false,
+            "text": "2436",
+            "value": "2436"
+          },
+          {
+            "selected": false,
+            "text": "2440",
+            "value": "2440"
+          },
+          {
+            "selected": false,
+            "text": "2484",
+            "value": "2484"
+          },
+          {
+            "selected": false,
+            "text": "2488",
+            "value": "2488"
+          },
+          {
+            "selected": false,
+            "text": "2505",
+            "value": "2505"
+          },
+          {
+            "selected": false,
+            "text": "2509",
+            "value": "2509"
+          },
+          {
+            "selected": false,
+            "text": "2533",
+            "value": "2533"
+          },
+          {
+            "selected": false,
+            "text": "2537",
+            "value": "2537"
+          },
+          {
+            "selected": false,
+            "text": "2552",
+            "value": "2552"
+          },
+          {
+            "selected": false,
+            "text": "2556",
+            "value": "2556"
+          },
+          {
+            "selected": false,
+            "text": "2601",
+            "value": "2601"
+          },
+          {
+            "selected": false,
+            "text": "2605",
+            "value": "2605"
+          },
+          {
+            "selected": false,
+            "text": "2663",
+            "value": "2663"
+          },
+          {
+            "selected": false,
+            "text": "2667",
+            "value": "2667"
+          },
+          {
+            "selected": false,
+            "text": "2715",
+            "value": "2715"
+          },
+          {
+            "selected": false,
+            "text": "2719",
+            "value": "2719"
+          },
+          {
+            "selected": false,
+            "text": "2731",
+            "value": "2731"
+          },
+          {
+            "selected": false,
+            "text": "2735",
+            "value": "2735"
+          },
+          {
+            "selected": false,
+            "text": "2783",
+            "value": "2783"
+          },
+          {
+            "selected": false,
+            "text": "2787",
+            "value": "2787"
+          },
+          {
+            "selected": false,
+            "text": "2799",
+            "value": "2799"
+          },
+          {
+            "selected": false,
+            "text": "2803",
+            "value": "2803"
+          },
+          {
+            "selected": false,
+            "text": "2815",
+            "value": "2815"
+          },
+          {
+            "selected": false,
+            "text": "2852",
+            "value": "2852"
+          },
+          {
+            "selected": false,
+            "text": "2856",
+            "value": "2856"
+          },
+          {
+            "selected": false,
+            "text": "2911",
+            "value": "2911"
+          },
+          {
+            "selected": false,
+            "text": "2915",
+            "value": "2915"
+          },
+          {
+            "selected": false,
+            "text": "2960",
+            "value": "2960"
+          },
+          {
+            "selected": false,
+            "text": "2964",
+            "value": "2964"
+          },
+          {
+            "selected": false,
+            "text": "3006",
+            "value": "3006"
+          },
+          {
+            "selected": false,
+            "text": "3010",
+            "value": "3010"
+          },
+          {
+            "selected": false,
+            "text": "3026",
+            "value": "3026"
+          },
+          {
+            "selected": false,
+            "text": "3030",
+            "value": "3030"
+          },
+          {
+            "selected": false,
+            "text": "3074",
+            "value": "3074"
+          },
+          {
+            "selected": false,
+            "text": "3078",
+            "value": "3078"
+          },
+          {
+            "selected": false,
+            "text": "3100",
+            "value": "3100"
+          },
+          {
+            "selected": false,
+            "text": "3104",
+            "value": "3104"
+          },
+          {
+            "selected": false,
+            "text": "3151",
+            "value": "3151"
+          },
+          {
+            "selected": false,
+            "text": "3155",
+            "value": "3155"
+          },
+          {
+            "selected": false,
+            "text": "3205",
+            "value": "3205"
+          },
+          {
+            "selected": false,
+            "text": "3211",
+            "value": "3211"
+          },
+          {
+            "selected": false,
+            "text": "3256",
+            "value": "3256"
+          },
+          {
+            "selected": false,
+            "text": "3262",
+            "value": "3262"
+          },
+          {
+            "selected": false,
+            "text": "3278",
+            "value": "3278"
+          },
+          {
+            "selected": false,
+            "text": "3279",
+            "value": "3279"
+          },
+          {
+            "selected": false,
+            "text": "3280",
+            "value": "3280"
+          },
+          {
+            "selected": false,
+            "text": "3281",
+            "value": "3281"
+          },
+          {
+            "selected": false,
+            "text": "3282",
+            "value": "3282"
+          },
+          {
+            "selected": false,
+            "text": "3309",
+            "value": "3309"
+          },
+          {
+            "selected": false,
+            "text": "3313",
+            "value": "3313"
+          },
+          {
+            "selected": false,
+            "text": "3317",
+            "value": "3317"
+          },
+          {
+            "selected": false,
+            "text": "3318",
+            "value": "3318"
+          },
+          {
+            "selected": false,
+            "text": "3319",
+            "value": "3319"
+          },
+          {
+            "selected": false,
+            "text": "3320",
+            "value": "3320"
+          },
+          {
+            "selected": false,
+            "text": "3321",
+            "value": "3321"
+          },
+          {
+            "selected": false,
+            "text": "3338",
+            "value": "3338"
+          },
+          {
+            "selected": false,
+            "text": "3342",
+            "value": "3342"
+          },
+          {
+            "selected": false,
+            "text": "3381",
+            "value": "3381"
+          },
+          {
+            "selected": false,
+            "text": "3385",
+            "value": "3385"
+          },
+          {
+            "selected": false,
+            "text": "3450",
+            "value": "3450"
+          },
+          {
+            "selected": false,
+            "text": "3454",
+            "value": "3454"
+          },
+          {
+            "selected": false,
+            "text": "3481",
+            "value": "3481"
+          },
+          {
+            "selected": false,
+            "text": "3485",
+            "value": "3485"
+          },
+          {
+            "selected": false,
+            "text": "3519",
+            "value": "3519"
+          },
+          {
+            "selected": false,
+            "text": "3523",
+            "value": "3523"
+          },
+          {
+            "selected": false,
+            "text": "3550",
+            "value": "3550"
+          },
+          {
+            "selected": false,
+            "text": "3554",
+            "value": "3554"
+          },
+          {
+            "selected": false,
+            "text": "3625",
+            "value": "3625"
+          },
+          {
+            "selected": false,
+            "text": "3629",
+            "value": "3629"
+          },
+          {
+            "selected": false,
+            "text": "3715",
+            "value": "3715"
+          },
+          {
+            "selected": false,
+            "text": "3719",
+            "value": "3719"
+          },
+          {
+            "selected": false,
+            "text": "3783",
+            "value": "3783"
+          },
+          {
+            "selected": false,
+            "text": "3787",
+            "value": "3787"
+          },
+          {
+            "selected": false,
+            "text": "3817",
+            "value": "3817"
+          },
+          {
+            "selected": false,
+            "text": "3831",
+            "value": "3831"
+          },
+          {
+            "selected": false,
+            "text": "3859",
+            "value": "3859"
+          },
+          {
+            "selected": false,
+            "text": "3863",
+            "value": "3863"
+          },
+          {
+            "selected": false,
+            "text": "3888",
+            "value": "3888"
+          },
+          {
+            "selected": false,
+            "text": "3950",
+            "value": "3950"
+          },
+          {
+            "selected": false,
+            "text": "3958",
+            "value": "3958"
+          },
+          {
+            "selected": false,
+            "text": "3974",
+            "value": "3974"
+          },
+          {
+            "selected": false,
+            "text": "3980",
+            "value": "3980"
+          },
+          {
+            "selected": false,
+            "text": "4015",
+            "value": "4015"
+          },
+          {
+            "selected": false,
+            "text": "4042",
+            "value": "4042"
+          },
+          {
+            "selected": false,
+            "text": "4047",
+            "value": "4047"
+          },
+          {
+            "selected": false,
+            "text": "4068",
+            "value": "4068"
+          },
+          {
+            "selected": false,
+            "text": "4090",
+            "value": "4090"
+          },
+          {
+            "selected": false,
+            "text": "4094",
+            "value": "4094"
+          },
+          {
+            "selected": false,
+            "text": "4109",
+            "value": "4109"
+          },
+          {
+            "selected": false,
+            "text": "4166",
+            "value": "4166"
+          },
+          {
+            "selected": false,
+            "text": "4170",
+            "value": "4170"
+          },
+          {
+            "selected": false,
+            "text": "4277",
+            "value": "4277"
+          },
+          {
+            "selected": false,
+            "text": "4281",
+            "value": "4281"
+          },
+          {
+            "selected": false,
+            "text": "4349",
+            "value": "4349"
+          },
+          {
+            "selected": false,
+            "text": "4353",
+            "value": "4353"
+          },
+          {
+            "selected": false,
+            "text": "4417",
+            "value": "4417"
+          },
+          {
+            "selected": false,
+            "text": "4423",
+            "value": "4423"
+          },
+          {
+            "selected": false,
+            "text": "4435",
+            "value": "4435"
+          },
+          {
+            "selected": false,
+            "text": "4511",
+            "value": "4511"
+          },
+          {
+            "selected": false,
+            "text": "4515",
+            "value": "4515"
+          },
+          {
+            "selected": false,
+            "text": "4579",
+            "value": "4579"
+          },
+          {
+            "selected": false,
+            "text": "4583",
+            "value": "4583"
+          },
+          {
+            "selected": false,
+            "text": "4635",
+            "value": "4635"
+          },
+          {
+            "selected": false,
+            "text": "4649",
+            "value": "4649"
+          },
+          {
+            "selected": false,
+            "text": "4653",
+            "value": "4653"
+          },
+          {
+            "selected": false,
+            "text": "4777",
+            "value": "4777"
+          },
+          {
+            "selected": false,
+            "text": "4781",
+            "value": "4781"
+          },
+          {
+            "selected": false,
+            "text": "4861",
+            "value": "4861"
+          },
+          {
+            "selected": false,
+            "text": "4868",
+            "value": "4868"
+          },
+          {
+            "selected": false,
+            "text": "4928",
+            "value": "4928"
+          },
+          {
+            "selected": false,
+            "text": "4934",
+            "value": "4934"
+          },
+          {
+            "selected": false,
+            "text": "11246",
+            "value": "11246"
+          },
+          {
+            "selected": false,
+            "text": "17756",
+            "value": "17756"
+          },
+          {
+            "selected": false,
+            "text": "17757",
+            "value": "17757"
+          },
+          {
+            "selected": false,
+            "text": "17758",
+            "value": "17758"
+          },
+          {
+            "selected": false,
+            "text": "22813",
+            "value": "22813"
+          },
+          {
+            "selected": false,
+            "text": "22814",
+            "value": "22814"
+          },
+          {
+            "selected": false,
+            "text": "22815",
+            "value": "22815"
+          },
+          {
+            "selected": false,
+            "text": "32769",
+            "value": "32769"
+          },
+          {
+            "selected": false,
+            "text": "32770",
+            "value": "32770"
+          },
+          {
+            "selected": false,
+            "text": "32771",
+            "value": "32771"
+          },
+          {
+            "selected": false,
+            "text": "32772",
+            "value": "32772"
+          },
+          {
+            "selected": false,
+            "text": "32777",
+            "value": "32777"
+          },
+          {
+            "selected": false,
+            "text": "32778",
+            "value": "32778"
+          },
+          {
+            "selected": false,
+            "text": "32782",
+            "value": "32782"
+          },
+          {
+            "selected": false,
+            "text": "32783",
+            "value": "32783"
+          },
+          {
+            "selected": false,
+            "text": "32784",
+            "value": "32784"
+          },
+          {
+            "selected": false,
+            "text": "32785",
+            "value": "32785"
+          },
+          {
+            "selected": false,
+            "text": "32786",
+            "value": "32786"
+          },
+          {
+            "selected": false,
+            "text": "32787",
+            "value": "32787"
+          },
+          {
+            "selected": false,
+            "text": "32788",
+            "value": "32788"
+          },
+          {
+            "selected": false,
+            "text": "32792",
+            "value": "32792"
+          },
+          {
+            "selected": false,
+            "text": "32793",
+            "value": "32793"
+          },
+          {
+            "selected": false,
+            "text": "32800",
+            "value": "32800"
+          },
+          {
+            "selected": false,
+            "text": "32801",
+            "value": "32801"
+          },
+          {
+            "selected": false,
+            "text": "32802",
+            "value": "32802"
+          },
+          {
+            "selected": false,
+            "text": "32803",
+            "value": "32803"
+          },
+          {
+            "selected": false,
+            "text": "32808",
+            "value": "32808"
+          },
+          {
+            "selected": false,
+            "text": "32809",
+            "value": "32809"
+          },
+          {
+            "selected": false,
+            "text": "32810",
+            "value": "32810"
+          },
+          {
+            "selected": false,
+            "text": "32811",
+            "value": "32811"
+          },
+          {
+            "selected": false,
+            "text": "32816",
+            "value": "32816"
+          },
+          {
+            "selected": false,
+            "text": "32817",
+            "value": "32817"
+          },
+          {
+            "selected": false,
+            "text": "32818",
+            "value": "32818"
+          },
+          {
+            "selected": false,
+            "text": "32820",
+            "value": "32820"
+          },
+          {
+            "selected": false,
+            "text": "32821",
+            "value": "32821"
+          },
+          {
+            "selected": false,
+            "text": "32822",
+            "value": "32822"
+          },
+          {
+            "selected": false,
+            "text": "32823",
+            "value": "32823"
+          },
+          {
+            "selected": false,
+            "text": "32824",
+            "value": "32824"
+          },
+          {
+            "selected": false,
+            "text": "32825",
+            "value": "32825"
+          },
+          {
+            "selected": false,
+            "text": "32830",
+            "value": "32830"
+          },
+          {
+            "selected": false,
+            "text": "32832",
+            "value": "32832"
+          },
+          {
+            "selected": false,
+            "text": "32833",
+            "value": "32833"
+          },
+          {
+            "selected": false,
+            "text": "32834",
+            "value": "32834"
+          },
+          {
+            "selected": false,
+            "text": "32835",
+            "value": "32835"
+          },
+          {
+            "selected": false,
+            "text": "32842",
+            "value": "32842"
+          },
+          {
+            "selected": false,
+            "text": "32843",
+            "value": "32843"
+          },
+          {
+            "selected": false,
+            "text": "32844",
+            "value": "32844"
+          },
+          {
+            "selected": false,
+            "text": "32847",
+            "value": "32847"
+          },
+          {
+            "selected": false,
+            "text": "32848",
+            "value": "32848"
+          },
+          {
+            "selected": false,
+            "text": "32849",
+            "value": "32849"
+          },
+          {
+            "selected": false,
+            "text": "32850",
+            "value": "32850"
+          },
+          {
+            "selected": false,
+            "text": "32851",
+            "value": "32851"
+          },
+          {
+            "selected": false,
+            "text": "32852",
+            "value": "32852"
+          },
+          {
+            "selected": false,
+            "text": "32859",
+            "value": "32859"
+          },
+          {
+            "selected": false,
+            "text": "32860",
+            "value": "32860"
+          },
+          {
+            "selected": false,
+            "text": "32861",
+            "value": "32861"
+          },
+          {
+            "selected": false,
+            "text": "32863",
+            "value": "32863"
+          },
+          {
+            "selected": false,
+            "text": "32864",
+            "value": "32864"
+          },
+          {
+            "selected": false,
+            "text": "32865",
+            "value": "32865"
+          },
+          {
+            "selected": false,
+            "text": "32870",
+            "value": "32870"
+          },
+          {
+            "selected": false,
+            "text": "32871",
+            "value": "32871"
+          },
+          {
+            "selected": false,
+            "text": "32872",
+            "value": "32872"
+          },
+          {
+            "selected": false,
+            "text": "32873",
+            "value": "32873"
+          },
+          {
+            "selected": false,
+            "text": "32874",
+            "value": "32874"
+          },
+          {
+            "selected": false,
+            "text": "32875",
+            "value": "32875"
+          },
+          {
+            "selected": false,
+            "text": "32882",
+            "value": "32882"
+          },
+          {
+            "selected": false,
+            "text": "32883",
+            "value": "32883"
+          },
+          {
+            "selected": false,
+            "text": "32884",
+            "value": "32884"
+          },
+          {
+            "selected": false,
+            "text": "32885",
+            "value": "32885"
+          },
+          {
+            "selected": false,
+            "text": "32886",
+            "value": "32886"
+          },
+          {
+            "selected": false,
+            "text": "32887",
+            "value": "32887"
+          },
+          {
+            "selected": false,
+            "text": "32894",
+            "value": "32894"
+          },
+          {
+            "selected": false,
+            "text": "32895",
+            "value": "32895"
+          },
+          {
+            "selected": false,
+            "text": "32896",
+            "value": "32896"
+          },
+          {
+            "selected": false,
+            "text": "32900",
+            "value": "32900"
+          },
+          {
+            "selected": false,
+            "text": "32901",
+            "value": "32901"
+          },
+          {
+            "selected": false,
+            "text": "32902",
+            "value": "32902"
+          },
+          {
+            "selected": false,
+            "text": "32903",
+            "value": "32903"
+          },
+          {
+            "selected": false,
+            "text": "32908",
+            "value": "32908"
+          },
+          {
+            "selected": false,
+            "text": "32909",
+            "value": "32909"
+          },
+          {
+            "selected": false,
+            "text": "32910",
+            "value": "32910"
+          },
+          {
+            "selected": false,
+            "text": "32911",
+            "value": "32911"
+          },
+          {
+            "selected": false,
+            "text": "32916",
+            "value": "32916"
+          },
+          {
+            "selected": false,
+            "text": "32917",
+            "value": "32917"
+          },
+          {
+            "selected": false,
+            "text": "32918",
+            "value": "32918"
+          },
+          {
+            "selected": false,
+            "text": "32922",
+            "value": "32922"
+          },
+          {
+            "selected": false,
+            "text": "32923",
+            "value": "32923"
+          },
+          {
+            "selected": false,
+            "text": "32924",
+            "value": "32924"
+          },
+          {
+            "selected": false,
+            "text": "32925",
+            "value": "32925"
+          },
+          {
+            "selected": false,
+            "text": "32926",
+            "value": "32926"
+          },
+          {
+            "selected": false,
+            "text": "32931",
+            "value": "32931"
+          },
+          {
+            "selected": false,
+            "text": "32932",
+            "value": "32932"
+          },
+          {
+            "selected": false,
+            "text": "32933",
+            "value": "32933"
+          },
+          {
+            "selected": false,
+            "text": "32934",
+            "value": "32934"
+          },
+          {
+            "selected": false,
+            "text": "32935",
+            "value": "32935"
+          },
+          {
+            "selected": false,
+            "text": "32936",
+            "value": "32936"
+          },
+          {
+            "selected": false,
+            "text": "32937",
+            "value": "32937"
+          },
+          {
+            "selected": false,
+            "text": "32945",
+            "value": "32945"
+          },
+          {
+            "selected": false,
+            "text": "32946",
+            "value": "32946"
+          },
+          {
+            "selected": false,
+            "text": "32947",
+            "value": "32947"
+          },
+          {
+            "selected": false,
+            "text": "32948",
+            "value": "32948"
+          },
+          {
+            "selected": false,
+            "text": "32952",
+            "value": "32952"
+          },
+          {
+            "selected": false,
+            "text": "32953",
+            "value": "32953"
+          },
+          {
+            "selected": false,
+            "text": "32954",
+            "value": "32954"
+          },
+          {
+            "selected": false,
+            "text": "32955",
+            "value": "32955"
+          },
+          {
+            "selected": false,
+            "text": "32956",
+            "value": "32956"
+          },
+          {
+            "selected": false,
+            "text": "32957",
+            "value": "32957"
+          },
+          {
+            "selected": false,
+            "text": "32958",
+            "value": "32958"
+          },
+          {
+            "selected": false,
+            "text": "32959",
+            "value": "32959"
+          },
+          {
+            "selected": false,
+            "text": "32960",
+            "value": "32960"
+          },
+          {
+            "selected": false,
+            "text": "32961",
+            "value": "32961"
+          },
+          {
+            "selected": false,
+            "text": "32962",
+            "value": "32962"
+          },
+          {
+            "selected": false,
+            "text": "32963",
+            "value": "32963"
+          },
+          {
+            "selected": false,
+            "text": "32964",
+            "value": "32964"
+          },
+          {
+            "selected": false,
+            "text": "32966",
+            "value": "32966"
+          },
+          {
+            "selected": false,
+            "text": "32967",
+            "value": "32967"
+          },
+          {
+            "selected": false,
+            "text": "32968",
+            "value": "32968"
+          },
+          {
+            "selected": false,
+            "text": "32969",
+            "value": "32969"
+          },
+          {
+            "selected": false,
+            "text": "32970",
+            "value": "32970"
+          },
+          {
+            "selected": false,
+            "text": "32971",
+            "value": "32971"
+          },
+          {
+            "selected": false,
+            "text": "32972",
+            "value": "32972"
+          },
+          {
+            "selected": false,
+            "text": "32973",
+            "value": "32973"
+          },
+          {
+            "selected": false,
+            "text": "32974",
+            "value": "32974"
+          },
+          {
+            "selected": false,
+            "text": "32975",
+            "value": "32975"
+          },
+          {
+            "selected": false,
+            "text": "32977",
+            "value": "32977"
+          },
+          {
+            "selected": false,
+            "text": "32979",
+            "value": "32979"
+          },
+          {
+            "selected": false,
+            "text": "32980",
+            "value": "32980"
+          },
+          {
+            "selected": false,
+            "text": "32986",
+            "value": "32986"
+          },
+          {
+            "selected": false,
+            "text": "32987",
+            "value": "32987"
+          },
+          {
+            "selected": false,
+            "text": "32988",
+            "value": "32988"
+          },
+          {
+            "selected": false,
+            "text": "32989",
+            "value": "32989"
+          },
+          {
+            "selected": false,
+            "text": "32990",
+            "value": "32990"
+          },
+          {
+            "selected": false,
+            "text": "33002",
+            "value": "33002"
+          },
+          {
+            "selected": false,
+            "text": "33003",
+            "value": "33003"
+          },
+          {
+            "selected": false,
+            "text": "33004",
+            "value": "33004"
+          },
+          {
+            "selected": false,
+            "text": "33005",
+            "value": "33005"
+          },
+          {
+            "selected": false,
+            "text": "33006",
+            "value": "33006"
+          },
+          {
+            "selected": false,
+            "text": "33007",
+            "value": "33007"
+          },
+          {
+            "selected": false,
+            "text": "33018",
+            "value": "33018"
+          },
+          {
+            "selected": false,
+            "text": "33019",
+            "value": "33019"
+          },
+          {
+            "selected": false,
+            "text": "33021",
+            "value": "33021"
+          },
+          {
+            "selected": false,
+            "text": "33030",
+            "value": "33030"
+          },
+          {
+            "selected": false,
+            "text": "33031",
+            "value": "33031"
+          },
+          {
+            "selected": false,
+            "text": "33032",
+            "value": "33032"
+          },
+          {
+            "selected": false,
+            "text": "33033",
+            "value": "33033"
+          },
+          {
+            "selected": false,
+            "text": "33034",
+            "value": "33034"
+          },
+          {
+            "selected": false,
+            "text": "33035",
+            "value": "33035"
+          },
+          {
+            "selected": false,
+            "text": "33036",
+            "value": "33036"
+          },
+          {
+            "selected": false,
+            "text": "33037",
+            "value": "33037"
+          },
+          {
+            "selected": false,
+            "text": "33038",
+            "value": "33038"
+          },
+          {
+            "selected": false,
+            "text": "33040",
+            "value": "33040"
+          },
+          {
+            "selected": false,
+            "text": "33041",
+            "value": "33041"
+          },
+          {
+            "selected": false,
+            "text": "33048",
+            "value": "33048"
+          },
+          {
+            "selected": false,
+            "text": "33049",
+            "value": "33049"
+          },
+          {
+            "selected": false,
+            "text": "33050",
+            "value": "33050"
+          },
+          {
+            "selected": false,
+            "text": "33051",
+            "value": "33051"
+          },
+          {
+            "selected": false,
+            "text": "33058",
+            "value": "33058"
+          },
+          {
+            "selected": false,
+            "text": "33059",
+            "value": "33059"
+          },
+          {
+            "selected": false,
+            "text": "33060",
+            "value": "33060"
+          },
+          {
+            "selected": false,
+            "text": "33061",
+            "value": "33061"
+          },
+          {
+            "selected": false,
+            "text": "33062",
+            "value": "33062"
+          },
+          {
+            "selected": false,
+            "text": "33063",
+            "value": "33063"
+          },
+          {
+            "selected": false,
+            "text": "33067",
+            "value": "33067"
+          },
+          {
+            "selected": false,
+            "text": "33070",
+            "value": "33070"
+          },
+          {
+            "selected": false,
+            "text": "33071",
+            "value": "33071"
+          },
+          {
+            "selected": false,
+            "text": "33072",
+            "value": "33072"
+          },
+          {
+            "selected": false,
+            "text": "33073",
+            "value": "33073"
+          },
+          {
+            "selected": false,
+            "text": "33078",
+            "value": "33078"
+          },
+          {
+            "selected": false,
+            "text": "33079",
+            "value": "33079"
+          },
+          {
+            "selected": false,
+            "text": "33080",
+            "value": "33080"
+          },
+          {
+            "selected": false,
+            "text": "33084",
+            "value": "33084"
+          },
+          {
+            "selected": false,
+            "text": "33085",
+            "value": "33085"
+          },
+          {
+            "selected": false,
+            "text": "33086",
+            "value": "33086"
+          },
+          {
+            "selected": false,
+            "text": "33087",
+            "value": "33087"
+          },
+          {
+            "selected": false,
+            "text": "33088",
+            "value": "33088"
+          },
+          {
+            "selected": false,
+            "text": "33089",
+            "value": "33089"
+          },
+          {
+            "selected": false,
+            "text": "33094",
+            "value": "33094"
+          },
+          {
+            "selected": false,
+            "text": "33095",
+            "value": "33095"
+          },
+          {
+            "selected": false,
+            "text": "33096",
+            "value": "33096"
+          },
+          {
+            "selected": false,
+            "text": "33100",
+            "value": "33100"
+          },
+          {
+            "selected": false,
+            "text": "33101",
+            "value": "33101"
+          },
+          {
+            "selected": false,
+            "text": "33102",
+            "value": "33102"
+          },
+          {
+            "selected": false,
+            "text": "33103",
+            "value": "33103"
+          },
+          {
+            "selected": false,
+            "text": "33104",
+            "value": "33104"
+          },
+          {
+            "selected": false,
+            "text": "33107",
+            "value": "33107"
+          },
+          {
+            "selected": false,
+            "text": "33110",
+            "value": "33110"
+          },
+          {
+            "selected": false,
+            "text": "33111",
+            "value": "33111"
+          },
+          {
+            "selected": false,
+            "text": "33112",
+            "value": "33112"
+          },
+          {
+            "selected": false,
+            "text": "33113",
+            "value": "33113"
+          },
+          {
+            "selected": false,
+            "text": "33114",
+            "value": "33114"
+          },
+          {
+            "selected": false,
+            "text": "33115",
+            "value": "33115"
+          },
+          {
+            "selected": false,
+            "text": "33120",
+            "value": "33120"
+          },
+          {
+            "selected": false,
+            "text": "33122",
+            "value": "33122"
+          },
+          {
+            "selected": false,
+            "text": "33123",
+            "value": "33123"
+          },
+          {
+            "selected": false,
+            "text": "33124",
+            "value": "33124"
+          },
+          {
+            "selected": false,
+            "text": "33125",
+            "value": "33125"
+          },
+          {
+            "selected": false,
+            "text": "33128",
+            "value": "33128"
+          },
+          {
+            "selected": false,
+            "text": "33130",
+            "value": "33130"
+          },
+          {
+            "selected": false,
+            "text": "33131",
+            "value": "33131"
+          },
+          {
+            "selected": false,
+            "text": "33132",
+            "value": "33132"
+          },
+          {
+            "selected": false,
+            "text": "33133",
+            "value": "33133"
+          },
+          {
+            "selected": false,
+            "text": "33134",
+            "value": "33134"
+          },
+          {
+            "selected": false,
+            "text": "33135",
+            "value": "33135"
+          },
+          {
+            "selected": false,
+            "text": "33136",
+            "value": "33136"
+          },
+          {
+            "selected": false,
+            "text": "33140",
+            "value": "33140"
+          },
+          {
+            "selected": false,
+            "text": "33141",
+            "value": "33141"
+          },
+          {
+            "selected": false,
+            "text": "33142",
+            "value": "33142"
+          },
+          {
+            "selected": false,
+            "text": "33143",
+            "value": "33143"
+          },
+          {
+            "selected": false,
+            "text": "33144",
+            "value": "33144"
+          },
+          {
+            "selected": false,
+            "text": "33152",
+            "value": "33152"
+          },
+          {
+            "selected": false,
+            "text": "33153",
+            "value": "33153"
+          },
+          {
+            "selected": false,
+            "text": "33154",
+            "value": "33154"
+          },
+          {
+            "selected": false,
+            "text": "33158",
+            "value": "33158"
+          },
+          {
+            "selected": false,
+            "text": "33159",
+            "value": "33159"
+          },
+          {
+            "selected": false,
+            "text": "33160",
+            "value": "33160"
+          },
+          {
+            "selected": false,
+            "text": "33161",
+            "value": "33161"
+          },
+          {
+            "selected": false,
+            "text": "33162",
+            "value": "33162"
+          },
+          {
+            "selected": false,
+            "text": "33163",
+            "value": "33163"
+          },
+          {
+            "selected": false,
+            "text": "33164",
+            "value": "33164"
+          },
+          {
+            "selected": false,
+            "text": "33172",
+            "value": "33172"
+          },
+          {
+            "selected": false,
+            "text": "33173",
+            "value": "33173"
+          },
+          {
+            "selected": false,
+            "text": "33176",
+            "value": "33176"
+          },
+          {
+            "selected": false,
+            "text": "33177",
+            "value": "33177"
+          },
+          {
+            "selected": false,
+            "text": "33178",
+            "value": "33178"
+          },
+          {
+            "selected": false,
+            "text": "33179",
+            "value": "33179"
+          },
+          {
+            "selected": false,
+            "text": "33180",
+            "value": "33180"
+          },
+          {
+            "selected": false,
+            "text": "33186",
+            "value": "33186"
+          },
+          {
+            "selected": false,
+            "text": "33187",
+            "value": "33187"
+          },
+          {
+            "selected": false,
+            "text": "33188",
+            "value": "33188"
+          },
+          {
+            "selected": false,
+            "text": "33189",
+            "value": "33189"
+          },
+          {
+            "selected": false,
+            "text": "33190",
+            "value": "33190"
+          },
+          {
+            "selected": false,
+            "text": "33191",
+            "value": "33191"
+          },
+          {
+            "selected": false,
+            "text": "33192",
+            "value": "33192"
+          },
+          {
+            "selected": false,
+            "text": "33194",
+            "value": "33194"
+          },
+          {
+            "selected": false,
+            "text": "33197",
+            "value": "33197"
+          },
+          {
+            "selected": false,
+            "text": "33198",
+            "value": "33198"
+          },
+          {
+            "selected": false,
+            "text": "33200",
+            "value": "33200"
+          },
+          {
+            "selected": false,
+            "text": "33201",
+            "value": "33201"
+          },
+          {
+            "selected": false,
+            "text": "33209",
+            "value": "33209"
+          },
+          {
+            "selected": false,
+            "text": "33211",
+            "value": "33211"
+          },
+          {
+            "selected": false,
+            "text": "33212",
+            "value": "33212"
+          },
+          {
+            "selected": false,
+            "text": "33213",
+            "value": "33213"
+          },
+          {
+            "selected": false,
+            "text": "33214",
+            "value": "33214"
+          },
+          {
+            "selected": false,
+            "text": "33219",
+            "value": "33219"
+          },
+          {
+            "selected": false,
+            "text": "33220",
+            "value": "33220"
+          },
+          {
+            "selected": false,
+            "text": "33221",
+            "value": "33221"
+          },
+          {
+            "selected": false,
+            "text": "33222",
+            "value": "33222"
+          },
+          {
+            "selected": false,
+            "text": "33226",
+            "value": "33226"
+          },
+          {
+            "selected": false,
+            "text": "33227",
+            "value": "33227"
+          },
+          {
+            "selected": false,
+            "text": "33228",
+            "value": "33228"
+          },
+          {
+            "selected": false,
+            "text": "33229",
+            "value": "33229"
+          },
+          {
+            "selected": false,
+            "text": "33230",
+            "value": "33230"
+          },
+          {
+            "selected": false,
+            "text": "33231",
+            "value": "33231"
+          },
+          {
+            "selected": false,
+            "text": "33232",
+            "value": "33232"
+          },
+          {
+            "selected": false,
+            "text": "33233",
+            "value": "33233"
+          },
+          {
+            "selected": false,
+            "text": "33234",
+            "value": "33234"
+          },
+          {
+            "selected": false,
+            "text": "33240",
+            "value": "33240"
+          },
+          {
+            "selected": false,
+            "text": "33243",
+            "value": "33243"
+          },
+          {
+            "selected": false,
+            "text": "33245",
+            "value": "33245"
+          },
+          {
+            "selected": false,
+            "text": "33246",
+            "value": "33246"
+          },
+          {
+            "selected": false,
+            "text": "33247",
+            "value": "33247"
+          },
+          {
+            "selected": false,
+            "text": "33248",
+            "value": "33248"
+          },
+          {
+            "selected": false,
+            "text": "33249",
+            "value": "33249"
+          },
+          {
+            "selected": false,
+            "text": "33250",
+            "value": "33250"
+          },
+          {
+            "selected": false,
+            "text": "33251",
+            "value": "33251"
+          },
+          {
+            "selected": false,
+            "text": "33257",
+            "value": "33257"
+          },
+          {
+            "selected": false,
+            "text": "33258",
+            "value": "33258"
+          },
+          {
+            "selected": false,
+            "text": "33259",
+            "value": "33259"
+          },
+          {
+            "selected": false,
+            "text": "33260",
+            "value": "33260"
+          },
+          {
+            "selected": false,
+            "text": "33261",
+            "value": "33261"
+          },
+          {
+            "selected": false,
+            "text": "33268",
+            "value": "33268"
+          },
+          {
+            "selected": false,
+            "text": "33270",
+            "value": "33270"
+          },
+          {
+            "selected": false,
+            "text": "33271",
+            "value": "33271"
+          },
+          {
+            "selected": false,
+            "text": "33272",
+            "value": "33272"
+          },
+          {
+            "selected": false,
+            "text": "33273",
+            "value": "33273"
+          },
+          {
+            "selected": false,
+            "text": "33274",
+            "value": "33274"
+          },
+          {
+            "selected": false,
+            "text": "33275",
+            "value": "33275"
+          },
+          {
+            "selected": false,
+            "text": "33279",
+            "value": "33279"
+          },
+          {
+            "selected": false,
+            "text": "33281",
+            "value": "33281"
+          },
+          {
+            "selected": false,
+            "text": "33282",
+            "value": "33282"
+          },
+          {
+            "selected": false,
+            "text": "33283",
+            "value": "33283"
+          },
+          {
+            "selected": false,
+            "text": "33284",
+            "value": "33284"
+          },
+          {
+            "selected": false,
+            "text": "33288",
+            "value": "33288"
+          },
+          {
+            "selected": false,
+            "text": "33290",
+            "value": "33290"
+          },
+          {
+            "selected": false,
+            "text": "33291",
+            "value": "33291"
+          },
+          {
+            "selected": false,
+            "text": "33292",
+            "value": "33292"
+          },
+          {
+            "selected": false,
+            "text": "33293",
+            "value": "33293"
+          },
+          {
+            "selected": false,
+            "text": "33294",
+            "value": "33294"
+          },
+          {
+            "selected": false,
+            "text": "33300",
+            "value": "33300"
+          },
+          {
+            "selected": false,
+            "text": "33301",
+            "value": "33301"
+          },
+          {
+            "selected": false,
+            "text": "33302",
+            "value": "33302"
+          },
+          {
+            "selected": false,
+            "text": "33303",
+            "value": "33303"
+          },
+          {
+            "selected": false,
+            "text": "33304",
+            "value": "33304"
+          },
+          {
+            "selected": false,
+            "text": "33305",
+            "value": "33305"
+          },
+          {
+            "selected": false,
+            "text": "33306",
+            "value": "33306"
+          },
+          {
+            "selected": false,
+            "text": "33307",
+            "value": "33307"
+          },
+          {
+            "selected": false,
+            "text": "33308",
+            "value": "33308"
+          },
+          {
+            "selected": false,
+            "text": "33309",
+            "value": "33309"
+          },
+          {
+            "selected": false,
+            "text": "33310",
+            "value": "33310"
+          },
+          {
+            "selected": false,
+            "text": "33314",
+            "value": "33314"
+          },
+          {
+            "selected": false,
+            "text": "33315",
+            "value": "33315"
+          },
+          {
+            "selected": false,
+            "text": "33316",
+            "value": "33316"
+          }
+        ],
+        "query": "{\"find\": \"terms\", \"field\": \"clientPort\", \"query\": \"\"}",
+        "refresh": 0,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "datasource": "TD-FTP",
+        "filters": [],
+        "hide": 0,
+        "label": "",
+        "name": "Filter",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"]
+  },
+  "timezone": "",
+  "title": "FTP-Monitor",
+  "uid": "ftp-monitor",
+  "version": 1
+}

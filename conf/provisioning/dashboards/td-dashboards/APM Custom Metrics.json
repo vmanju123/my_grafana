@@ -1,0 +1,1616 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 867,
+  "iteration": 1727350452910,
+  "links": [],
+  "panels": [
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "APM-Transaction",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count/60"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "#Trans"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum failure"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "#Failures"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average duration"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Responsiveness"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 6,
+        "w": 15,
+        "x": 0,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 4,
+      "interval": "1m",
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "$$hashKey": "object:3791",
+          "alias": "Responsiveness",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2699",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2697",
+              "field": "select field",
+              "hide": true,
+              "id": "1",
+              "type": "count"
+            },
+            {
+              "$$hashKey": "object:2716",
+              "field": "select field",
+              "id": "3",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "$$hashKey": "object:2728",
+                  "name": "var1",
+                  "pipelineAgg": "1"
+                }
+              ],
+              "settings": {
+                "script": "params.var1/60"
+              },
+              "type": "bucket_script"
+            },
+            {
+              "$$hashKey": "object:3769",
+              "field": "failure",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:3780",
+              "field": "duration",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "service.name.keyword:$service AND context.request.url.pathname.keyword:$endpoint AND context.request.headers.host.keyword:$url AND result.keyword:$result AND !context.request.url.pathname.keyword:\"/api/actuator/health\"",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Transactions",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:2675",
+          "decimals": 0,
+          "format": "short",
+          "label": "tps",
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:2676",
+          "decimals": 0,
+          "format": "ms",
+          "label": "latency",
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "APM-MetricSet",
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Service"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 126
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Java Adv Metrics",
+                    "url": "d/java-advanced-metrics/java-advanced-metrics?orgId=1&var-service=${__data.fields.Service}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "process.pid"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 97
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "service.name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "tags.name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 129
+              },
+              {
+                "id": "noValue",
+                "value": "System Params"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "samples.jvm.gc.count.value"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 229
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "samples.jvm.gc.alloc.value"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 203
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ts"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 176
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "samples.jvm.memory.heap.pool.committed.value"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 365
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Service"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Host"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 86
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxJDBCConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 121
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxTomcatConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 81
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Conns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 74
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 9,
+        "x": 15,
+        "y": 0
+      },
+      "id": 7,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1034",
+              "fake": true,
+              "field": "service.name.keyword",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:168",
+              "fake": true,
+              "field": "host.hostname.keyword",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:166",
+              "field": "samples.hikaricp_connections_active.value",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:449",
+              "field": "samples.jdbc_connections_active.value",
+              "id": "7",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:461",
+              "field": "samples.tomcat_connections_current.value",
+              "id": "8",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:520",
+              "field": "samples.tomcat_threads_current.value",
+              "id": "9",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "service.name.keyword:$service",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Active(MAX) Pool Usage",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "agent.name": true,
+              "client.ip": true,
+              "context.custom.classes": true,
+              "context.message.age.ms": true,
+              "context.message.queue.name": false,
+              "context.page.referer": false,
+              "context.page.url": true,
+              "context.response.encoded_body_size": true,
+              "context.tags": true,
+              "exception.cause": true,
+              "exception.stacktrace": true,
+              "experience.cls": true,
+              "experience.longtask.count": true,
+              "experience.longtask.max": true,
+              "experience.longtask.sum": true,
+              "experience.tbt": true,
+              "host.hostname": false,
+              "host.ip": true,
+              "host.os.platform": true,
+              "marks.agent": true,
+              "marks.agent.domComplete": true,
+              "marks.agent.domInteractive": true,
+              "marks.agent.firstContentfulPaint": true,
+              "marks.agent.largestContentfulPaint": true,
+              "marks.agent.timeToFirstByte": true,
+              "marks.navigationTiming.connectEnd": true,
+              "marks.navigationTiming.connectStart": true,
+              "marks.navigationTiming.domComplete": true,
+              "marks.navigationTiming.domContentLoadedEventEnd": true,
+              "marks.navigationTiming.domContentLoadedEventStart": true,
+              "marks.navigationTiming.domInteractive": true,
+              "marks.navigationTiming.domLoading": true,
+              "marks.navigationTiming.domainLookupEnd": true,
+              "marks.navigationTiming.domainLookupStart": true,
+              "marks.navigationTiming.fetchStart": true,
+              "marks.navigationTiming.loadEventEnd": true,
+              "marks.navigationTiming.loadEventStart": true,
+              "marks.navigationTiming.requestStart": true,
+              "marks.navigationTiming.responseEnd": true,
+              "marks.navigationTiming.responseStart": true,
+              "process.pid": false,
+              "process.title": true,
+              "sample_rate": true,
+              "sampled": true,
+              "span.subtype": true,
+              "span.type": true,
+              "span_count.dropped": true,
+              "span_count.started": false,
+              "tags": true,
+              "timestamp": true,
+              "transaction.name": true,
+              "transaction.type": true,
+              "user_agent.os.name": true,
+              "user_agent.os.version": true,
+              "user_agent.version": true
+            },
+            "indexByName": {
+              "_id": 5,
+              "_index": 6,
+              "_type": 7,
+              "agent.name": 8,
+              "host.hostname": 1,
+              "host.os.platform": 9,
+              "process.pid": 2,
+              "process.title": 10,
+              "samples.jvm.gc.alloc.value": 12,
+              "samples.jvm.gc.count.value": 13,
+              "samples.jvm.gc.time.value": 14,
+              "samples.jvm.memory.heap.committed.value": 15,
+              "samples.jvm.memory.heap.max.value": 16,
+              "samples.jvm.memory.heap.pool.committed.value": 17,
+              "samples.jvm.memory.heap.pool.max.value": 18,
+              "samples.jvm.memory.heap.pool.used.value": 19,
+              "samples.jvm.memory.heap.used.value": 20,
+              "samples.jvm.memory.non_heap.committed.value": 21,
+              "samples.jvm.memory.non_heap.max.value": 22,
+              "samples.jvm.memory.non_heap.used.value": 23,
+              "samples.jvm.thread.count.value": 24,
+              "samples.span.self_time.count.value": 25,
+              "samples.span.self_time.sum.us.value": 26,
+              "samples.system.cpu.total.norm.pct.value": 27,
+              "samples.system.memory.actual.free.value": 28,
+              "samples.system.memory.total.value": 29,
+              "samples.system.process.cgroup.memory.mem.usage.bytes.value": 30,
+              "samples.system.process.cpu.total.norm.pct.value": 31,
+              "samples.system.process.memory.size.value": 32,
+              "service.name": 3,
+              "span.subtype": 33,
+              "span.type": 34,
+              "tags": 35,
+              "tags.name": 4,
+              "timestamp": 11,
+              "transaction.name": 36,
+              "transaction.type": 37,
+              "ts": 0
+            },
+            "renameByName": {
+              "Max": "#MaxActiveConnections",
+              "Max samples.hikaricp_connections_active.value": "Conns",
+              "Max samples.jdbc_connections_active.value": "JDBCConns",
+              "Max samples.tomcat_connections_current.value": "TomcatConns",
+              "Max samples.tomcat_threads_current.value": "TomcatThreads",
+              "host.hostname.keyword": "Host",
+              "service.name.keyword": "Service"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "APM-Transaction",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": true
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Total"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg Response"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "displayName",
+                "value": "#Failures"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Bucket Script"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "displayName",
+                "value": "Failure%"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "P95"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "P99"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Result"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 2
+                    },
+                    {
+                      "color": "red",
+                      "value": 3
+                    },
+                    {
+                      "color": "green",
+                      "value": 4
+                    },
+                    {
+                      "color": "green",
+                      "value": 5
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "HTTP 2xx",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "HTTP 4xx",
+                    "to": "",
+                    "type": 1,
+                    "value": "2"
+                  },
+                  {
+                    "from": "",
+                    "id": 3,
+                    "text": "HTTP 5xx",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 4,
+                    "text": "HTTP 3xx",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  },
+                  {
+                    "from": "",
+                    "id": 5,
+                    "text": "HTTP 1xx",
+                    "to": "",
+                    "type": 1,
+                    "value": "5"
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "App Performance",
+                    "url": "d/all-apps-health-and-performance/all-apps-health-and-performance?orgId=1&var-servicename=${__data.fields.Service}&v﻿ar-host_url=${__data.fields.URL}&var-result=${__data.fields.Result}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "URL"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "App Performance",
+                    "url": "d/all-apps-health-and-performance/all-apps-health-and-performance?orgId=1&var-servicename=${__data.fields.Service}&v﻿ar-host_url=${__data.fields.URL}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 6
+      },
+      "id": 2,
+      "options": {
+        "frameIndex": 2,
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "#Failures"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2024",
+              "fake": true,
+              "id": "5",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "$$hashKey": "object:4762",
+                    "label": "1",
+                    "query": "result.keyword:\"HTTP 2xx\""
+                  },
+                  {
+                    "$$hashKey": "object:4765",
+                    "label": "2",
+                    "query": "result.keyword:\"HTTP 4xx\""
+                  },
+                  {
+                    "$$hashKey": "object:4768",
+                    "label": "3",
+                    "query": "result.keyword:\"HTTP 5xx\""
+                  },
+                  {
+                    "$$hashKey": "object:5256",
+                    "label": "4",
+                    "query": "result.keyword:\"HTTP 3xx\""
+                  },
+                  {
+                    "$$hashKey": "object:5259",
+                    "label": "5",
+                    "query": "result.keyword:\"HTTP 1xx\""
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:5027",
+              "fake": true,
+              "field": "service.name.keyword",
+              "id": "17",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "11",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:4739",
+              "fake": true,
+              "field": "context.request.headers.host.keyword",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "11",
+                "size": "20"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2013",
+              "field": "select field",
+              "id": "8",
+              "type": "count"
+            },
+            {
+              "$$hashKey": "object:2014",
+              "field": "duration",
+              "id": "10",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:2015",
+              "field": "failure",
+              "id": "11",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:2016",
+              "field": "select field",
+              "id": "13",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var1",
+                  "pipelineAgg": "8"
+                },
+                {
+                  "name": "var2",
+                  "pipelineAgg": "11"
+                }
+              ],
+              "settings": {
+                "script": "params.var2*100/params.var1"
+              },
+              "type": "bucket_script"
+            },
+            {
+              "$$hashKey": "object:2017",
+              "field": "duration",
+              "id": "14",
+              "meta": {},
+              "settings": {
+                "percents": ["95", "99"]
+              },
+              "type": "percentiles"
+            }
+          ],
+          "query": "service.name.keyword:$service AND context.request.url.pathname.keyword:$endpoint AND context.request.headers.host.keyword:$url AND result.keyword:$result AND !context.request.url.pathname.keyword:\"/api/actuator/health\"",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "APM Performance Summary",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "Average": 4,
+              "Bucket Script": 8,
+              "Count": 3,
+              "Sum": 7,
+              "context.request.headers.host.keyword": 1,
+              "context.request.url.pathname.keyword": 2,
+              "p95.0 duration": 5,
+              "p99.0 duration": 6,
+              "service.name.keyword": 0
+            },
+            "renameByName": {
+              "Average": "Avg Response",
+              "Count": "#Total",
+              "Sum failure": "",
+              "context.destination.service.resource.keyword": "EndPoint",
+              "context.http.url.keyword": "URL",
+              "context.request.headers.host.keyword": "URL",
+              "context.request.url.pathname.keyword": "Endpoint",
+              "filter": "Result",
+              "p95.0 duration": "P95",
+              "p99.0 duration": "P99",
+              "service.name.keyword": "Service"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "APM-Transaction",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": true
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Total"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg Response"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "displayName",
+                "value": "#Failures"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Bucket Script"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "displayName",
+                "value": "Failure%"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "P95"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "P99"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Result"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 2
+                    },
+                    {
+                      "color": "red",
+                      "value": 3
+                    },
+                    {
+                      "color": "green",
+                      "value": 4
+                    },
+                    {
+                      "color": "green",
+                      "value": 5
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "HTTP 2xx",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "HTTP 4xx",
+                    "to": "",
+                    "type": 1,
+                    "value": "2"
+                  },
+                  {
+                    "from": "",
+                    "id": 3,
+                    "text": "HTTP 5xx",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 4,
+                    "text": "HTTP 3xx",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  },
+                  {
+                    "from": "",
+                    "id": 5,
+                    "text": "HTTP 1xx",
+                    "to": "",
+                    "type": 1,
+                    "value": "5"
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "App Performance",
+                    "url": "d/apm-transaction-details/apm-transaction-details?orgId=1&var-servicename=${__data.fields.Service}&v﻿ar-host_url=${__data.fields.URL}&var-result=${__data.fields.Result}&var-uri=${__data.fields.Endpoint}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "URL"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "App Performance",
+                    "url": "d/all-apps-health-and-performance/all-apps-health-and-performance?orgId=1&var-servicename=${__data.fields.Service}&v﻿ar-host_url=${__data.fields.URL}&from=${__from}&to=${__to}"
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Endpoint"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Endpoint Transactions",
+                    "url": "d/apm-transaction-details/apm-transaction-details?orgId=1&var-servicename=${__data.fields.Service}&v﻿ar-host_url=${__data.fields.URL}&var-uri=${__data.fields.Endpoint}"
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 425
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Service"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 116
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 24,
+        "x": 0,
+        "y": 13
+      },
+      "id": 5,
+      "options": {
+        "frameIndex": 2,
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "#Failures"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2024",
+              "fake": true,
+              "id": "5",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "$$hashKey": "object:4762",
+                    "label": "1",
+                    "query": "result.keyword:\"HTTP 2xx\""
+                  },
+                  {
+                    "$$hashKey": "object:4765",
+                    "label": "2",
+                    "query": "result.keyword:\"HTTP 4xx\""
+                  },
+                  {
+                    "$$hashKey": "object:4768",
+                    "label": "3",
+                    "query": "result.keyword:\"HTTP 5xx\""
+                  },
+                  {
+                    "$$hashKey": "object:5256",
+                    "label": "4",
+                    "query": "result.keyword:\"HTTP 3xx\""
+                  },
+                  {
+                    "$$hashKey": "object:5259",
+                    "label": "5",
+                    "query": "result.keyword:\"HTTP 1xx\""
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:5027",
+              "fake": true,
+              "field": "service.name.keyword",
+              "id": "17",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "11",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:5458",
+              "fake": true,
+              "field": "context.request.headers.host.keyword",
+              "id": "18",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "11",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:4739",
+              "fake": true,
+              "field": "context.request.url.pathname.keyword",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "11",
+                "size": "100"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2013",
+              "field": "select field",
+              "id": "8",
+              "type": "count"
+            },
+            {
+              "$$hashKey": "object:2014",
+              "field": "duration",
+              "id": "10",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:2015",
+              "field": "failure",
+              "id": "11",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:2016",
+              "field": "select field",
+              "id": "13",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var1",
+                  "pipelineAgg": "8"
+                },
+                {
+                  "name": "var2",
+                  "pipelineAgg": "11"
+                }
+              ],
+              "settings": {
+                "script": "params.var2*100/params.var1"
+              },
+              "type": "bucket_script"
+            },
+            {
+              "$$hashKey": "object:2017",
+              "field": "duration",
+              "id": "14",
+              "meta": {},
+              "settings": {
+                "percents": ["95", "99"]
+              },
+              "type": "percentiles"
+            }
+          ],
+          "query": "service.name.keyword:$service AND context.request.url.pathname.keyword:$endpoint AND context.request.headers.host.keyword:$url AND result.keyword:$result AND !context.request.url.pathname.keyword:\"/api/actuator/health\"",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "APM EndPoint Performance Report",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "Average": 4,
+              "Bucket Script": 8,
+              "Count": 3,
+              "Sum": 7,
+              "context.request.headers.host.keyword": 1,
+              "context.request.url.pathname.keyword": 2,
+              "p95.0 duration": 5,
+              "p99.0 duration": 6,
+              "service.name.keyword": 0
+            },
+            "renameByName": {
+              "Average": "Avg Response",
+              "Count": "#Total",
+              "Sum failure": "",
+              "context.destination.service.resource.keyword": "EndPoint",
+              "context.http.url.keyword": "URL",
+              "context.request.headers.host.keyword": "URL",
+              "context.request.url.pathname.keyword": "Endpoint",
+              "filter": "Result",
+              "p95.0 duration": "P95",
+              "p99.0 duration": "P99",
+              "service.name.keyword": "Service"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "wallet",
+          "value": "wallet"
+        },
+        "datasource": "APM-Transaction",
+        "definition": "{\"find\": \"terms\", \"field\": \"service.name.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Service",
+        "multi": false,
+        "name": "service",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"service.name.keyword\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Transaction",
+        "definition": "{\"find\": \"terms\", \"field\": \"context.request.headers.host.keyword\", \"query\": \"service.name.keyword:$service\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Url",
+        "multi": false,
+        "name": "url",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"context.request.headers.host.keyword\", \"query\": \"service.name.keyword:$service\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Transaction",
+        "definition": "{\"find\": \"terms\", \"field\": \"context.request.url.pathname.keyword\", \"query\": \"service.name.keyword:$service\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "EndPoint",
+        "multi": false,
+        "name": "endpoint",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"context.request.url.pathname.keyword\", \"query\": \"service.name.keyword:$service\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Transaction",
+        "definition": "{\"find\": \"terms\", \"field\": \"result.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Result",
+        "multi": false,
+        "name": "result",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"result.keyword\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "datasource": "APM-Transaction",
+        "filters": [],
+        "hide": 0,
+        "label": "",
+        "name": "Filters",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "APM Custom Metrics",
+  "uid": "apm-custom-metrics",
+  "version": 45
+}

@@ -1,0 +1,2587 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 83,
+  "iteration": 1643878999922,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "external link",
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": true,
+      "title": "Enterprise360",
+      "type": "dashboards"
+    }
+  ],
+  "panels": [
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-HTTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "decimals": 2,
+          "mappings": [
+            {
+              "id": 0,
+              "op": "=",
+              "text": "N/A",
+              "type": 1,
+              "value": "null"
+            }
+          ],
+          "nullValueMode": "connected",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#d44a3a",
+                "value": null
+              },
+              {
+                "color": "rgba(237, 129, 40, 0.89)",
+                "value": 50
+              },
+              {
+                "color": "#299c46",
+                "value": 100
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average responseTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 300000
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 0,
+        "y": 0
+      },
+      "id": 74,
+      "interval": null,
+      "links": [],
+      "maxDataPoints": 100,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:379",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:377",
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientIp:$clientIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Avg Page RT",
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-HTTP",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "dark-red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 3,
+        "y": 0
+      },
+      "id": 61,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:406",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:404",
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "statusCode:[500 TO 599] AND serverIp:$serverIp AND clientIp:$clientIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "#PageErrors-Server",
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-HTTP",
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "dark-red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 6,
+        "y": 0
+      },
+      "id": 62,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:424",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:422",
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "statusCode:[400 TO 499] AND serverIp:$serverIp AND clientIp:$clientIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "#PageErrors-Client",
+      "type": "stat"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-HTTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "decimals": 2,
+          "mappings": [
+            {
+              "id": 0,
+              "op": "=",
+              "text": "N/A",
+              "type": 1,
+              "value": "null"
+            }
+          ],
+          "nullValueMode": "connected",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#d44a3a",
+                "value": null
+              },
+              {
+                "color": "rgba(237, 129, 40, 0.89)",
+                "value": 50
+              },
+              {
+                "color": "#299c46",
+                "value": 100
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 9,
+        "y": 0
+      },
+      "id": 50,
+      "interval": null,
+      "links": [],
+      "maxDataPoints": 100,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:442",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:440",
+              "field": "serverResponseBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientIp:$clientIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "#PageTraffic-Server",
+      "type": "stat"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-HTTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "mappings": [
+            {
+              "id": 0,
+              "op": "=",
+              "text": "N/A",
+              "type": 1,
+              "value": "null"
+            }
+          ],
+          "nullValueMode": "connected",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#d44a3a",
+                "value": null
+              },
+              {
+                "color": "rgba(237, 129, 40, 0.89)",
+                "value": 50
+              },
+              {
+                "color": "#299c46",
+                "value": 100
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 12,
+        "y": 0
+      },
+      "id": 52,
+      "interval": null,
+      "links": [],
+      "maxDataPoints": 100,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:469",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:467",
+              "field": "clientRequestBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientIp:$clientIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "#PageTraffic-Client",
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-HTTP",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "decimals": 0,
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "dark-orange",
+                "value": 100000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 250000
+              },
+              {
+                "color": "dark-red",
+                "value": 500000
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 15,
+        "y": 0
+      },
+      "id": 23,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:361",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:359",
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientIp:$clientIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Page Views",
+      "type": "stat"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-HTTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "mappings": [
+            {
+              "id": 0,
+              "op": "=",
+              "text": "N/A",
+              "type": 1,
+              "value": "null"
+            }
+          ],
+          "nullValueMode": "connected",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#299c46",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 18,
+        "y": 0
+      },
+      "id": 70,
+      "interval": null,
+      "links": [],
+      "maxDataPoints": 100,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:512",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:510",
+              "field": "clientIp",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientIp:$clientIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "#Unique Users",
+      "type": "stat"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-HTTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "mappings": [
+            {
+              "id": 0,
+              "op": "=",
+              "text": "N/A",
+              "type": 1,
+              "value": "null"
+            }
+          ],
+          "nullValueMode": "connected",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#299c46",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 21,
+        "y": 0
+      },
+      "id": 75,
+      "interval": null,
+      "links": [],
+      "maxDataPoints": 100,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:534",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:532",
+              "field": "serverIp",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientIp:$clientIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "#Unique Servers",
+      "type": "stat"
+    },
+    {
+      "aliasColors": {
+        "[CLIENT ERROR]Bad Request": "dark-red"
+      },
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-HTTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "100"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[INFO RESP]Continue"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "101"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[INFO RESP]Switching Protocol"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "102"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[INFO RESP]Processing (WebDAV)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "103"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[INFO RESP]Early Hints"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "200"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[STATUS RESP]OK"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "201"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[STATUS RESP]Created"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "202"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[STATUS RESP]Accepted"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "203"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[STATUS RESP]Non-Authoritative Information"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "204"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[STATUS RESP]No Content"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "205"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[STATUS RESP]Reset Content"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "206"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[STATUS RESP]Partial Content"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "207"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[STATUS RESP]Multi-Status (WebDAV)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "208"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[STATUS RESP]Already Reported (WebDAV)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "218"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[STATUS RESP]This is fine"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "226"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[STATUS RESP]IM Used (HTTP Delta encoding)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "300"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[REDIRECTION]Multiple Choice"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "301"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[REDIRECTION]Moved Permanently"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "302"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[REDIRECTION]Found"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "303"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[REDIRECTION]See Other"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "304"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[REDIRECTION]Not Modified"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "305"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[REDIRECTION]Use Proxy "
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "306"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[REDIRECTION]unused"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "307"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[REDIRECTION]Temporary Redirect"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "308"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[REDIRECTION]Permanent Redirect"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "400"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Bad Request"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "401"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Unauthorized"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "402"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Payment Required "
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "403"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Forbidden"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "404"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Not Found"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "405"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Method Not Allowed"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "406"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Not Acceptable"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "407"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Proxy Authentication Required"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "408"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Request Timeout"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "409"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Conflict"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "410"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Gone"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "411"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Length Required"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "412"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Precondition Failed"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "413"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Payload Too Large"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "414"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]URI Too Long"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "415"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Unsupported Media Type"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "416"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Requested Range Not Satisfiable"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "417"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Expectation Failed"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "418"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]I'm a teapot"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "419"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Page Expired"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "420"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Method Failure"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "421"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Misdirected Request"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "422"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Unprocessable Entity (WebDAV)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "423"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Locked (WebDAV)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "424"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Failed Dependency (WebDAV)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "425"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Too Early"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "426"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Upgrade Required"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "428"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Precondition Required"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "429"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Too Many Requests"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "430"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Request Header Fields Too Large"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "431"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Request Header Fields Too Large"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "440"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR:IIS]Login Time-out"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "444"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR:NGINX]No Response"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "449"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR:IIS]Retry With"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "450"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Blocked by Windows Parental Controls"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "451"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Unavailable For Legal Reasons"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "460"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR:AWS]Client closed the connection"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "463"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR:AWS]Too many X-Forwarded-For IPs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "498"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Invalid Token"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "494"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR:NGINX]Request header too large"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "495"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR:NGINX]SSL Certificate Error"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "496"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR:NGINX]SSL Certificate Required"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "497"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR:NGINX]HTTP Request Sent to HTTPS Port"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "499"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[CLIENT ERROR]Token Required"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "500"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Internal Server Error"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "501"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Not Implemented"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "502"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Bad Gateway"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "503"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Service Unavailable"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "504"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Gateway Timeout"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "505"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]HTTP Version Not Supported"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "506"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Variant Also Negotiates"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "507"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Insufficient Storage (WebDAV)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "508"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Loop Detected (WebDAV)"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "509"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Bandwidth Limit Exceeded"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "510"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Not Extended"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "511"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Network Authentication Required"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "520"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR:CLOUDFARE]Web Server Returned an Unknown Error"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "521"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR:CLOUDFARE]Web Server Is Down"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "522"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR:CLOUDFARE]Connection Timed Out"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "523"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR:CLOUDFARE]Origin Is Unreachable"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "524"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR:CLOUDFARE]A Timeout Occurred"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "525"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR:CLOUDFARE]SSL Handshake Failed"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "526"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Invalid SSL Certificate"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "527"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR:CLOUDFARE]Railgun Error"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "529"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Site is overloaded"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "530"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Site is frozen"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "598"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "[SERVER ERROR]Network read timeout error"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 3,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 4
+      },
+      "hiddenSeries": false,
+      "id": 40,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "alias": "[CLIENT ERROR]Not Found Sum serverTransportBytes",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "statusCode",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "0"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "(statusCode:[500 TO 599] OR statusCode:[400 TO 499]) serverIp:$serverIp AND clientIp:$clientIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Page Server and Client Errors over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "decimals": 0,
+          "format": "short",
+          "label": "#Connections",
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "decimals": 0,
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {
+        "Sum ConnInComingIpBytes": "dark-orange",
+        "Sum ConnOutgoingIpBytes": "dark-green"
+      },
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "-- Mixed --",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": [
+            {
+              "targetBlank": true,
+              "title": "App Monitor",
+              "url": "/d/${__field.name}-monitor/${__field.name}-monitor?&from=${__from}&to=${__to}"
+            },
+            {
+              "targetBlank": true,
+              "title": "App Log Monitor",
+              "url": "/d/${__field.name}-log-monitor/${__field.name}-log-monitor?&from=${__from}&to=${__to}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "fill": 2,
+      "fillGradient": 3,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 4
+      },
+      "hiddenSeries": false,
+      "id": 73,
+      "legend": {
+        "alignAsTable": false,
+        "avg": true,
+        "current": false,
+        "hideEmpty": true,
+        "hideZero": true,
+        "max": true,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": true
+      },
+      "lines": true,
+      "linewidth": 2,
+      "nullPointMode": "null as zero",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "ART",
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-HTTP",
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientIp:$clientIp AND clientSite:$clientSite",
+          "refId": "D",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Page RT over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 2,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "µs",
+          "label": "Avg EURT",
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": false
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": 100
+      }
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-HTTP",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ClientTraffic"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ServerTraffic"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgRT"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-orange",
+                      "value": 300000
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 500000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "auto"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Connections"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "HTTP Session Analysis",
+                    "url": "/d/http-session-analysis/http-session-analysis?orgId=1&from=${__from}&to=${__to}&var-Filter=serverIp|=|${__data.fields.ServerIP}&var-Filter=clientIp|=|${__data.fields.ClientIP}&var-Filter=uri|=|${__data.fields.URL}&var-Filter=statusCode|=|${__data.fields.Status}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Failures"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server HostName"
+            },
+            "properties": [
+              {
+                "id": "noValue",
+                "value": "Not Available"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "URL"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 636
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 229
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 24,
+        "x": 0,
+        "y": 12
+      },
+      "id": 4,
+      "links": [],
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "AvgRT"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "serverIp",
+              "id": "15",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "19",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "hostName.keyword",
+              "id": "22",
+              "settings": {
+                "min_doc_count": 1,
+                "missing": "Unknown",
+                "order": "desc",
+                "orderBy": "19",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "uri.keyword",
+              "id": "25",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "19",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "statusCode",
+              "id": "26",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "19",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "clientIp",
+              "id": "23",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "19",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientRequestBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "serverResponseBytes",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "responseTime",
+              "id": "7",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "field": "failureCount",
+              "id": "19",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "select field",
+              "id": "24",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientIp:$clientIp AND clientSite:$clientSite",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Page Connections",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "Average": 6,
+              "Count": 9,
+              "Sum clientRequestBytes": 7,
+              "Sum failureCount": 5,
+              "Sum serverResponseBytes": 8,
+              "clientIp": 3,
+              "hostName.keyword": 2,
+              "serverIp": 1,
+              "statusCode": 4,
+              "uri.keyword": 0
+            },
+            "renameByName": {
+              "Average": "AvgRT",
+              "Count": "#Connections",
+              "Sum clientRequestBytes": "ClientTraffic",
+              "Sum failureCount": "#Failures",
+              "Sum serverResponseBytes": "ServerTraffic",
+              "clientIp": "ClientIP",
+              "clientSite": "ClientSite",
+              "hostName.keyword": "ServerName",
+              "serverIp": "ServerIP",
+              "statusCode": "Status",
+              "uri.keyword": "URL"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-HTTP",
+        "definition": "{\"find\": \"terms\", \"field\": \"serverIp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Server IP",
+        "multi": false,
+        "name": "serverIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"serverIp\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-HTTP",
+        "definition": "{\"find\": \"terms\", \"field\": \"clientIp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Client IP",
+        "multi": false,
+        "name": "clientIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"clientIp\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-HTTP",
+        "definition": "{\"find\": \"terms\", \"field\": \"clientSite\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Client Site",
+        "multi": false,
+        "name": "clientSite",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"clientSite\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "datasource": "TD-HTTP",
+        "filters": [
+          {
+            "condition": "",
+            "key": "uri",
+            "operator": "=",
+            "value": "type here"
+          }
+        ],
+        "hide": 0,
+        "label": null,
+        "name": "Filter",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"]
+  },
+  "timezone": "",
+  "title": "URL-Monitor",
+  "uid": "url-monitor",
+  "version": 12
+}

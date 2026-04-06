@@ -1,0 +1,1173 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "sap-hana-query-stats",
+    "url": "/d/sap-hana-query-stats/sap-hana-query-stats",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2023-01-18T09:36:30Z",
+    "updated": "2023-01-20T05:02:14Z",
+    "updatedBy": "admin",
+    "createdBy": "admin",
+    "version": 30,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": ""
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 2438,
+  "iteration": 1674190640477,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "TD-sql_plan_cache",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "center",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "content": "{{\"text_STATEMENT_STRING.keyword\"}}\"",
+        "defaultContent": "The query didn't return any results.",
+        "everyRow": true
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:605",
+              "fake": true,
+              "field": "text_STATEMENT_STRING.keyword",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:383",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "text_STATEMENT_STRING.keyword:$query AND i_PLAN_ID:$plan",
+          "refId": "A",
+          "timeField": "d_LAST_EXECUTION_TIMESTAMP"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Query Summary",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Average i_AVG_EXECUTION_TIME": "Avg_Exec_Time",
+              "Average i_EXECUTION_COUNT": "#Executions",
+              "Average i_TOTAL_RESULT_RECORD_COUNT": "#Records",
+              "Count": "",
+              "Max i_AVG_EXECUTION_MEMORY_SIZE": "ExecMemSize",
+              "Max i_AVG_SERVICE_NETWORK_REQUEST_SIZE": "ServiceNetworkRequestSize",
+              "Max i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecMemSize",
+              "Max i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": "TotalServiceNetworkRequestSize",
+              "Sum i_EXECUTION_COUNT": "#Executions",
+              "Sum i_TOTAL_LOCK_WAIT_COUNT": "#LockWaits",
+              "Sum i_TOTAL_RESULT_RECORD_COUNT": "#Records",
+              "Sum i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": "#NetworkRequests"
+            }
+          }
+        }
+      ],
+      "type": "marcusolsson-dynamictext-panel"
+    },
+    {
+      "datasource": "TD-sql_plan_cache",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SESSION_PROPERTIES"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 295
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_APPLICATION_SOURCE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_IS_VALID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 83
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_IS_INTERNAL"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 109
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_IS_DISTRIBUTED_EXECUTION"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 65
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_IS_PINNED_PLAN"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 64
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_PLAN_MEMORY_SIZE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_PLAN_SHARING_TYPE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 86
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_AVG_CALLED_THREAD_COUNT"
+            },
+            "properties": [
+              {
+                "id": "unit"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 4
+      },
+      "id": 6,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:539",
+              "fake": true,
+              "field": "i_USER_NAME",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:553",
+              "fake": true,
+              "field": "i_APPLICATION_SOURCE",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:566",
+              "fake": true,
+              "field": "i_ACCESSED_TABLE_NAMES",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:579",
+              "fake": true,
+              "field": "i_ACCESSED_OBJECT_NAMES",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:592",
+              "fake": true,
+              "field": "SESSION_PROPERTIES",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:605",
+              "fake": true,
+              "field": "text_STATEMENT_STRING.keyword",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:618",
+              "fake": true,
+              "field": "i_AVG_CALLED_THREAD_COUNT",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:631",
+              "fake": true,
+              "field": "i_IS_INTERNAL",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:638",
+              "fake": true,
+              "field": "i_IS_VALID",
+              "id": "12",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:645",
+              "fake": true,
+              "field": "i_IS_DISTRIBUTED_EXECUTION",
+              "id": "13",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:652",
+              "fake": true,
+              "field": "i_IS_PINNED_PLAN",
+              "id": "14",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:659",
+              "fake": true,
+              "field": "i_PLAN_MEMORY_SIZE",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:666",
+              "fake": true,
+              "field": "i_PLAN_SHARING_TYPE",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:673",
+              "fake": true,
+              "field": "i_SCHEMA_NAME",
+              "id": "17",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:680",
+              "fake": true,
+              "field": "i_TABLE_LOCATIONS",
+              "id": "18",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:687",
+              "fake": true,
+              "field": "i_TABLE_TYPES",
+              "id": "19",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:524",
+              "fake": true,
+              "field": "i_APPLICATION_NAME",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:383",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "text_STATEMENT_STRING.keyword:$query AND i_PLAN_ID:$plan",
+          "refId": "A",
+          "timeField": "d_LAST_EXECUTION_TIMESTAMP"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Query Summary",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Average i_AVG_EXECUTION_TIME": "Avg_Exec_Time",
+              "Average i_EXECUTION_COUNT": "#Executions",
+              "Average i_TOTAL_RESULT_RECORD_COUNT": "#Records",
+              "Count": "",
+              "Max i_AVG_EXECUTION_MEMORY_SIZE": "ExecMemSize",
+              "Max i_AVG_SERVICE_NETWORK_REQUEST_SIZE": "ServiceNetworkRequestSize",
+              "Max i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecMemSize",
+              "Max i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": "TotalServiceNetworkRequestSize",
+              "Sum i_EXECUTION_COUNT": "#Executions",
+              "Sum i_TOTAL_LOCK_WAIT_COUNT": "#LockWaits",
+              "Sum i_TOTAL_RESULT_RECORD_COUNT": "#Records",
+              "Sum i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": "#NetworkRequests"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sql_plan_cache",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 12,
+        "w": 8,
+        "x": 0,
+        "y": 12
+      },
+      "hiddenSeries": false,
+      "id": 2,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 1,
+      "points": true,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:240",
+              "field": "d_LAST_EXECUTION_TIMESTAMP",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:230",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            },
+            {
+              "$$hashKey": "object:231",
+              "field": "i_TOTAL_RESULT_RECORD_COUNT",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:232",
+              "field": "i_EXECUTION_COUNT",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:233",
+              "field": "i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:234",
+              "field": "i_TOTAL_LOCK_WAIT_COUNT",
+              "id": "6",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "text_STATEMENT_STRING.keyword:$query AND i_PLAN_ID:$plan",
+          "refId": "A",
+          "timeField": "d_LAST_EXECUTION_TIMESTAMP"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Count Metrics",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Average i_AVG_EXECUTION_TIME": "Avg_Exec_Time",
+              "Average i_EXECUTION_COUNT": "#Executions",
+              "Average i_TOTAL_RESULT_RECORD_COUNT": "#Records",
+              "Count": "",
+              "Sum i_EXECUTION_COUNT": "#Executions",
+              "Sum i_TOTAL_LOCK_WAIT_COUNT": "#LockWaits",
+              "Sum i_TOTAL_RESULT_RECORD_COUNT": "#Records",
+              "Sum i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": "#NetworkRequests"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:343",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:344",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sql_plan_cache",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "unit": "µs"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 12,
+        "w": 9,
+        "x": 8,
+        "y": 12
+      },
+      "hiddenSeries": false,
+      "id": 3,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 1,
+      "points": true,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:510",
+              "field": "d_LAST_EXECUTION_TIMESTAMP",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:498",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            },
+            {
+              "$$hashKey": "object:499",
+              "field": "i_AVG_CURSOR_DURATION",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:500",
+              "field": "i_AVG_EXECUTION_TIME",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:501",
+              "field": "i_AVG_PREPARATION_TIME",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:502",
+              "field": "i_AVG_SERVICE_NETWORK_REQUEST_DURATION",
+              "id": "6",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:503",
+              "field": "i_TOTAL_LOCK_WAIT_DURATION",
+              "id": "7",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "text_STATEMENT_STRING.keyword:$query AND i_PLAN_ID:$plan",
+          "refId": "A",
+          "timeField": "d_LAST_EXECUTION_TIMESTAMP"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Duration and Latency Metrics",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Average i_AVG_CURSOR_DURATION": "CursorDuration",
+              "Average i_AVG_EXECUTION_TIME": "AvgExecTime",
+              "Average i_AVG_PREPARATION_TIME": "AvgPrepTime",
+              "Average i_AVG_SERVICE_NETWORK_REQUEST_DURATION": "ServiceNetworkReqDuration",
+              "Average i_TOTAL_LOCK_WAIT_DURATION": "LockWaitDuration",
+              "Average i_TOTAL_RESULT_RECORD_COUNT": "#Records",
+              "Count": "",
+              "Sum i_TOTAL_RESULT_RECORD_COUNT": "#Records"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:622",
+          "format": "µs",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:623",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sql_plan_cache",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 12,
+        "w": 7,
+        "x": 17,
+        "y": 12
+      },
+      "hiddenSeries": false,
+      "id": 4,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 1,
+      "points": true,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:668",
+              "field": "d_LAST_EXECUTION_TIMESTAMP",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:658",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            },
+            {
+              "$$hashKey": "object:659",
+              "field": "i_AVG_EXECUTION_MEMORY_SIZE",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:660",
+              "field": "i_AVG_SERVICE_NETWORK_REQUEST_SIZE",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:661",
+              "field": "i_TOTAL_EXECUTION_MEMORY_SIZE",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:662",
+              "field": "i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE",
+              "id": "6",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "text_STATEMENT_STRING.keyword:$query AND i_PLAN_ID:$plan",
+          "refId": "A",
+          "timeField": "d_LAST_EXECUTION_TIMESTAMP"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Sizing Metrics",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Average i_AVG_EXECUTION_TIME": "Avg_Exec_Time",
+              "Average i_EXECUTION_COUNT": "#Executions",
+              "Average i_TOTAL_RESULT_RECORD_COUNT": "#Records",
+              "Count": "",
+              "Max i_AVG_EXECUTION_MEMORY_SIZE": "ExecMemSize",
+              "Max i_AVG_SERVICE_NETWORK_REQUEST_SIZE": "ServiceNetworkRequestSize",
+              "Max i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecMemSize",
+              "Max i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": "TotalServiceNetworkRequestSize",
+              "Sum i_EXECUTION_COUNT": "#Executions",
+              "Sum i_TOTAL_LOCK_WAIT_COUNT": "#LockWaits",
+              "Sum i_TOTAL_RESULT_RECORD_COUNT": "#Records",
+              "Sum i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": "#NetworkRequests"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:771",
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:772",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-sql_plan_cache",
+        "definition": "{\"find\": \"terms\", \"field\": \"text_STATEMENT_STRING.keyword\",\"query\":\"\", \"orderBy\": \"doc_count\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Query",
+        "multi": false,
+        "name": "query",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"text_STATEMENT_STRING.keyword\",\"query\":\"\", \"orderBy\": \"doc_count\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "hide": 2,
+        "includeAll": true,
+        "label": null,
+        "multi": false,
+        "name": "plan",
+        "options": [
+          {
+            "selected": false,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "*",
+            "value": "*"
+          }
+        ],
+        "query": "*",
+        "skipUrlSync": false,
+        "type": "custom"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "SAP HANA Query Stats",
+  "uid": "sap-hana-query-stats",
+  "version": 30
+}

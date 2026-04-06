@@ -1,0 +1,2097 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 4340,
+  "iteration": 1733468548151,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "TD-vcenter_resource_pool",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 5,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "alias": "Total",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1307",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1305",
+              "field": "i_resourcePool",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "Critical",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1311",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1309",
+              "field": "i_resourcePool",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "i_poolStatus:red AND i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "B",
+          "timeField": "ts"
+        },
+        {
+          "alias": "Warning",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1315",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1313",
+              "field": "i_resourcePool",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "i_poolStatus:yellow AND i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "C",
+          "timeField": "ts"
+        },
+        {
+          "alias": "Healthy",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1319",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1317",
+              "field": "i_resourcePool",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "i_poolStatus:green AND i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "D",
+          "timeField": "ts"
+        },
+        {
+          "alias": "Critical-Compute",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1323",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1321",
+              "field": "i_resourcePool",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "i_ownerComputeResourceStatus:red AND i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "E",
+          "timeField": "ts"
+        },
+        {
+          "alias": "Warning-Compute",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1327",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1325",
+              "field": "i_resourcePool",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "i_ownerComputeResourceStatus:yellow AND i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "F",
+          "timeField": "ts"
+        },
+        {
+          "alias": "Healthy-Compute",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1331",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1329",
+              "field": "i_resourcePool",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "i_ownerComputeResourceStatus:green AND i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "G",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Resource Pool Summary",
+      "type": "stat"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-vcenter_resource_pool",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 5,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 4,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_resourcePool}}-{{i_poolStatus}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1038",
+              "fake": true,
+              "field": "i_resourcePool",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:874",
+              "fake": true,
+              "field": "i_poolStatus",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:875",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:872",
+              "field": "i_resourcePool",
+              "id": "4",
+              "inlineScript": "_value*1000000",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND !i_poolStatus:green AND i_server:$server",
+          "refId": "C",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Resource Status(Warning & Critical)",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:971",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:972",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-vcenter_resource_pool",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 11,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 12,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_ownerComputeResource}}-{{i_ownerComputeResourceStatus}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1038",
+              "fake": true,
+              "field": "i_ownerComputeResource",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:874",
+              "fake": true,
+              "field": "i_ownerComputeResourceStatus",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:875",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:872",
+              "field": "i_resourcePool",
+              "id": "4",
+              "inlineScript": "_value*1000000",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND !i_ownerComputeResourceStatus:green AND i_server:$server",
+          "refId": "C",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Compute Status(Warning & Critical)",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:971",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:972",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-vcenter_resource_pool",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "unit": "hertz"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 5,
+        "w": 7,
+        "x": 17,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 11,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_resourcePool}}-Used",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2396",
+              "fake": true,
+              "field": "i_resourcePool",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:2397",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2394",
+              "field": "cpuReservationUsed",
+              "id": "1",
+              "inlineScript": "_value*1000000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*1000000"
+                }
+              },
+              "type": "max"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "{{i_resourcePool}}-UsedForVM",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2402",
+              "fake": true,
+              "field": "i_resourcePool",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "3",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:2403",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2400",
+              "field": "cpuReservationUsedForVm",
+              "id": "3",
+              "inlineScript": "_value*1000000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*1000000"
+                }
+              },
+              "type": "max"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "B",
+          "timeField": "ts"
+        },
+        {
+          "alias": "{{i_resourcePool}}-Unreserved",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2408",
+              "fake": true,
+              "field": "i_resourcePool",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "4",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:2409",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2406",
+              "field": "cpuUnreservedForPool",
+              "id": "4",
+              "inlineScript": "_value*1000000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*1000000"
+                }
+              },
+              "type": "max"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "C",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "CPU Usage",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:2505",
+          "format": "hertz",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:2506",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-vcenter_resource_pool",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max ts"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ConfiguredCPUAllocation"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "rothz"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ConfiguredMemAllocation"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "EffectiveCPUAvailable"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "rothz"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "EffectiveMemAvailable"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName"
+            },
+            "properties": []
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "NameSpace"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hosts"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 77
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "VMs"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ResourcePoolStatus"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 145
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ComputeResourceStatus"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 133
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Pool"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 17,
+        "x": 0,
+        "y": 5
+      },
+      "id": 9,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:933",
+              "fake": true,
+              "field": "i_resourcePool",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:942",
+              "fake": true,
+              "field": "i_ownerComputeResource",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:949",
+              "fake": true,
+              "field": "i_namespace",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:956",
+              "fake": true,
+              "field": "i_server",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:963",
+              "fake": true,
+              "field": "i_poolStatus",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "22",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:970",
+              "fake": true,
+              "field": "i_ownerComputeResourceStatus",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "22",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:988",
+              "field": "cpuAllocation",
+              "id": "10",
+              "inlineScript": "_value*1000000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*1000000"
+                }
+              },
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:996",
+              "field": "effectiveCpu",
+              "id": "11",
+              "inlineScript": "_value*1000000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*1000000"
+                }
+              },
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1003",
+              "field": "effectiveMemory",
+              "id": "12",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1010",
+              "field": "memoryAllocation",
+              "id": "13",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1017",
+              "field": "numCpuCores",
+              "id": "14",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1024",
+              "field": "numEffectiveHosts",
+              "id": "15",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1031",
+              "field": "numHosts",
+              "id": "16",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1038",
+              "field": "vm_count",
+              "id": "17",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1128",
+              "field": "ts",
+              "id": "22",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Allocation Metrics",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Max ts": true,
+              "i_server": true
+            },
+            "indexByName": {
+              "Max cpuAllocation": 8,
+              "Max effectiveCpu": 9,
+              "Max effectiveMemory": 10,
+              "Max memoryAllocation": 11,
+              "Max numCpuCores": 12,
+              "Max numEffectiveHosts": 13,
+              "Max numHosts": 4,
+              "Max ts": 14,
+              "Max vm_count": 5,
+              "i_namespace": 3,
+              "i_ownerComputeResource": 2,
+              "i_ownerComputeResourceStatus": 7,
+              "i_poolStatus": 6,
+              "i_resourcePool": 1,
+              "i_server": 0
+            },
+            "renameByName": {
+              "Max cpuAllocation": "ConfiguredCPUAllocation",
+              "Max effectiveCpu": "EffectiveCPUAvailable",
+              "Max effectiveMemory": "EffectiveMemAvailable",
+              "Max memoryAllocation": "ConfiguredMemAllocation",
+              "Max numCpuCores": "CPUCores",
+              "Max numEffectiveHosts": "EffectiveHosts",
+              "Max numHosts": "Hosts",
+              "Max vm_count": "VMs",
+              "i_namespace": "NameSpace",
+              "i_ownerComputeResource": "ComputeResource",
+              "i_ownerComputeResourceStatus": "ComputeResourceStatus",
+              "i_poolStatus": "ResourcePoolStatus",
+              "i_resourcePool": "Pool",
+              "i_server": "VCenter"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-vcenter_resource_pool",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 5,
+        "w": 7,
+        "x": 17,
+        "y": 5
+      },
+      "hiddenSeries": false,
+      "id": 7,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_resourcePool}}-Used",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1402",
+              "fake": true,
+              "field": "i_resourcePool",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1403",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1400",
+              "field": "memoryReservationUsed",
+              "id": "1",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "{{i_resourcePool}}-UsedForVM",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1408",
+              "fake": true,
+              "field": "i_resourcePool",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "3",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1409",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1406",
+              "field": "memoryReservationUsedForVm",
+              "id": "3",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "B",
+          "timeField": "ts"
+        },
+        {
+          "alias": "{{i_resourcePool}}-Unreserved",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1414",
+              "fake": true,
+              "field": "i_resourcePool",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "4",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1415",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1412",
+              "field": "memoryUnreservedForPool",
+              "id": "4",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "C",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Memory Usage",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:1511",
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:1512",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-vcenter_resource_pool",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "unit": "decmbytes"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 5,
+        "w": 7,
+        "x": 17,
+        "y": 10
+      },
+      "hiddenSeries": false,
+      "id": 13,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_resourcePool}}-Unreserved",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1414",
+              "fake": true,
+              "field": "i_resourcePool",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "4",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1415",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1412",
+              "field": "consumedOverheadMemory",
+              "id": "4",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "C",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Ovearhead Memory Consumption",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:1511",
+          "format": "decmbytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:1512",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-vcenter_resource_pool",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "BalloonedMemory(VM)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CompressedMemory(VM)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "deckbytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ConsumedOverheadMemory(VM)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DistributedCPUEntitlement(VM)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "rothz"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DistributedMemoryEntitlement(VM)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPUDemand"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "rothz"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPUUsage"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "rothz"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "GrantedPrivateMemory(VM)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "GrantedSharedMemory(VM)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "GrantedSwappedMemory(VM)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 15
+      },
+      "id": 10,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:933",
+              "fake": true,
+              "field": "i_resourcePool",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:942",
+              "fake": true,
+              "field": "i_ownerComputeResource",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:949",
+              "fake": true,
+              "field": "i_namespace",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:956",
+              "fake": true,
+              "field": "i_server",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:963",
+              "fake": true,
+              "field": "i_poolStatus",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "22",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:970",
+              "fake": true,
+              "field": "i_ownerComputeResourceStatus",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "22",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:988",
+              "field": "balloonedMemory",
+              "id": "10",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:996",
+              "field": "compressedMemory",
+              "id": "11",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1003",
+              "field": "consumedOverheadMemory",
+              "id": "12",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1017",
+              "field": "distributedCpuEntitlement",
+              "id": "14",
+              "inlineScript": "_value*1000000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*1000000"
+                }
+              },
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1024",
+              "field": "distributedMemoryEntitlement",
+              "id": "15",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1031",
+              "field": "overallCpuDemand",
+              "id": "16",
+              "inlineScript": "_value*1000000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*1000000"
+                }
+              },
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1038",
+              "field": "overheadMemory",
+              "id": "17",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1045",
+              "field": "overallCpuUsage",
+              "id": "18",
+              "inlineScript": "_value*1000000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*1000000"
+                }
+              },
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1084",
+              "field": "privateMemory",
+              "id": "19",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1091",
+              "field": "sharedMemory",
+              "id": "20",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1110",
+              "field": "swappedMemory",
+              "id": "21",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1128",
+              "field": "ts",
+              "id": "22",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "i_resourcePool:$resource AND i_ownerComputeResource:$compute AND i_poolStatus:$poolStatus AND i_ownerComputeResourceStatus:$computeStatus AND i_server:$server",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Performance Metrics",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Max": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Average balloonedMemory": "BalloonedMemory(VM)",
+              "Average compressedMemory": "CompressedMemory(VM)",
+              "Average consumedOverheadMemory": "ConsumedOverheadMemory(VM)",
+              "Average distributedCpuEntitlement": "DistributedCPUEntitlement(VM)",
+              "Average distributedMemoryEntitlement": "DistributedMemoryEntitlement(VM)",
+              "Average overallCpuDemand": "CPUDemand",
+              "Average overallCpuUsage": "CPUUsage",
+              "Average overheadMemory": "OvearheadMemory(VM)",
+              "Average privateMemory": "GrantedPrivateMemory(VM)",
+              "Average sharedMemory": "GrantedSharedMemory(VM)",
+              "Average swappedMemory": "GrantedSwappedMemory(VM)",
+              "i_namespace": "NameSpace",
+              "i_ownerComputeResource": "Compute",
+              "i_ownerComputeResourceStatus": "ComputeStatus",
+              "i_poolStatus": "PoolStatus",
+              "i_resourcePool": "Pool",
+              "i_server": "VCenter"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-vcenter_resource_pool",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_resourcePool\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "ResourcePool",
+        "multi": false,
+        "name": "resource",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_resourcePool\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-vcenter_resource_pool",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_ownerComputeResource\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "ComputeResource",
+        "multi": false,
+        "name": "compute",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_ownerComputeResource\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-vcenter_resource_pool",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_poolStatus\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "PoolStatus",
+        "multi": false,
+        "name": "poolStatus",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_poolStatus\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-vcenter_resource_pool",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_ownerComputeResourceStatus\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "ComputeResourceStatus",
+        "multi": false,
+        "name": "computeStatus",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_ownerComputeResourceStatus\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-vcenter_resource_pool",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_server\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "VCenter",
+        "multi": false,
+        "name": "server",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_server\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "VCenter Resource Pool",
+  "uid": "vcenter-resource-pool",
+  "version": 18
+}

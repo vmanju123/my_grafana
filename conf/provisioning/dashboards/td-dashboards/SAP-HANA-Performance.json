@@ -1,0 +1,3766 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "sap-hana-performance",
+    "url": "/d/Kr2kJiTVk/sap-hana-performance",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2023-01-17T11:45:40Z",
+    "updated": "2023-01-23T07:09:38Z",
+    "updatedBy": "admin",
+    "createdBy": "admin",
+    "version": 45,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": ""
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 2435,
+  "links": [],
+  "panels": [
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "-- Mixed --",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unique Count CONNECTION_ID"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "#Connections"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionMemorySize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 6,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:181",
+              "field": "d_LAST_EXECUTION_TIMESTAMP",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-sql_plan_cache",
+          "metrics": [
+            {
+              "$$hashKey": "object:179",
+              "field": "i_EXECUTION_COUNT",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1700",
+              "field": "text_STATEMENT_STRING.keyword",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "refId": "A",
+          "timeField": "d_LAST_EXECUTION_TIMESTAMP"
+        },
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1432",
+              "field": "d_START_TIME",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-sap_connections",
+          "metrics": [
+            {
+              "$$hashKey": "object:1430",
+              "field": "CONNECTION_ID",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "refId": "B",
+          "timeField": "d_START_TIME"
+        },
+        {
+          "alias": "#Transactions",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:516",
+              "field": "d_START_TIME",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": "TD-sap_transactions",
+          "metrics": [
+            {
+              "$$hashKey": "object:514",
+              "field": "PRIMARY_TRANSACTION_ID",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "refId": "C",
+          "timeField": "d_START_TIME"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Query & Connection Load",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "COMPILATION_OPTIONS": 12,
+              "LAST_INVALIDATION_REASON": 13,
+              "MIN_CURSOR_DURATION": 14,
+              "MIN_EXECUTION_CLOSE_TIME": 15,
+              "MIN_EXECUTION_FETCH_TIME": 16,
+              "MIN_EXECUTION_MEMORY_SIZE": 17,
+              "MIN_EXECUTION_OPEN_TIME": 18,
+              "MIN_EXECUTION_TIME": 19,
+              "MIN_PREPARATION_TIME": 20,
+              "MIN_TABLE_LOAD_TIME_DURING_PREPARATION": 21,
+              "PORT": 22,
+              "SESSION_PROPERTIES": 23,
+              "STATEMENT_HASH": 24,
+              "_id": 25,
+              "_index": 26,
+              "_source": 27,
+              "_type": 28,
+              "d_LAST_EXECUTION_TIMESTAMP": 0,
+              "d_LAST_PREPARATION_TIMESTAMP": 29,
+              "i_ABAP_VARCHAR_MODE": 30,
+              "i_ACCESSED_OBJECTS": 39,
+              "i_ACCESSED_OBJECT_NAMES": 2,
+              "i_ACCESSED_TABLES": 31,
+              "i_ACCESSED_TABLE_NAMES": 3,
+              "i_APPLICATION_NAME": 4,
+              "i_APPLICATION_SOURCE": 33,
+              "i_AVG_BATCH_EXECUTION_COUNT": 32,
+              "i_AVG_CALLED_THREAD_COUNT": 34,
+              "i_AVG_CURSOR_DURATION": 35,
+              "i_AVG_EXECUTION_CLOSE_TIME": 36,
+              "i_AVG_EXECUTION_FETCH_TIME": 37,
+              "i_AVG_EXECUTION_MEMORY_SIZE": 38,
+              "i_AVG_EXECUTION_OPEN_TIME": 40,
+              "i_AVG_EXECUTION_TIME": 8,
+              "i_AVG_PREPARATION_TIME": 6,
+              "i_AVG_SERVICE_NETWORK_REQUEST_COUNT": 41,
+              "i_AVG_SERVICE_NETWORK_REQUEST_DURATION": 42,
+              "i_AVG_SERVICE_NETWORK_REQUEST_SIZE": 43,
+              "i_AVG_TABLE_LOAD_TIME_DURING_PREPARATION": 44,
+              "i_EXECUTION_COUNT": 45,
+              "i_EXECUTION_COUNT_BY_ROUTING": 46,
+              "i_HOST": 11,
+              "i_IS_DISTRIBUTED_EXECUTION": 47,
+              "i_IS_INTERNAL": 48,
+              "i_IS_PINNED_PLAN": 49,
+              "i_IS_VALID": 50,
+              "i_LAST_CONNECTION_ID": 51,
+              "i_LOGICAL_CONNECTION_VOLUME_ID": 52,
+              "i_MAX_BATCH_EXECUTION_COUNT": 53,
+              "i_MAX_CALLED_THREAD_COUNT": 54,
+              "i_MAX_CURSOR_DURATION": 55,
+              "i_MAX_EXECUTION_CLOSE_TIME": 56,
+              "i_MAX_EXECUTION_FETCH_TIME": 57,
+              "i_MAX_EXECUTION_MEMORY_SIZE": 58,
+              "i_MAX_EXECUTION_OPEN_TIME": 59,
+              "i_MAX_EXECUTION_TIME": 9,
+              "i_MAX_PREPARATION_TIME": 5,
+              "i_MAX_SERVICE_NETWORK_REQUEST_COUNT": 60,
+              "i_MAX_SERVICE_NETWORK_REQUEST_DURATION": 61,
+              "i_MAX_SERVICE_NETWORK_REQUEST_SIZE": 62,
+              "i_MAX_TABLE_LOAD_TIME_DURING_PREPARATION": 63,
+              "i_OWNER_CONNECTION_ID": 64,
+              "i_PARAMETER_COUNT": 65,
+              "i_PINNED_PLAN_ID": 66,
+              "i_PLAN_ID": 67,
+              "i_PLAN_MEMORY_SIZE": 68,
+              "i_PLAN_SHARING_TYPE": 69,
+              "i_PREPARATION_COUNT": 70,
+              "i_REFERENCE_COUNT": 71,
+              "i_SCHEMA_NAME": 72,
+              "i_SESSION_USER_NAME": 73,
+              "i_TABLE_LOCATIONS": 74,
+              "i_TABLE_TYPES": 75,
+              "i_TOTAL_BATCH_EXECUTION_COUNT": 76,
+              "i_TOTAL_CALLED_THREAD_COUNT": 77,
+              "i_TOTAL_CURSOR_DURATION": 78,
+              "i_TOTAL_EXECUTION_CLOSE_TIME": 79,
+              "i_TOTAL_EXECUTION_FETCH_TIME": 80,
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": 10,
+              "i_TOTAL_EXECUTION_OPEN_TIME": 81,
+              "i_TOTAL_EXECUTION_TIME": 7,
+              "i_TOTAL_LOCK_WAIT_COUNT": 82,
+              "i_TOTAL_LOCK_WAIT_DURATION": 83,
+              "i_TOTAL_METADATA_CACHE_MISS_COUNT": 84,
+              "i_TOTAL_PREPARATION_TIME": 85,
+              "i_TOTAL_RESULT_RECORD_COUNT": 86,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": 87,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_DURATION": 88,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": 89,
+              "i_TOTAL_TABLE_LOAD_TIME_DURING_PREPARATION": 90,
+              "i_UPDATED_TABLE_OID": 91,
+              "i_USER_NAME": 92,
+              "i_VOLUME_ID": 93,
+              "i_url": 94,
+              "text_STATEMENT_STRING": 1
+            },
+            "renameByName": {
+              "COMPILATION_OPTIONS": "",
+              "Sum i_EXECUTION_COUNT": "#Executions",
+              "d_LAST_EXECUTION_TIMESTAMP": "LastExecutedTime",
+              "i_ACCESSED_OBJECTS": "",
+              "i_ACCESSED_OBJECT_NAMES": "AccessedObjects",
+              "i_ACCESSED_TABLE_NAMES": "AccessedTables",
+              "i_APPLICATION_NAME": "AppName",
+              "i_AVG_EXECUTION_TIME": "AvgExecutionTime",
+              "i_AVG_PREPARATION_TIME": "AvgPreparationTime",
+              "i_HOST": "Host",
+              "i_MAX_EXECUTION_TIME": "MaxExecutionTime",
+              "i_MAX_PREPARATION_TIME": "MaxPreparationTime",
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecutionMemorySize",
+              "i_TOTAL_EXECUTION_TIME": "TotalExecutionTime",
+              "text_STATEMENT_STRING": "Query"
+            }
+          }
+        },
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Unique Count CONNECTION_ID": "#Connections",
+              "Unique Count text_STATEMENT_STRING.keyword": "#Unique Queries"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:370",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:371",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sap_connections",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MIN_CURSOR_DURATION"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionMemorySize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 9,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:181",
+              "field": "d_START_TIME",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:179",
+              "field": "RECEIVED_MESSAGE_SIZE",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:160",
+              "field": "SENT_MESSAGE_SIZE",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "refId": "A",
+          "timeField": "d_START_TIME"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Query Payload",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "COMPILATION_OPTIONS": 12,
+              "LAST_INVALIDATION_REASON": 13,
+              "MIN_CURSOR_DURATION": 14,
+              "MIN_EXECUTION_CLOSE_TIME": 15,
+              "MIN_EXECUTION_FETCH_TIME": 16,
+              "MIN_EXECUTION_MEMORY_SIZE": 17,
+              "MIN_EXECUTION_OPEN_TIME": 18,
+              "MIN_EXECUTION_TIME": 19,
+              "MIN_PREPARATION_TIME": 20,
+              "MIN_TABLE_LOAD_TIME_DURING_PREPARATION": 21,
+              "PORT": 22,
+              "SESSION_PROPERTIES": 23,
+              "STATEMENT_HASH": 24,
+              "_id": 25,
+              "_index": 26,
+              "_source": 27,
+              "_type": 28,
+              "d_LAST_EXECUTION_TIMESTAMP": 0,
+              "d_LAST_PREPARATION_TIMESTAMP": 29,
+              "i_ABAP_VARCHAR_MODE": 30,
+              "i_ACCESSED_OBJECTS": 39,
+              "i_ACCESSED_OBJECT_NAMES": 2,
+              "i_ACCESSED_TABLES": 31,
+              "i_ACCESSED_TABLE_NAMES": 3,
+              "i_APPLICATION_NAME": 4,
+              "i_APPLICATION_SOURCE": 33,
+              "i_AVG_BATCH_EXECUTION_COUNT": 32,
+              "i_AVG_CALLED_THREAD_COUNT": 34,
+              "i_AVG_CURSOR_DURATION": 35,
+              "i_AVG_EXECUTION_CLOSE_TIME": 36,
+              "i_AVG_EXECUTION_FETCH_TIME": 37,
+              "i_AVG_EXECUTION_MEMORY_SIZE": 38,
+              "i_AVG_EXECUTION_OPEN_TIME": 40,
+              "i_AVG_EXECUTION_TIME": 8,
+              "i_AVG_PREPARATION_TIME": 6,
+              "i_AVG_SERVICE_NETWORK_REQUEST_COUNT": 41,
+              "i_AVG_SERVICE_NETWORK_REQUEST_DURATION": 42,
+              "i_AVG_SERVICE_NETWORK_REQUEST_SIZE": 43,
+              "i_AVG_TABLE_LOAD_TIME_DURING_PREPARATION": 44,
+              "i_EXECUTION_COUNT": 45,
+              "i_EXECUTION_COUNT_BY_ROUTING": 46,
+              "i_HOST": 11,
+              "i_IS_DISTRIBUTED_EXECUTION": 47,
+              "i_IS_INTERNAL": 48,
+              "i_IS_PINNED_PLAN": 49,
+              "i_IS_VALID": 50,
+              "i_LAST_CONNECTION_ID": 51,
+              "i_LOGICAL_CONNECTION_VOLUME_ID": 52,
+              "i_MAX_BATCH_EXECUTION_COUNT": 53,
+              "i_MAX_CALLED_THREAD_COUNT": 54,
+              "i_MAX_CURSOR_DURATION": 55,
+              "i_MAX_EXECUTION_CLOSE_TIME": 56,
+              "i_MAX_EXECUTION_FETCH_TIME": 57,
+              "i_MAX_EXECUTION_MEMORY_SIZE": 58,
+              "i_MAX_EXECUTION_OPEN_TIME": 59,
+              "i_MAX_EXECUTION_TIME": 9,
+              "i_MAX_PREPARATION_TIME": 5,
+              "i_MAX_SERVICE_NETWORK_REQUEST_COUNT": 60,
+              "i_MAX_SERVICE_NETWORK_REQUEST_DURATION": 61,
+              "i_MAX_SERVICE_NETWORK_REQUEST_SIZE": 62,
+              "i_MAX_TABLE_LOAD_TIME_DURING_PREPARATION": 63,
+              "i_OWNER_CONNECTION_ID": 64,
+              "i_PARAMETER_COUNT": 65,
+              "i_PINNED_PLAN_ID": 66,
+              "i_PLAN_ID": 67,
+              "i_PLAN_MEMORY_SIZE": 68,
+              "i_PLAN_SHARING_TYPE": 69,
+              "i_PREPARATION_COUNT": 70,
+              "i_REFERENCE_COUNT": 71,
+              "i_SCHEMA_NAME": 72,
+              "i_SESSION_USER_NAME": 73,
+              "i_TABLE_LOCATIONS": 74,
+              "i_TABLE_TYPES": 75,
+              "i_TOTAL_BATCH_EXECUTION_COUNT": 76,
+              "i_TOTAL_CALLED_THREAD_COUNT": 77,
+              "i_TOTAL_CURSOR_DURATION": 78,
+              "i_TOTAL_EXECUTION_CLOSE_TIME": 79,
+              "i_TOTAL_EXECUTION_FETCH_TIME": 80,
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": 10,
+              "i_TOTAL_EXECUTION_OPEN_TIME": 81,
+              "i_TOTAL_EXECUTION_TIME": 7,
+              "i_TOTAL_LOCK_WAIT_COUNT": 82,
+              "i_TOTAL_LOCK_WAIT_DURATION": 83,
+              "i_TOTAL_METADATA_CACHE_MISS_COUNT": 84,
+              "i_TOTAL_PREPARATION_TIME": 85,
+              "i_TOTAL_RESULT_RECORD_COUNT": 86,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": 87,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_DURATION": 88,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": 89,
+              "i_TOTAL_TABLE_LOAD_TIME_DURING_PREPARATION": 90,
+              "i_UPDATED_TABLE_OID": 91,
+              "i_USER_NAME": 92,
+              "i_VOLUME_ID": 93,
+              "i_url": 94,
+              "text_STATEMENT_STRING": 1
+            },
+            "renameByName": {
+              "COMPILATION_OPTIONS": "",
+              "d_LAST_EXECUTION_TIMESTAMP": "LastExecutedTime",
+              "i_ACCESSED_OBJECTS": "",
+              "i_ACCESSED_OBJECT_NAMES": "AccessedObjects",
+              "i_ACCESSED_TABLE_NAMES": "AccessedTables",
+              "i_APPLICATION_NAME": "AppName",
+              "i_AVG_EXECUTION_TIME": "AvgExecutionTime",
+              "i_AVG_PREPARATION_TIME": "AvgPreparationTime",
+              "i_HOST": "Host",
+              "i_MAX_EXECUTION_TIME": "MaxExecutionTime",
+              "i_MAX_PREPARATION_TIME": "MaxPreparationTime",
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecutionMemorySize",
+              "i_TOTAL_EXECUTION_TIME": "TotalExecutionTime",
+              "text_STATEMENT_STRING": "Query"
+            }
+          }
+        },
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Sum RECEIVED_MESSAGE_SIZE": "#Received",
+              "Sum SENT_MESSAGE_SIZE": "#Sent"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:370",
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:371",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sap_threads_perf",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "µs"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MIN_CURSOR_DURATION"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionMemorySize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 10,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "CPU-{{i_APPLICATION_NAME}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2178",
+              "fake": true,
+              "field": "i_APPLICATION_NAME",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:181",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:179",
+              "field": "CPU_TIME_SELF",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "Duration-{{i_APPLICATION_NAME}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2178",
+              "fake": true,
+              "field": "i_APPLICATION_NAME",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "4",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:181",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:160",
+              "field": "i_DURATION",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Thread Perf By App",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "COMPILATION_OPTIONS": 12,
+              "LAST_INVALIDATION_REASON": 13,
+              "MIN_CURSOR_DURATION": 14,
+              "MIN_EXECUTION_CLOSE_TIME": 15,
+              "MIN_EXECUTION_FETCH_TIME": 16,
+              "MIN_EXECUTION_MEMORY_SIZE": 17,
+              "MIN_EXECUTION_OPEN_TIME": 18,
+              "MIN_EXECUTION_TIME": 19,
+              "MIN_PREPARATION_TIME": 20,
+              "MIN_TABLE_LOAD_TIME_DURING_PREPARATION": 21,
+              "PORT": 22,
+              "SESSION_PROPERTIES": 23,
+              "STATEMENT_HASH": 24,
+              "_id": 25,
+              "_index": 26,
+              "_source": 27,
+              "_type": 28,
+              "d_LAST_EXECUTION_TIMESTAMP": 0,
+              "d_LAST_PREPARATION_TIMESTAMP": 29,
+              "i_ABAP_VARCHAR_MODE": 30,
+              "i_ACCESSED_OBJECTS": 39,
+              "i_ACCESSED_OBJECT_NAMES": 2,
+              "i_ACCESSED_TABLES": 31,
+              "i_ACCESSED_TABLE_NAMES": 3,
+              "i_APPLICATION_NAME": 4,
+              "i_APPLICATION_SOURCE": 33,
+              "i_AVG_BATCH_EXECUTION_COUNT": 32,
+              "i_AVG_CALLED_THREAD_COUNT": 34,
+              "i_AVG_CURSOR_DURATION": 35,
+              "i_AVG_EXECUTION_CLOSE_TIME": 36,
+              "i_AVG_EXECUTION_FETCH_TIME": 37,
+              "i_AVG_EXECUTION_MEMORY_SIZE": 38,
+              "i_AVG_EXECUTION_OPEN_TIME": 40,
+              "i_AVG_EXECUTION_TIME": 8,
+              "i_AVG_PREPARATION_TIME": 6,
+              "i_AVG_SERVICE_NETWORK_REQUEST_COUNT": 41,
+              "i_AVG_SERVICE_NETWORK_REQUEST_DURATION": 42,
+              "i_AVG_SERVICE_NETWORK_REQUEST_SIZE": 43,
+              "i_AVG_TABLE_LOAD_TIME_DURING_PREPARATION": 44,
+              "i_EXECUTION_COUNT": 45,
+              "i_EXECUTION_COUNT_BY_ROUTING": 46,
+              "i_HOST": 11,
+              "i_IS_DISTRIBUTED_EXECUTION": 47,
+              "i_IS_INTERNAL": 48,
+              "i_IS_PINNED_PLAN": 49,
+              "i_IS_VALID": 50,
+              "i_LAST_CONNECTION_ID": 51,
+              "i_LOGICAL_CONNECTION_VOLUME_ID": 52,
+              "i_MAX_BATCH_EXECUTION_COUNT": 53,
+              "i_MAX_CALLED_THREAD_COUNT": 54,
+              "i_MAX_CURSOR_DURATION": 55,
+              "i_MAX_EXECUTION_CLOSE_TIME": 56,
+              "i_MAX_EXECUTION_FETCH_TIME": 57,
+              "i_MAX_EXECUTION_MEMORY_SIZE": 58,
+              "i_MAX_EXECUTION_OPEN_TIME": 59,
+              "i_MAX_EXECUTION_TIME": 9,
+              "i_MAX_PREPARATION_TIME": 5,
+              "i_MAX_SERVICE_NETWORK_REQUEST_COUNT": 60,
+              "i_MAX_SERVICE_NETWORK_REQUEST_DURATION": 61,
+              "i_MAX_SERVICE_NETWORK_REQUEST_SIZE": 62,
+              "i_MAX_TABLE_LOAD_TIME_DURING_PREPARATION": 63,
+              "i_OWNER_CONNECTION_ID": 64,
+              "i_PARAMETER_COUNT": 65,
+              "i_PINNED_PLAN_ID": 66,
+              "i_PLAN_ID": 67,
+              "i_PLAN_MEMORY_SIZE": 68,
+              "i_PLAN_SHARING_TYPE": 69,
+              "i_PREPARATION_COUNT": 70,
+              "i_REFERENCE_COUNT": 71,
+              "i_SCHEMA_NAME": 72,
+              "i_SESSION_USER_NAME": 73,
+              "i_TABLE_LOCATIONS": 74,
+              "i_TABLE_TYPES": 75,
+              "i_TOTAL_BATCH_EXECUTION_COUNT": 76,
+              "i_TOTAL_CALLED_THREAD_COUNT": 77,
+              "i_TOTAL_CURSOR_DURATION": 78,
+              "i_TOTAL_EXECUTION_CLOSE_TIME": 79,
+              "i_TOTAL_EXECUTION_FETCH_TIME": 80,
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": 10,
+              "i_TOTAL_EXECUTION_OPEN_TIME": 81,
+              "i_TOTAL_EXECUTION_TIME": 7,
+              "i_TOTAL_LOCK_WAIT_COUNT": 82,
+              "i_TOTAL_LOCK_WAIT_DURATION": 83,
+              "i_TOTAL_METADATA_CACHE_MISS_COUNT": 84,
+              "i_TOTAL_PREPARATION_TIME": 85,
+              "i_TOTAL_RESULT_RECORD_COUNT": 86,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": 87,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_DURATION": 88,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": 89,
+              "i_TOTAL_TABLE_LOAD_TIME_DURING_PREPARATION": 90,
+              "i_UPDATED_TABLE_OID": 91,
+              "i_USER_NAME": 92,
+              "i_VOLUME_ID": 93,
+              "i_url": 94,
+              "text_STATEMENT_STRING": 1
+            },
+            "renameByName": {
+              "COMPILATION_OPTIONS": "",
+              "d_LAST_EXECUTION_TIMESTAMP": "LastExecutedTime",
+              "i_ACCESSED_OBJECTS": "",
+              "i_ACCESSED_OBJECT_NAMES": "AccessedObjects",
+              "i_ACCESSED_TABLE_NAMES": "AccessedTables",
+              "i_APPLICATION_NAME": "AppName",
+              "i_AVG_EXECUTION_TIME": "AvgExecutionTime",
+              "i_AVG_PREPARATION_TIME": "AvgPreparationTime",
+              "i_HOST": "Host",
+              "i_MAX_EXECUTION_TIME": "MaxExecutionTime",
+              "i_MAX_PREPARATION_TIME": "MaxPreparationTime",
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecutionMemorySize",
+              "i_TOTAL_EXECUTION_TIME": "TotalExecutionTime",
+              "text_STATEMENT_STRING": "Query"
+            }
+          }
+        },
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Sum RECEIVED_MESSAGE_SIZE": "#Received",
+              "Sum SENT_MESSAGE_SIZE": "#Sent"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:370",
+          "format": "µs",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:371",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sap_threads_perf",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "µs"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MIN_CURSOR_DURATION"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionMemorySize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 11,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "CPU-{{i_SERVICE_NAME}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2178",
+              "fake": true,
+              "field": "i_SERVICE_NAME",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:181",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:179",
+              "field": "CPU_TIME_SELF",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "Duration-{{i_SERVICE_NAME}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:2178",
+              "fake": true,
+              "field": "i_SERVICE_NAME",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "4",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:181",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:160",
+              "field": "i_DURATION",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Thread Perf by Service",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "COMPILATION_OPTIONS": 12,
+              "LAST_INVALIDATION_REASON": 13,
+              "MIN_CURSOR_DURATION": 14,
+              "MIN_EXECUTION_CLOSE_TIME": 15,
+              "MIN_EXECUTION_FETCH_TIME": 16,
+              "MIN_EXECUTION_MEMORY_SIZE": 17,
+              "MIN_EXECUTION_OPEN_TIME": 18,
+              "MIN_EXECUTION_TIME": 19,
+              "MIN_PREPARATION_TIME": 20,
+              "MIN_TABLE_LOAD_TIME_DURING_PREPARATION": 21,
+              "PORT": 22,
+              "SESSION_PROPERTIES": 23,
+              "STATEMENT_HASH": 24,
+              "_id": 25,
+              "_index": 26,
+              "_source": 27,
+              "_type": 28,
+              "d_LAST_EXECUTION_TIMESTAMP": 0,
+              "d_LAST_PREPARATION_TIMESTAMP": 29,
+              "i_ABAP_VARCHAR_MODE": 30,
+              "i_ACCESSED_OBJECTS": 39,
+              "i_ACCESSED_OBJECT_NAMES": 2,
+              "i_ACCESSED_TABLES": 31,
+              "i_ACCESSED_TABLE_NAMES": 3,
+              "i_APPLICATION_NAME": 4,
+              "i_APPLICATION_SOURCE": 33,
+              "i_AVG_BATCH_EXECUTION_COUNT": 32,
+              "i_AVG_CALLED_THREAD_COUNT": 34,
+              "i_AVG_CURSOR_DURATION": 35,
+              "i_AVG_EXECUTION_CLOSE_TIME": 36,
+              "i_AVG_EXECUTION_FETCH_TIME": 37,
+              "i_AVG_EXECUTION_MEMORY_SIZE": 38,
+              "i_AVG_EXECUTION_OPEN_TIME": 40,
+              "i_AVG_EXECUTION_TIME": 8,
+              "i_AVG_PREPARATION_TIME": 6,
+              "i_AVG_SERVICE_NETWORK_REQUEST_COUNT": 41,
+              "i_AVG_SERVICE_NETWORK_REQUEST_DURATION": 42,
+              "i_AVG_SERVICE_NETWORK_REQUEST_SIZE": 43,
+              "i_AVG_TABLE_LOAD_TIME_DURING_PREPARATION": 44,
+              "i_EXECUTION_COUNT": 45,
+              "i_EXECUTION_COUNT_BY_ROUTING": 46,
+              "i_HOST": 11,
+              "i_IS_DISTRIBUTED_EXECUTION": 47,
+              "i_IS_INTERNAL": 48,
+              "i_IS_PINNED_PLAN": 49,
+              "i_IS_VALID": 50,
+              "i_LAST_CONNECTION_ID": 51,
+              "i_LOGICAL_CONNECTION_VOLUME_ID": 52,
+              "i_MAX_BATCH_EXECUTION_COUNT": 53,
+              "i_MAX_CALLED_THREAD_COUNT": 54,
+              "i_MAX_CURSOR_DURATION": 55,
+              "i_MAX_EXECUTION_CLOSE_TIME": 56,
+              "i_MAX_EXECUTION_FETCH_TIME": 57,
+              "i_MAX_EXECUTION_MEMORY_SIZE": 58,
+              "i_MAX_EXECUTION_OPEN_TIME": 59,
+              "i_MAX_EXECUTION_TIME": 9,
+              "i_MAX_PREPARATION_TIME": 5,
+              "i_MAX_SERVICE_NETWORK_REQUEST_COUNT": 60,
+              "i_MAX_SERVICE_NETWORK_REQUEST_DURATION": 61,
+              "i_MAX_SERVICE_NETWORK_REQUEST_SIZE": 62,
+              "i_MAX_TABLE_LOAD_TIME_DURING_PREPARATION": 63,
+              "i_OWNER_CONNECTION_ID": 64,
+              "i_PARAMETER_COUNT": 65,
+              "i_PINNED_PLAN_ID": 66,
+              "i_PLAN_ID": 67,
+              "i_PLAN_MEMORY_SIZE": 68,
+              "i_PLAN_SHARING_TYPE": 69,
+              "i_PREPARATION_COUNT": 70,
+              "i_REFERENCE_COUNT": 71,
+              "i_SCHEMA_NAME": 72,
+              "i_SESSION_USER_NAME": 73,
+              "i_TABLE_LOCATIONS": 74,
+              "i_TABLE_TYPES": 75,
+              "i_TOTAL_BATCH_EXECUTION_COUNT": 76,
+              "i_TOTAL_CALLED_THREAD_COUNT": 77,
+              "i_TOTAL_CURSOR_DURATION": 78,
+              "i_TOTAL_EXECUTION_CLOSE_TIME": 79,
+              "i_TOTAL_EXECUTION_FETCH_TIME": 80,
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": 10,
+              "i_TOTAL_EXECUTION_OPEN_TIME": 81,
+              "i_TOTAL_EXECUTION_TIME": 7,
+              "i_TOTAL_LOCK_WAIT_COUNT": 82,
+              "i_TOTAL_LOCK_WAIT_DURATION": 83,
+              "i_TOTAL_METADATA_CACHE_MISS_COUNT": 84,
+              "i_TOTAL_PREPARATION_TIME": 85,
+              "i_TOTAL_RESULT_RECORD_COUNT": 86,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": 87,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_DURATION": 88,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": 89,
+              "i_TOTAL_TABLE_LOAD_TIME_DURING_PREPARATION": 90,
+              "i_UPDATED_TABLE_OID": 91,
+              "i_USER_NAME": 92,
+              "i_VOLUME_ID": 93,
+              "i_url": 94,
+              "text_STATEMENT_STRING": 1
+            },
+            "renameByName": {
+              "COMPILATION_OPTIONS": "",
+              "d_LAST_EXECUTION_TIMESTAMP": "LastExecutedTime",
+              "i_ACCESSED_OBJECTS": "",
+              "i_ACCESSED_OBJECT_NAMES": "AccessedObjects",
+              "i_ACCESSED_TABLE_NAMES": "AccessedTables",
+              "i_APPLICATION_NAME": "AppName",
+              "i_AVG_EXECUTION_TIME": "AvgExecutionTime",
+              "i_AVG_PREPARATION_TIME": "AvgPreparationTime",
+              "i_HOST": "Host",
+              "i_MAX_EXECUTION_TIME": "MaxExecutionTime",
+              "i_MAX_PREPARATION_TIME": "MaxPreparationTime",
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecutionMemorySize",
+              "i_TOTAL_EXECUTION_TIME": "TotalExecutionTime",
+              "text_STATEMENT_STRING": "Query"
+            }
+          }
+        },
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Sum RECEIVED_MESSAGE_SIZE": "#Received",
+              "Sum SENT_MESSAGE_SIZE": "#Sent"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:370",
+          "format": "µs",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:371",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sap_heap_memory",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MIN_CURSOR_DURATION"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionMemorySize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 0,
+        "y": 8
+      },
+      "hiddenSeries": false,
+      "id": 7,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:402",
+              "fake": true,
+              "field": "i_CATEGORY",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "6",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:181",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:365",
+              "field": "INCLUSIVE_DEALLOCATED_SIZE",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:376",
+              "field": "INCLUSIVE_SIZE_IN_USE",
+              "id": "6",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Heap Memory Usage(Inclusive Size)",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "COMPILATION_OPTIONS": 12,
+              "LAST_INVALIDATION_REASON": 13,
+              "MIN_CURSOR_DURATION": 14,
+              "MIN_EXECUTION_CLOSE_TIME": 15,
+              "MIN_EXECUTION_FETCH_TIME": 16,
+              "MIN_EXECUTION_MEMORY_SIZE": 17,
+              "MIN_EXECUTION_OPEN_TIME": 18,
+              "MIN_EXECUTION_TIME": 19,
+              "MIN_PREPARATION_TIME": 20,
+              "MIN_TABLE_LOAD_TIME_DURING_PREPARATION": 21,
+              "PORT": 22,
+              "SESSION_PROPERTIES": 23,
+              "STATEMENT_HASH": 24,
+              "_id": 25,
+              "_index": 26,
+              "_source": 27,
+              "_type": 28,
+              "d_LAST_EXECUTION_TIMESTAMP": 0,
+              "d_LAST_PREPARATION_TIMESTAMP": 29,
+              "i_ABAP_VARCHAR_MODE": 30,
+              "i_ACCESSED_OBJECTS": 39,
+              "i_ACCESSED_OBJECT_NAMES": 2,
+              "i_ACCESSED_TABLES": 31,
+              "i_ACCESSED_TABLE_NAMES": 3,
+              "i_APPLICATION_NAME": 4,
+              "i_APPLICATION_SOURCE": 33,
+              "i_AVG_BATCH_EXECUTION_COUNT": 32,
+              "i_AVG_CALLED_THREAD_COUNT": 34,
+              "i_AVG_CURSOR_DURATION": 35,
+              "i_AVG_EXECUTION_CLOSE_TIME": 36,
+              "i_AVG_EXECUTION_FETCH_TIME": 37,
+              "i_AVG_EXECUTION_MEMORY_SIZE": 38,
+              "i_AVG_EXECUTION_OPEN_TIME": 40,
+              "i_AVG_EXECUTION_TIME": 8,
+              "i_AVG_PREPARATION_TIME": 6,
+              "i_AVG_SERVICE_NETWORK_REQUEST_COUNT": 41,
+              "i_AVG_SERVICE_NETWORK_REQUEST_DURATION": 42,
+              "i_AVG_SERVICE_NETWORK_REQUEST_SIZE": 43,
+              "i_AVG_TABLE_LOAD_TIME_DURING_PREPARATION": 44,
+              "i_EXECUTION_COUNT": 45,
+              "i_EXECUTION_COUNT_BY_ROUTING": 46,
+              "i_HOST": 11,
+              "i_IS_DISTRIBUTED_EXECUTION": 47,
+              "i_IS_INTERNAL": 48,
+              "i_IS_PINNED_PLAN": 49,
+              "i_IS_VALID": 50,
+              "i_LAST_CONNECTION_ID": 51,
+              "i_LOGICAL_CONNECTION_VOLUME_ID": 52,
+              "i_MAX_BATCH_EXECUTION_COUNT": 53,
+              "i_MAX_CALLED_THREAD_COUNT": 54,
+              "i_MAX_CURSOR_DURATION": 55,
+              "i_MAX_EXECUTION_CLOSE_TIME": 56,
+              "i_MAX_EXECUTION_FETCH_TIME": 57,
+              "i_MAX_EXECUTION_MEMORY_SIZE": 58,
+              "i_MAX_EXECUTION_OPEN_TIME": 59,
+              "i_MAX_EXECUTION_TIME": 9,
+              "i_MAX_PREPARATION_TIME": 5,
+              "i_MAX_SERVICE_NETWORK_REQUEST_COUNT": 60,
+              "i_MAX_SERVICE_NETWORK_REQUEST_DURATION": 61,
+              "i_MAX_SERVICE_NETWORK_REQUEST_SIZE": 62,
+              "i_MAX_TABLE_LOAD_TIME_DURING_PREPARATION": 63,
+              "i_OWNER_CONNECTION_ID": 64,
+              "i_PARAMETER_COUNT": 65,
+              "i_PINNED_PLAN_ID": 66,
+              "i_PLAN_ID": 67,
+              "i_PLAN_MEMORY_SIZE": 68,
+              "i_PLAN_SHARING_TYPE": 69,
+              "i_PREPARATION_COUNT": 70,
+              "i_REFERENCE_COUNT": 71,
+              "i_SCHEMA_NAME": 72,
+              "i_SESSION_USER_NAME": 73,
+              "i_TABLE_LOCATIONS": 74,
+              "i_TABLE_TYPES": 75,
+              "i_TOTAL_BATCH_EXECUTION_COUNT": 76,
+              "i_TOTAL_CALLED_THREAD_COUNT": 77,
+              "i_TOTAL_CURSOR_DURATION": 78,
+              "i_TOTAL_EXECUTION_CLOSE_TIME": 79,
+              "i_TOTAL_EXECUTION_FETCH_TIME": 80,
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": 10,
+              "i_TOTAL_EXECUTION_OPEN_TIME": 81,
+              "i_TOTAL_EXECUTION_TIME": 7,
+              "i_TOTAL_LOCK_WAIT_COUNT": 82,
+              "i_TOTAL_LOCK_WAIT_DURATION": 83,
+              "i_TOTAL_METADATA_CACHE_MISS_COUNT": 84,
+              "i_TOTAL_PREPARATION_TIME": 85,
+              "i_TOTAL_RESULT_RECORD_COUNT": 86,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": 87,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_DURATION": 88,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": 89,
+              "i_TOTAL_TABLE_LOAD_TIME_DURING_PREPARATION": 90,
+              "i_UPDATED_TABLE_OID": 91,
+              "i_USER_NAME": 92,
+              "i_VOLUME_ID": 93,
+              "i_url": 94,
+              "text_STATEMENT_STRING": 1
+            },
+            "renameByName": {
+              "COMPILATION_OPTIONS": "",
+              "d_LAST_EXECUTION_TIMESTAMP": "LastExecutedTime",
+              "i_ACCESSED_OBJECTS": "",
+              "i_ACCESSED_OBJECT_NAMES": "AccessedObjects",
+              "i_ACCESSED_TABLE_NAMES": "AccessedTables",
+              "i_APPLICATION_NAME": "AppName",
+              "i_AVG_EXECUTION_TIME": "AvgExecutionTime",
+              "i_AVG_PREPARATION_TIME": "AvgPreparationTime",
+              "i_HOST": "Host",
+              "i_MAX_EXECUTION_TIME": "MaxExecutionTime",
+              "i_MAX_PREPARATION_TIME": "MaxPreparationTime",
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecutionMemorySize",
+              "i_TOTAL_EXECUTION_TIME": "TotalExecutionTime",
+              "text_STATEMENT_STRING": "Query"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:370",
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:371",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sap_memory_objects",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MIN_CURSOR_DURATION"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionMemorySize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 6,
+        "y": 8
+      },
+      "hiddenSeries": false,
+      "id": 8,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:402",
+              "fake": true,
+              "field": "i_TYPE",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:181",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:179",
+              "field": "OBJECT_SIZE",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Memory Usage(Object Size)",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "COMPILATION_OPTIONS": 12,
+              "LAST_INVALIDATION_REASON": 13,
+              "MIN_CURSOR_DURATION": 14,
+              "MIN_EXECUTION_CLOSE_TIME": 15,
+              "MIN_EXECUTION_FETCH_TIME": 16,
+              "MIN_EXECUTION_MEMORY_SIZE": 17,
+              "MIN_EXECUTION_OPEN_TIME": 18,
+              "MIN_EXECUTION_TIME": 19,
+              "MIN_PREPARATION_TIME": 20,
+              "MIN_TABLE_LOAD_TIME_DURING_PREPARATION": 21,
+              "PORT": 22,
+              "SESSION_PROPERTIES": 23,
+              "STATEMENT_HASH": 24,
+              "_id": 25,
+              "_index": 26,
+              "_source": 27,
+              "_type": 28,
+              "d_LAST_EXECUTION_TIMESTAMP": 0,
+              "d_LAST_PREPARATION_TIMESTAMP": 29,
+              "i_ABAP_VARCHAR_MODE": 30,
+              "i_ACCESSED_OBJECTS": 39,
+              "i_ACCESSED_OBJECT_NAMES": 2,
+              "i_ACCESSED_TABLES": 31,
+              "i_ACCESSED_TABLE_NAMES": 3,
+              "i_APPLICATION_NAME": 4,
+              "i_APPLICATION_SOURCE": 33,
+              "i_AVG_BATCH_EXECUTION_COUNT": 32,
+              "i_AVG_CALLED_THREAD_COUNT": 34,
+              "i_AVG_CURSOR_DURATION": 35,
+              "i_AVG_EXECUTION_CLOSE_TIME": 36,
+              "i_AVG_EXECUTION_FETCH_TIME": 37,
+              "i_AVG_EXECUTION_MEMORY_SIZE": 38,
+              "i_AVG_EXECUTION_OPEN_TIME": 40,
+              "i_AVG_EXECUTION_TIME": 8,
+              "i_AVG_PREPARATION_TIME": 6,
+              "i_AVG_SERVICE_NETWORK_REQUEST_COUNT": 41,
+              "i_AVG_SERVICE_NETWORK_REQUEST_DURATION": 42,
+              "i_AVG_SERVICE_NETWORK_REQUEST_SIZE": 43,
+              "i_AVG_TABLE_LOAD_TIME_DURING_PREPARATION": 44,
+              "i_EXECUTION_COUNT": 45,
+              "i_EXECUTION_COUNT_BY_ROUTING": 46,
+              "i_HOST": 11,
+              "i_IS_DISTRIBUTED_EXECUTION": 47,
+              "i_IS_INTERNAL": 48,
+              "i_IS_PINNED_PLAN": 49,
+              "i_IS_VALID": 50,
+              "i_LAST_CONNECTION_ID": 51,
+              "i_LOGICAL_CONNECTION_VOLUME_ID": 52,
+              "i_MAX_BATCH_EXECUTION_COUNT": 53,
+              "i_MAX_CALLED_THREAD_COUNT": 54,
+              "i_MAX_CURSOR_DURATION": 55,
+              "i_MAX_EXECUTION_CLOSE_TIME": 56,
+              "i_MAX_EXECUTION_FETCH_TIME": 57,
+              "i_MAX_EXECUTION_MEMORY_SIZE": 58,
+              "i_MAX_EXECUTION_OPEN_TIME": 59,
+              "i_MAX_EXECUTION_TIME": 9,
+              "i_MAX_PREPARATION_TIME": 5,
+              "i_MAX_SERVICE_NETWORK_REQUEST_COUNT": 60,
+              "i_MAX_SERVICE_NETWORK_REQUEST_DURATION": 61,
+              "i_MAX_SERVICE_NETWORK_REQUEST_SIZE": 62,
+              "i_MAX_TABLE_LOAD_TIME_DURING_PREPARATION": 63,
+              "i_OWNER_CONNECTION_ID": 64,
+              "i_PARAMETER_COUNT": 65,
+              "i_PINNED_PLAN_ID": 66,
+              "i_PLAN_ID": 67,
+              "i_PLAN_MEMORY_SIZE": 68,
+              "i_PLAN_SHARING_TYPE": 69,
+              "i_PREPARATION_COUNT": 70,
+              "i_REFERENCE_COUNT": 71,
+              "i_SCHEMA_NAME": 72,
+              "i_SESSION_USER_NAME": 73,
+              "i_TABLE_LOCATIONS": 74,
+              "i_TABLE_TYPES": 75,
+              "i_TOTAL_BATCH_EXECUTION_COUNT": 76,
+              "i_TOTAL_CALLED_THREAD_COUNT": 77,
+              "i_TOTAL_CURSOR_DURATION": 78,
+              "i_TOTAL_EXECUTION_CLOSE_TIME": 79,
+              "i_TOTAL_EXECUTION_FETCH_TIME": 80,
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": 10,
+              "i_TOTAL_EXECUTION_OPEN_TIME": 81,
+              "i_TOTAL_EXECUTION_TIME": 7,
+              "i_TOTAL_LOCK_WAIT_COUNT": 82,
+              "i_TOTAL_LOCK_WAIT_DURATION": 83,
+              "i_TOTAL_METADATA_CACHE_MISS_COUNT": 84,
+              "i_TOTAL_PREPARATION_TIME": 85,
+              "i_TOTAL_RESULT_RECORD_COUNT": 86,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": 87,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_DURATION": 88,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": 89,
+              "i_TOTAL_TABLE_LOAD_TIME_DURING_PREPARATION": 90,
+              "i_UPDATED_TABLE_OID": 91,
+              "i_USER_NAME": 92,
+              "i_VOLUME_ID": 93,
+              "i_url": 94,
+              "text_STATEMENT_STRING": 1
+            },
+            "renameByName": {
+              "COMPILATION_OPTIONS": "",
+              "d_LAST_EXECUTION_TIMESTAMP": "LastExecutedTime",
+              "i_ACCESSED_OBJECTS": "",
+              "i_ACCESSED_OBJECT_NAMES": "AccessedObjects",
+              "i_ACCESSED_TABLE_NAMES": "AccessedTables",
+              "i_APPLICATION_NAME": "AppName",
+              "i_AVG_EXECUTION_TIME": "AvgExecutionTime",
+              "i_AVG_PREPARATION_TIME": "AvgPreparationTime",
+              "i_HOST": "Host",
+              "i_MAX_EXECUTION_TIME": "MaxExecutionTime",
+              "i_MAX_PREPARATION_TIME": "MaxPreparationTime",
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecutionMemorySize",
+              "i_TOTAL_EXECUTION_TIME": "TotalExecutionTime",
+              "text_STATEMENT_STRING": "Query"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:370",
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:371",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-sql_plan_cache",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "µs"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MIN_CURSOR_DURATION"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionMemorySize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 8
+      },
+      "hiddenSeries": false,
+      "id": 5,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:402",
+              "fake": true,
+              "field": "i_USER_NAME",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:181",
+              "field": "d_LAST_EXECUTION_TIMESTAMP",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:179",
+              "field": "i_TOTAL_EXECUTION_TIME",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "refId": "A",
+          "timeField": "d_LAST_EXECUTION_TIMESTAMP"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Exec Time by User",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "COMPILATION_OPTIONS": 12,
+              "LAST_INVALIDATION_REASON": 13,
+              "MIN_CURSOR_DURATION": 14,
+              "MIN_EXECUTION_CLOSE_TIME": 15,
+              "MIN_EXECUTION_FETCH_TIME": 16,
+              "MIN_EXECUTION_MEMORY_SIZE": 17,
+              "MIN_EXECUTION_OPEN_TIME": 18,
+              "MIN_EXECUTION_TIME": 19,
+              "MIN_PREPARATION_TIME": 20,
+              "MIN_TABLE_LOAD_TIME_DURING_PREPARATION": 21,
+              "PORT": 22,
+              "SESSION_PROPERTIES": 23,
+              "STATEMENT_HASH": 24,
+              "_id": 25,
+              "_index": 26,
+              "_source": 27,
+              "_type": 28,
+              "d_LAST_EXECUTION_TIMESTAMP": 0,
+              "d_LAST_PREPARATION_TIMESTAMP": 29,
+              "i_ABAP_VARCHAR_MODE": 30,
+              "i_ACCESSED_OBJECTS": 39,
+              "i_ACCESSED_OBJECT_NAMES": 2,
+              "i_ACCESSED_TABLES": 31,
+              "i_ACCESSED_TABLE_NAMES": 3,
+              "i_APPLICATION_NAME": 4,
+              "i_APPLICATION_SOURCE": 33,
+              "i_AVG_BATCH_EXECUTION_COUNT": 32,
+              "i_AVG_CALLED_THREAD_COUNT": 34,
+              "i_AVG_CURSOR_DURATION": 35,
+              "i_AVG_EXECUTION_CLOSE_TIME": 36,
+              "i_AVG_EXECUTION_FETCH_TIME": 37,
+              "i_AVG_EXECUTION_MEMORY_SIZE": 38,
+              "i_AVG_EXECUTION_OPEN_TIME": 40,
+              "i_AVG_EXECUTION_TIME": 8,
+              "i_AVG_PREPARATION_TIME": 6,
+              "i_AVG_SERVICE_NETWORK_REQUEST_COUNT": 41,
+              "i_AVG_SERVICE_NETWORK_REQUEST_DURATION": 42,
+              "i_AVG_SERVICE_NETWORK_REQUEST_SIZE": 43,
+              "i_AVG_TABLE_LOAD_TIME_DURING_PREPARATION": 44,
+              "i_EXECUTION_COUNT": 45,
+              "i_EXECUTION_COUNT_BY_ROUTING": 46,
+              "i_HOST": 11,
+              "i_IS_DISTRIBUTED_EXECUTION": 47,
+              "i_IS_INTERNAL": 48,
+              "i_IS_PINNED_PLAN": 49,
+              "i_IS_VALID": 50,
+              "i_LAST_CONNECTION_ID": 51,
+              "i_LOGICAL_CONNECTION_VOLUME_ID": 52,
+              "i_MAX_BATCH_EXECUTION_COUNT": 53,
+              "i_MAX_CALLED_THREAD_COUNT": 54,
+              "i_MAX_CURSOR_DURATION": 55,
+              "i_MAX_EXECUTION_CLOSE_TIME": 56,
+              "i_MAX_EXECUTION_FETCH_TIME": 57,
+              "i_MAX_EXECUTION_MEMORY_SIZE": 58,
+              "i_MAX_EXECUTION_OPEN_TIME": 59,
+              "i_MAX_EXECUTION_TIME": 9,
+              "i_MAX_PREPARATION_TIME": 5,
+              "i_MAX_SERVICE_NETWORK_REQUEST_COUNT": 60,
+              "i_MAX_SERVICE_NETWORK_REQUEST_DURATION": 61,
+              "i_MAX_SERVICE_NETWORK_REQUEST_SIZE": 62,
+              "i_MAX_TABLE_LOAD_TIME_DURING_PREPARATION": 63,
+              "i_OWNER_CONNECTION_ID": 64,
+              "i_PARAMETER_COUNT": 65,
+              "i_PINNED_PLAN_ID": 66,
+              "i_PLAN_ID": 67,
+              "i_PLAN_MEMORY_SIZE": 68,
+              "i_PLAN_SHARING_TYPE": 69,
+              "i_PREPARATION_COUNT": 70,
+              "i_REFERENCE_COUNT": 71,
+              "i_SCHEMA_NAME": 72,
+              "i_SESSION_USER_NAME": 73,
+              "i_TABLE_LOCATIONS": 74,
+              "i_TABLE_TYPES": 75,
+              "i_TOTAL_BATCH_EXECUTION_COUNT": 76,
+              "i_TOTAL_CALLED_THREAD_COUNT": 77,
+              "i_TOTAL_CURSOR_DURATION": 78,
+              "i_TOTAL_EXECUTION_CLOSE_TIME": 79,
+              "i_TOTAL_EXECUTION_FETCH_TIME": 80,
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": 10,
+              "i_TOTAL_EXECUTION_OPEN_TIME": 81,
+              "i_TOTAL_EXECUTION_TIME": 7,
+              "i_TOTAL_LOCK_WAIT_COUNT": 82,
+              "i_TOTAL_LOCK_WAIT_DURATION": 83,
+              "i_TOTAL_METADATA_CACHE_MISS_COUNT": 84,
+              "i_TOTAL_PREPARATION_TIME": 85,
+              "i_TOTAL_RESULT_RECORD_COUNT": 86,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": 87,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_DURATION": 88,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": 89,
+              "i_TOTAL_TABLE_LOAD_TIME_DURING_PREPARATION": 90,
+              "i_UPDATED_TABLE_OID": 91,
+              "i_USER_NAME": 92,
+              "i_VOLUME_ID": 93,
+              "i_url": 94,
+              "text_STATEMENT_STRING": 1
+            },
+            "renameByName": {
+              "COMPILATION_OPTIONS": "",
+              "d_LAST_EXECUTION_TIMESTAMP": "LastExecutedTime",
+              "i_ACCESSED_OBJECTS": "",
+              "i_ACCESSED_OBJECT_NAMES": "AccessedObjects",
+              "i_ACCESSED_TABLE_NAMES": "AccessedTables",
+              "i_APPLICATION_NAME": "AppName",
+              "i_AVG_EXECUTION_TIME": "AvgExecutionTime",
+              "i_AVG_PREPARATION_TIME": "AvgPreparationTime",
+              "i_HOST": "Host",
+              "i_MAX_EXECUTION_TIME": "MaxExecutionTime",
+              "i_MAX_PREPARATION_TIME": "MaxPreparationTime",
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecutionMemorySize",
+              "i_TOTAL_EXECUTION_TIME": "TotalExecutionTime",
+              "text_STATEMENT_STRING": "Query"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:370",
+          "format": "µs",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:371",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-sql_plan_cache",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MIN_CURSOR_DURATION"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionMemorySize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 8
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1452",
+              "fake": true,
+              "id": "4",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "$$hashKey": "object:1462",
+                    "label": "Procedures",
+                    "query": "text_STATEMENT_STRING:procedure"
+                  },
+                  {
+                    "$$hashKey": "object:1465",
+                    "label": "Select",
+                    "query": "text_STATEMENT_STRING:SELECT"
+                  },
+                  {
+                    "$$hashKey": "object:1468",
+                    "label": "Inserts",
+                    "query": "text_STATEMENT_STRING:INSERT"
+                  },
+                  {
+                    "$$hashKey": "object:1471",
+                    "label": "Cursors",
+                    "query": "text_STATEMENT_STRING:Cursor"
+                  },
+                  {
+                    "$$hashKey": "object:1499",
+                    "label": "Updates",
+                    "query": "text_STATEMENT_STRING:UPDATE"
+                  },
+                  {
+                    "$$hashKey": "object:1578",
+                    "label": "Deletes",
+                    "query": "text_STATEMENT_STRING:DELETE"
+                  },
+                  {
+                    "$$hashKey": "object:1581",
+                    "label": "Calls",
+                    "query": "text_STATEMENT_STRING:CALL"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:181",
+              "field": "d_LAST_EXECUTION_TIMESTAMP",
+              "id": "2",
+              "settings": {
+                "interval": "30m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:179",
+              "field": "text_STATEMENT_STRING.keyword",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "refId": "A",
+          "timeField": "d_LAST_EXECUTION_TIMESTAMP"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Query Classification",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true
+            },
+            "indexByName": {
+              "COMPILATION_OPTIONS": 12,
+              "LAST_INVALIDATION_REASON": 13,
+              "MIN_CURSOR_DURATION": 14,
+              "MIN_EXECUTION_CLOSE_TIME": 15,
+              "MIN_EXECUTION_FETCH_TIME": 16,
+              "MIN_EXECUTION_MEMORY_SIZE": 17,
+              "MIN_EXECUTION_OPEN_TIME": 18,
+              "MIN_EXECUTION_TIME": 19,
+              "MIN_PREPARATION_TIME": 20,
+              "MIN_TABLE_LOAD_TIME_DURING_PREPARATION": 21,
+              "PORT": 22,
+              "SESSION_PROPERTIES": 23,
+              "STATEMENT_HASH": 24,
+              "_id": 25,
+              "_index": 26,
+              "_source": 27,
+              "_type": 28,
+              "d_LAST_EXECUTION_TIMESTAMP": 0,
+              "d_LAST_PREPARATION_TIMESTAMP": 29,
+              "i_ABAP_VARCHAR_MODE": 30,
+              "i_ACCESSED_OBJECTS": 39,
+              "i_ACCESSED_OBJECT_NAMES": 2,
+              "i_ACCESSED_TABLES": 31,
+              "i_ACCESSED_TABLE_NAMES": 3,
+              "i_APPLICATION_NAME": 4,
+              "i_APPLICATION_SOURCE": 33,
+              "i_AVG_BATCH_EXECUTION_COUNT": 32,
+              "i_AVG_CALLED_THREAD_COUNT": 34,
+              "i_AVG_CURSOR_DURATION": 35,
+              "i_AVG_EXECUTION_CLOSE_TIME": 36,
+              "i_AVG_EXECUTION_FETCH_TIME": 37,
+              "i_AVG_EXECUTION_MEMORY_SIZE": 38,
+              "i_AVG_EXECUTION_OPEN_TIME": 40,
+              "i_AVG_EXECUTION_TIME": 8,
+              "i_AVG_PREPARATION_TIME": 6,
+              "i_AVG_SERVICE_NETWORK_REQUEST_COUNT": 41,
+              "i_AVG_SERVICE_NETWORK_REQUEST_DURATION": 42,
+              "i_AVG_SERVICE_NETWORK_REQUEST_SIZE": 43,
+              "i_AVG_TABLE_LOAD_TIME_DURING_PREPARATION": 44,
+              "i_EXECUTION_COUNT": 45,
+              "i_EXECUTION_COUNT_BY_ROUTING": 46,
+              "i_HOST": 11,
+              "i_IS_DISTRIBUTED_EXECUTION": 47,
+              "i_IS_INTERNAL": 48,
+              "i_IS_PINNED_PLAN": 49,
+              "i_IS_VALID": 50,
+              "i_LAST_CONNECTION_ID": 51,
+              "i_LOGICAL_CONNECTION_VOLUME_ID": 52,
+              "i_MAX_BATCH_EXECUTION_COUNT": 53,
+              "i_MAX_CALLED_THREAD_COUNT": 54,
+              "i_MAX_CURSOR_DURATION": 55,
+              "i_MAX_EXECUTION_CLOSE_TIME": 56,
+              "i_MAX_EXECUTION_FETCH_TIME": 57,
+              "i_MAX_EXECUTION_MEMORY_SIZE": 58,
+              "i_MAX_EXECUTION_OPEN_TIME": 59,
+              "i_MAX_EXECUTION_TIME": 9,
+              "i_MAX_PREPARATION_TIME": 5,
+              "i_MAX_SERVICE_NETWORK_REQUEST_COUNT": 60,
+              "i_MAX_SERVICE_NETWORK_REQUEST_DURATION": 61,
+              "i_MAX_SERVICE_NETWORK_REQUEST_SIZE": 62,
+              "i_MAX_TABLE_LOAD_TIME_DURING_PREPARATION": 63,
+              "i_OWNER_CONNECTION_ID": 64,
+              "i_PARAMETER_COUNT": 65,
+              "i_PINNED_PLAN_ID": 66,
+              "i_PLAN_ID": 67,
+              "i_PLAN_MEMORY_SIZE": 68,
+              "i_PLAN_SHARING_TYPE": 69,
+              "i_PREPARATION_COUNT": 70,
+              "i_REFERENCE_COUNT": 71,
+              "i_SCHEMA_NAME": 72,
+              "i_SESSION_USER_NAME": 73,
+              "i_TABLE_LOCATIONS": 74,
+              "i_TABLE_TYPES": 75,
+              "i_TOTAL_BATCH_EXECUTION_COUNT": 76,
+              "i_TOTAL_CALLED_THREAD_COUNT": 77,
+              "i_TOTAL_CURSOR_DURATION": 78,
+              "i_TOTAL_EXECUTION_CLOSE_TIME": 79,
+              "i_TOTAL_EXECUTION_FETCH_TIME": 80,
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": 10,
+              "i_TOTAL_EXECUTION_OPEN_TIME": 81,
+              "i_TOTAL_EXECUTION_TIME": 7,
+              "i_TOTAL_LOCK_WAIT_COUNT": 82,
+              "i_TOTAL_LOCK_WAIT_DURATION": 83,
+              "i_TOTAL_METADATA_CACHE_MISS_COUNT": 84,
+              "i_TOTAL_PREPARATION_TIME": 85,
+              "i_TOTAL_RESULT_RECORD_COUNT": 86,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": 87,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_DURATION": 88,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": 89,
+              "i_TOTAL_TABLE_LOAD_TIME_DURING_PREPARATION": 90,
+              "i_UPDATED_TABLE_OID": 91,
+              "i_USER_NAME": 92,
+              "i_VOLUME_ID": 93,
+              "i_url": 94,
+              "text_STATEMENT_STRING": 1
+            },
+            "renameByName": {
+              "COMPILATION_OPTIONS": "",
+              "d_LAST_EXECUTION_TIMESTAMP": "LastExecutedTime",
+              "i_ACCESSED_OBJECTS": "",
+              "i_ACCESSED_OBJECT_NAMES": "AccessedObjects",
+              "i_ACCESSED_TABLE_NAMES": "AccessedTables",
+              "i_APPLICATION_NAME": "AppName",
+              "i_AVG_EXECUTION_TIME": "AvgExecutionTime",
+              "i_AVG_PREPARATION_TIME": "AvgPreparationTime",
+              "i_HOST": "Host",
+              "i_MAX_EXECUTION_TIME": "MaxExecutionTime",
+              "i_MAX_PREPARATION_TIME": "MaxPreparationTime",
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecutionMemorySize",
+              "i_TOTAL_EXECUTION_TIME": "TotalExecutionTime",
+              "text_STATEMENT_STRING": "Query"
+            }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-sql_plan_cache",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "µs"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MIN_CURSOR_DURATION"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionMemorySize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "text_STATEMENT_STRING.keyword"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 2006
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Query"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Query Stats",
+                    "url": "d/sap-hana-query-stats/sap-hana-query-stats?orgId=1&var-plan=${__data.fields.i_PLAN_ID}"
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 1989
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Schema"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 114
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Execution Time"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 111
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "unit"
+              },
+              {
+                "id": "custom.width",
+                "value": 89
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 16
+      },
+      "id": 2,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:3302",
+              "fake": true,
+              "field": "text_STATEMENT_STRING.keyword",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1136",
+              "fake": true,
+              "field": "i_PLAN_ID",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:402",
+              "fake": true,
+              "field": "i_SCHEMA_NAME",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "20"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:179",
+              "field": "i_TOTAL_EXECUTION_TIME",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "refId": "A",
+          "timeField": "d_LAST_EXECUTION_TIMESTAMP"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Worst Top 20 Query Performance",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "i_PLAN_ID": false
+            },
+            "indexByName": {
+              "Max": 2,
+              "i_PLAN_ID": 3,
+              "i_SCHEMA_NAME": 0,
+              "text_STATEMENT_STRING.keyword": 1
+            },
+            "renameByName": {
+              "COMPILATION_OPTIONS": "",
+              "Max": "Execution Time",
+              "d_LAST_EXECUTION_TIMESTAMP": "LastExecutedTime",
+              "i_ACCESSED_OBJECTS": "",
+              "i_ACCESSED_OBJECT_NAMES": "AccessedObjects",
+              "i_ACCESSED_TABLE_NAMES": "AccessedTables",
+              "i_APPLICATION_NAME": "AppName",
+              "i_AVG_EXECUTION_TIME": "AvgExecutionTime",
+              "i_AVG_PREPARATION_TIME": "AvgPreparationTime",
+              "i_HOST": "Host",
+              "i_MAX_EXECUTION_TIME": "MaxExecutionTime",
+              "i_MAX_PREPARATION_TIME": "MaxPreparationTime",
+              "i_PLAN_ID": "ID",
+              "i_SCHEMA_NAME": "Schema",
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": "TotalExecutionMemorySize",
+              "i_TOTAL_EXECUTION_TIME": "TotalExecutionTime",
+              "text_STATEMENT_STRING": "Query",
+              "text_STATEMENT_STRING.keyword": "Query"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-sql_plan_cache",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MIN_CURSOR_DURATION"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgPreparationTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxExecutionTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalMemorySize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_IS_DISTRIBUTED_EXECUTION"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 194
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_PLAN_MEMORY_SIZE"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 218
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_SESSION_USER_NAME"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 223
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Query"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 193
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 25,
+        "w": 24,
+        "x": 0,
+        "y": 28
+      },
+      "id": 3,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "AvgExecutionTime"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:181",
+              "field": "d_LAST_EXECUTION_TIMESTAMP",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:179",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "logs"
+            }
+          ],
+          "refId": "A",
+          "timeField": "d_LAST_EXECUTION_TIMESTAMP"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Query Performance",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "COMPILATION_OPTIONS": true,
+              "LAST_INVALIDATION_REASON": true,
+              "MIN_EXECUTION_CLOSE_TIME": true,
+              "MIN_EXECUTION_FETCH_TIME": true,
+              "MIN_EXECUTION_MEMORY_SIZE": true,
+              "MIN_EXECUTION_OPEN_TIME": true,
+              "MIN_EXECUTION_TIME": true,
+              "MIN_PREPARATION_TIME": true,
+              "MIN_TABLE_LOAD_TIME_DURING_PREPARATION": true,
+              "PORT": true,
+              "SESSION_PROPERTIES": true,
+              "STATEMENT_HASH": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "i_ABAP_VARCHAR_MODE": true,
+              "i_ACCESSED_OBJECTS": true,
+              "i_ACCESSED_TABLES": true
+            },
+            "indexByName": {
+              "COMPILATION_OPTIONS": 13,
+              "LAST_INVALIDATION_REASON": 14,
+              "MIN_CURSOR_DURATION": 15,
+              "MIN_EXECUTION_CLOSE_TIME": 16,
+              "MIN_EXECUTION_FETCH_TIME": 17,
+              "MIN_EXECUTION_MEMORY_SIZE": 18,
+              "MIN_EXECUTION_OPEN_TIME": 19,
+              "MIN_EXECUTION_TIME": 20,
+              "MIN_PREPARATION_TIME": 21,
+              "MIN_TABLE_LOAD_TIME_DURING_PREPARATION": 22,
+              "PORT": 23,
+              "SESSION_PROPERTIES": 24,
+              "STATEMENT_HASH": 25,
+              "_id": 26,
+              "_index": 27,
+              "_source": 28,
+              "_type": 29,
+              "d_LAST_EXECUTION_TIMESTAMP": 0,
+              "d_LAST_PREPARATION_TIMESTAMP": 30,
+              "i_ABAP_VARCHAR_MODE": 31,
+              "i_ACCESSED_OBJECTS": 40,
+              "i_ACCESSED_OBJECT_NAMES": 2,
+              "i_ACCESSED_TABLES": 32,
+              "i_ACCESSED_TABLE_NAMES": 3,
+              "i_APPLICATION_NAME": 4,
+              "i_APPLICATION_SOURCE": 34,
+              "i_AVG_BATCH_EXECUTION_COUNT": 33,
+              "i_AVG_CALLED_THREAD_COUNT": 35,
+              "i_AVG_CURSOR_DURATION": 36,
+              "i_AVG_EXECUTION_CLOSE_TIME": 37,
+              "i_AVG_EXECUTION_FETCH_TIME": 38,
+              "i_AVG_EXECUTION_MEMORY_SIZE": 39,
+              "i_AVG_EXECUTION_OPEN_TIME": 41,
+              "i_AVG_EXECUTION_TIME": 8,
+              "i_AVG_PREPARATION_TIME": 6,
+              "i_AVG_SERVICE_NETWORK_REQUEST_COUNT": 42,
+              "i_AVG_SERVICE_NETWORK_REQUEST_DURATION": 43,
+              "i_AVG_SERVICE_NETWORK_REQUEST_SIZE": 44,
+              "i_AVG_TABLE_LOAD_TIME_DURING_PREPARATION": 45,
+              "i_EXECUTION_COUNT": 46,
+              "i_EXECUTION_COUNT_BY_ROUTING": 47,
+              "i_HOST": 12,
+              "i_IS_DISTRIBUTED_EXECUTION": 48,
+              "i_IS_INTERNAL": 49,
+              "i_IS_PINNED_PLAN": 50,
+              "i_IS_VALID": 51,
+              "i_LAST_CONNECTION_ID": 52,
+              "i_LOGICAL_CONNECTION_VOLUME_ID": 53,
+              "i_MAX_BATCH_EXECUTION_COUNT": 54,
+              "i_MAX_CALLED_THREAD_COUNT": 55,
+              "i_MAX_CURSOR_DURATION": 56,
+              "i_MAX_EXECUTION_CLOSE_TIME": 57,
+              "i_MAX_EXECUTION_FETCH_TIME": 58,
+              "i_MAX_EXECUTION_MEMORY_SIZE": 59,
+              "i_MAX_EXECUTION_OPEN_TIME": 60,
+              "i_MAX_EXECUTION_TIME": 9,
+              "i_MAX_PREPARATION_TIME": 5,
+              "i_MAX_SERVICE_NETWORK_REQUEST_COUNT": 61,
+              "i_MAX_SERVICE_NETWORK_REQUEST_DURATION": 62,
+              "i_MAX_SERVICE_NETWORK_REQUEST_SIZE": 63,
+              "i_MAX_TABLE_LOAD_TIME_DURING_PREPARATION": 64,
+              "i_OWNER_CONNECTION_ID": 65,
+              "i_PARAMETER_COUNT": 66,
+              "i_PINNED_PLAN_ID": 67,
+              "i_PLAN_ID": 68,
+              "i_PLAN_MEMORY_SIZE": 10,
+              "i_PLAN_SHARING_TYPE": 69,
+              "i_PREPARATION_COUNT": 70,
+              "i_REFERENCE_COUNT": 71,
+              "i_SCHEMA_NAME": 72,
+              "i_SESSION_USER_NAME": 73,
+              "i_TABLE_LOCATIONS": 74,
+              "i_TABLE_TYPES": 75,
+              "i_TOTAL_BATCH_EXECUTION_COUNT": 76,
+              "i_TOTAL_CALLED_THREAD_COUNT": 77,
+              "i_TOTAL_CURSOR_DURATION": 78,
+              "i_TOTAL_EXECUTION_CLOSE_TIME": 79,
+              "i_TOTAL_EXECUTION_FETCH_TIME": 80,
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": 94,
+              "i_TOTAL_EXECUTION_OPEN_TIME": 81,
+              "i_TOTAL_EXECUTION_TIME": 7,
+              "i_TOTAL_LOCK_WAIT_COUNT": 82,
+              "i_TOTAL_LOCK_WAIT_DURATION": 83,
+              "i_TOTAL_METADATA_CACHE_MISS_COUNT": 84,
+              "i_TOTAL_PREPARATION_TIME": 85,
+              "i_TOTAL_RESULT_RECORD_COUNT": 86,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_COUNT": 87,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_DURATION": 88,
+              "i_TOTAL_SERVICE_NETWORK_REQUEST_SIZE": 89,
+              "i_TOTAL_TABLE_LOAD_TIME_DURING_PREPARATION": 90,
+              "i_UPDATED_TABLE_OID": 91,
+              "i_USER_NAME": 11,
+              "i_VOLUME_ID": 92,
+              "i_url": 93,
+              "text_STATEMENT_STRING": 1
+            },
+            "renameByName": {
+              "COMPILATION_OPTIONS": "",
+              "d_LAST_EXECUTION_TIMESTAMP": "LastExecutedTime",
+              "i_ACCESSED_OBJECTS": "",
+              "i_ACCESSED_OBJECT_NAMES": "AccessedObjects",
+              "i_ACCESSED_TABLE_NAMES": "AccessedTables",
+              "i_APPLICATION_NAME": "AppName",
+              "i_AVG_CURSOR_DURATION": "",
+              "i_AVG_EXECUTION_TIME": "AvgExecutionTime",
+              "i_AVG_PREPARATION_TIME": "AvgPreparationTime",
+              "i_HOST": "Host",
+              "i_MAX_EXECUTION_TIME": "MaxExecutionTime",
+              "i_MAX_PREPARATION_TIME": "MaxPreparationTime",
+              "i_PLAN_MEMORY_SIZE": "TotalMemorySize",
+              "i_TOTAL_EXECUTION_MEMORY_SIZE": "",
+              "i_TOTAL_EXECUTION_TIME": "TotalExecutionTime",
+              "i_USER_NAME": "UserName",
+              "text_STATEMENT_STRING": "Query"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "SAP-HANA-Performance",
+  "uid": "Kr2kJiTVk",
+  "version": 45
+}

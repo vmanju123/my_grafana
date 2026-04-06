@@ -1,0 +1,5302 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "dce-monitor",
+    "url": "/d/dce_rpc-monitor/dce-monitor",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2022-05-27T11:07:17Z",
+    "updated": "2022-08-22T18:06:59Z",
+    "updatedBy": "admin",
+    "createdBy": "Anonymous",
+    "version": 2,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "DCE-Monitor.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 42,
+  "iteration": 1661190943744,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "external link",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": true,
+      "title": "Enterprise360",
+      "type": "dashboards"
+    }
+  ],
+  "panels": [
+    {
+      "datasource": "TD-DCE",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "displayName": "Avg DCE Latency",
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "dark-orange",
+                "value": 100000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 250000
+              },
+              {
+                "color": "dark-red",
+                "value": 500000
+              }
+            ]
+          },
+          "unit": "µs"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 0,
+        "y": 0
+      },
+      "id": 23,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "displayName": "Connection Resets",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "dark-red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 3,
+        "y": 0
+      },
+      "id": 74,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "application:3 AND connectionState:11 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-DCE",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "decimals": 0,
+          "displayName": "#DCE Servers",
+          "mappings": [
+            {
+              "id": 0,
+              "op": "=",
+              "text": "N/A",
+              "type": 1,
+              "value": "null"
+            }
+          ],
+          "max": 100,
+          "min": 0,
+          "nullValueMode": "connected",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 6,
+        "y": 0
+      },
+      "id": 53,
+      "links": [],
+      "options": {
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "serverIp",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "cacheTimeout": null,
+      "datasource": "TD-DCE",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {},
+          "decimals": 0,
+          "displayName": "#DCE Clients",
+          "mappings": [
+            {
+              "id": 0,
+              "op": "=",
+              "text": "N/A",
+              "type": 1,
+              "value": "null"
+            }
+          ],
+          "max": 100,
+          "min": 0,
+          "nullValueMode": "connected",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 9,
+        "y": 0
+      },
+      "id": 13,
+      "links": [],
+      "options": {
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": ["sum"],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1059",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1057",
+              "field": "clientIp",
+              "id": "3",
+              "meta": {},
+              "settings": {
+                "precision_threshold": 3
+              },
+              "type": "cardinality"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "",
+      "type": "gauge"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#299c46", "rgba(237, 129, 40, 0.89)", "#d44a3a"],
+      "datasource": "TD-DCE",
+      "decimals": 0,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "short",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 12,
+        "y": 0
+      },
+      "id": 83,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "#C4162A",
+        "full": false,
+        "lineColor": "#C4162A",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "status:[1 TO 1000] AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "0,1",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total DCE-RPC Failures",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#d44a3a", "rgba(237, 129, 40, 0.89)", "#299c46"],
+      "datasource": "TD-Connection",
+      "decimals": 2,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "short",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 15,
+        "y": 0
+      },
+      "id": 48,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "rgba(31, 118, 189, 0.18)",
+        "full": false,
+        "lineColor": "rgb(31, 120, 193)",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "application:3 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "1000,2000",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total DCE Connections",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#d44a3a", "rgba(237, 129, 40, 0.89)", "#299c46"],
+      "datasource": "TD-Connection",
+      "decimals": 2,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "bytes",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 18,
+        "y": 0
+      },
+      "id": 50,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "pluginVersion": "6.5.2",
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "rgba(31, 118, 189, 0.18)",
+        "full": false,
+        "lineColor": "rgb(31, 120, 193)",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "serverTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:3 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "50,100",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total DCE Server Traffic",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "cacheTimeout": null,
+      "colorBackground": false,
+      "colorValue": true,
+      "colors": ["#d44a3a", "rgba(237, 129, 40, 0.89)", "#299c46"],
+      "datasource": "TD-Connection",
+      "decimals": 2,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "format": "bytes",
+      "gauge": {
+        "maxValue": 100,
+        "minValue": 0,
+        "show": false,
+        "thresholdLabels": false,
+        "thresholdMarkers": true
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 21,
+        "y": 0
+      },
+      "id": 52,
+      "interval": null,
+      "links": [],
+      "mappingType": 1,
+      "mappingTypes": [
+        {
+          "name": "value to text",
+          "value": 1
+        },
+        {
+          "name": "range to text",
+          "value": 2
+        }
+      ],
+      "maxDataPoints": 100,
+      "nullPointMode": "connected",
+      "nullText": null,
+      "pluginVersion": "6.5.2",
+      "postfix": "",
+      "postfixFontSize": "50%",
+      "prefix": "",
+      "prefixFontSize": "50%",
+      "rangeMaps": [
+        {
+          "from": "null",
+          "text": "N/A",
+          "to": "null"
+        }
+      ],
+      "sparkline": {
+        "fillColor": "rgba(31, 118, 189, 0.18)",
+        "full": false,
+        "lineColor": "rgb(31, 120, 193)",
+        "show": true,
+        "ymax": null,
+        "ymin": null
+      },
+      "tableColumn": "",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:3 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": "50,100",
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Total DCE Client Traffic",
+      "type": "singlestat",
+      "valueFontSize": "80%",
+      "valueMaps": [
+        {
+          "op": "=",
+          "text": "N/A",
+          "value": "null"
+        }
+      ],
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "bars": true,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-DCE",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 4
+      },
+      "hiddenSeries": false,
+      "id": 40,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "hideEmpty": true,
+        "hideZero": true,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": false,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "alias": "[CLIENT ERROR]Not Found Sum serverTransportBytes",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "status:[1 TO 1000] AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "DCE Errors over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 2,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "decimals": 0,
+          "format": "short",
+          "label": "#Connections",
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "decimals": 0,
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-DCE",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 4
+      },
+      "hiddenSeries": false,
+      "id": 27,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "3",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "responseTime",
+              "id": "1",
+              "meta": {
+                "avg": true,
+                "max": true,
+                "min": false,
+                "std_deviation": false,
+                "std_deviation_bounds_lower": false,
+                "std_deviation_bounds_upper": false
+              },
+              "settings": {},
+              "type": "extended_stats"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "DCE Latency over time",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "µs",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "hiddenSeries": false,
+      "id": 25,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "alias": "Sum serverResponseBytes",
+          "yaxis": 2
+        },
+        {
+          "alias": "Moving Average Sum serverResponseBytes",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "clientTransportBytes",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "serverTransportBytes",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:3 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 1,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 1
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 2,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 2
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 3,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 3
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 4,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 4
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 5,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 5
+        }
+      ],
+      "timeShift": null,
+      "title": "DCE Client Vs Server Traffic",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": true,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-DCE",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      },
+      "hiddenSeries": false,
+      "id": 71,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": false,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{endPoint}} : {{operation}}",
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "endPoint",
+              "id": "4",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "fake": true,
+              "field": "operation",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "missing": "Unknown",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "bytesRead",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 1,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 1
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 2,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 2
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 3,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 3
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 4,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 4
+        },
+        {
+          "colorMode": "custom",
+          "fill": true,
+          "fillColor": "rgb(87, 55, 58)",
+          "from": "09:00",
+          "fromDayOfWeek": 5,
+          "line": false,
+          "lineColor": "rgba(237, 46, 24, 0.60)",
+          "op": "time",
+          "to": "18:00",
+          "toDayOfWeek": 5
+        }
+      ],
+      "timeShift": null,
+      "title": "DCE Connections - by endpoint and operation",
+      "tooltip": {
+        "shared": true,
+        "sort": 2,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": false
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-DCE",
+      "decimals": null,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 20
+      },
+      "id": 66,
+      "interval": null,
+      "legend": {
+        "percentage": true,
+        "show": true,
+        "sort": "total",
+        "sortDesc": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "serverIp",
+              "id": "7",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "error",
+              "id": "5",
+              "meta": {},
+              "pipelineAgg": "select metric",
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "status:[1 TO 1000] AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top DCE Servers with Errors",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "bytes",
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 20
+      },
+      "id": 34,
+      "interval": null,
+      "legend": {
+        "percentage": true,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:175",
+              "fake": true,
+              "field": "serverIp",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "5",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:176",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:173",
+              "field": "serverTransportBytes",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:42 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top DCE Servers by traffic",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-DCE",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 20
+      },
+      "id": 80,
+      "interval": null,
+      "legend": {
+        "header": "#Connections",
+        "percentage": true,
+        "show": true,
+        "sort": "total",
+        "sortDesc": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:225",
+              "fake": true,
+              "field": "serverIp",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:226",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:223",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Servers by Connections",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-DCE",
+      "decimals": null,
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 0,
+        "y": 28
+      },
+      "id": 67,
+      "interval": null,
+      "legend": {
+        "percentage": true,
+        "show": true,
+        "sort": "total",
+        "sortDesc": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:320",
+              "fake": true,
+              "field": "clientSite",
+              "id": "6",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:321",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:318",
+              "field": "error",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "status:[1 TO 1000] AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top DCE Clients by Errors",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "bytes",
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 8,
+        "y": 28
+      },
+      "id": 42,
+      "interval": null,
+      "legend": {
+        "percentage": true,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:429",
+              "fake": true,
+              "field": "clientSite",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "5",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:430",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:427",
+              "field": "clientTransportBytes",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "application:42 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top DCE Client Sites by traffic",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-DCE",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 16,
+        "y": 28
+      },
+      "id": 81,
+      "interval": null,
+      "legend": {
+        "header": "#Connections",
+        "percentage": true,
+        "show": true,
+        "sort": null,
+        "sortDesc": null,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:479",
+              "fake": true,
+              "field": "clientSite",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:480",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:477",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Client Sites for DCE Connections",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "aliasColors": {},
+      "bars": true,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-Connection",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "links": []
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 9,
+        "w": 14,
+        "x": 0,
+        "y": 37
+      },
+      "hiddenSeries": false,
+      "id": 30,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": false,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": true,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:524",
+              "fake": true,
+              "field": "connectionState",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:525",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "0",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:522",
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "application:42 AND serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "TCP Connection States for DCE Sessions",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:587",
+          "format": "short",
+          "label": "#Connections",
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:588",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "breakPoint": "50%",
+      "cacheTimeout": null,
+      "combine": {
+        "label": "Others",
+        "threshold": 0
+      },
+      "datasource": "TD-DCE",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fontSize": "80%",
+      "format": "short",
+      "gridPos": {
+        "h": 9,
+        "w": 10,
+        "x": 14,
+        "y": 37
+      },
+      "id": 57,
+      "interval": null,
+      "legend": {
+        "header": "#Connections",
+        "percentage": true,
+        "show": true,
+        "values": true
+      },
+      "legendType": "Right side",
+      "links": [],
+      "maxDataPoints": 3,
+      "nullPointMode": "connected",
+      "pieType": "donut",
+      "strokeWidth": 1,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "namedPipe",
+              "id": "3",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "5"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "DCE Top Named Pipes by Connections",
+      "type": "grafana-piechart-panel",
+      "valueName": "total"
+    },
+    {
+      "datasource": "TD-DCE",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Sessions"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "DCE Sessions",
+                    "url": "/d/dce-session-analysis/dce-session-analysis?orgId=1&from=${__from}&to=${__to}&var-Filter=serverIp|=|${__data.fields.serverIp}&var-Filter=clientSite|=|${__data.fields.clientSite}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#SessionFailures"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "DCE Sessions",
+                    "url": "/d/dce-session-analysis/dce-session-analysis?orgId=1&from=${__from}&to=${__to}&var-Filter=serverIp|=|${__data.fields.serverIp}&var-Filter=clientSite|=|${__data.fields.clientSite}&var-Filter=failureCount|>|0"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 46
+      },
+      "id": 73,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "clientSite"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1092",
+              "fake": true,
+              "field": "serverIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1093",
+              "fake": true,
+              "field": "clientSite",
+              "id": "5",
+              "settings": {
+                "min_doc_count": 1,
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1088",
+              "field": "responseTime",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1089",
+              "field": "failureCount",
+              "id": "11",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1157",
+              "field": "select field",
+              "id": "16",
+              "type": "count"
+            }
+          ],
+          "query": "serverIp:$serverIp AND clientSite:$clientSite AND serverPort:$serverPort AND clientPort:$clientPort",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top DCE Conversations with Errors/Worst Latency",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "Average": 3,
+              "Count": 5,
+              "Sum": 4,
+              "clientSite": 0,
+              "endPoint": 2,
+              "serverIp": 1
+            },
+            "renameByName": {
+              "Count": "#Sessions",
+              "Sum": "#SessionFailures"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-DCE",
+        "definition": "{\"find\": \"terms\", \"field\": \"serverIp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Server IP",
+        "multi": false,
+        "name": "serverIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"serverIp\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-DCE",
+        "definition": "{\"find\": \"terms\", \"field\": \"clientSite\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Client Site",
+        "multi": false,
+        "name": "clientSite",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"clientSite\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-DCE",
+        "definition": "{\"find\": \"terms\", \"field\": \"serverPort\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Server Port",
+        "multi": false,
+        "name": "serverPort",
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "135",
+            "value": "135"
+          },
+          {
+            "selected": false,
+            "text": "139",
+            "value": "139"
+          },
+          {
+            "selected": false,
+            "text": "445",
+            "value": "445"
+          },
+          {
+            "selected": false,
+            "text": "1025",
+            "value": "1025"
+          },
+          {
+            "selected": false,
+            "text": "1026",
+            "value": "1026"
+          },
+          {
+            "selected": false,
+            "text": "1027",
+            "value": "1027"
+          },
+          {
+            "selected": false,
+            "text": "1031",
+            "value": "1031"
+          },
+          {
+            "selected": false,
+            "text": "1033",
+            "value": "1033"
+          },
+          {
+            "selected": false,
+            "text": "1037",
+            "value": "1037"
+          },
+          {
+            "selected": false,
+            "text": "1038",
+            "value": "1038"
+          },
+          {
+            "selected": false,
+            "text": "1068",
+            "value": "1068"
+          },
+          {
+            "selected": false,
+            "text": "1071",
+            "value": "1071"
+          },
+          {
+            "selected": false,
+            "text": "1072",
+            "value": "1072"
+          },
+          {
+            "selected": false,
+            "text": "1090",
+            "value": "1090"
+          },
+          {
+            "selected": false,
+            "text": "1110",
+            "value": "1110"
+          },
+          {
+            "selected": false,
+            "text": "1129",
+            "value": "1129"
+          },
+          {
+            "selected": false,
+            "text": "1145",
+            "value": "1145"
+          },
+          {
+            "selected": false,
+            "text": "1152",
+            "value": "1152"
+          },
+          {
+            "selected": false,
+            "text": "1171",
+            "value": "1171"
+          },
+          {
+            "selected": false,
+            "text": "1194",
+            "value": "1194"
+          },
+          {
+            "selected": false,
+            "text": "1358",
+            "value": "1358"
+          },
+          {
+            "selected": false,
+            "text": "1442",
+            "value": "1442"
+          },
+          {
+            "selected": false,
+            "text": "1626",
+            "value": "1626"
+          },
+          {
+            "selected": false,
+            "text": "2133",
+            "value": "2133"
+          },
+          {
+            "selected": false,
+            "text": "2526",
+            "value": "2526"
+          },
+          {
+            "selected": false,
+            "text": "3771",
+            "value": "3771"
+          },
+          {
+            "selected": false,
+            "text": "4692",
+            "value": "4692"
+          },
+          {
+            "selected": false,
+            "text": "8282",
+            "value": "8282"
+          },
+          {
+            "selected": false,
+            "text": "27178",
+            "value": "27178"
+          },
+          {
+            "selected": false,
+            "text": "44444",
+            "value": "44444"
+          },
+          {
+            "selected": false,
+            "text": "44445",
+            "value": "44445"
+          },
+          {
+            "selected": false,
+            "text": "44446",
+            "value": "44446"
+          },
+          {
+            "selected": false,
+            "text": "44447",
+            "value": "44447"
+          },
+          {
+            "selected": false,
+            "text": "44448",
+            "value": "44448"
+          },
+          {
+            "selected": false,
+            "text": "44449",
+            "value": "44449"
+          },
+          {
+            "selected": false,
+            "text": "44450",
+            "value": "44450"
+          },
+          {
+            "selected": false,
+            "text": "44451",
+            "value": "44451"
+          },
+          {
+            "selected": false,
+            "text": "44453",
+            "value": "44453"
+          },
+          {
+            "selected": false,
+            "text": "44456",
+            "value": "44456"
+          },
+          {
+            "selected": false,
+            "text": "44461",
+            "value": "44461"
+          },
+          {
+            "selected": false,
+            "text": "44462",
+            "value": "44462"
+          },
+          {
+            "selected": false,
+            "text": "44480",
+            "value": "44480"
+          },
+          {
+            "selected": false,
+            "text": "44484",
+            "value": "44484"
+          },
+          {
+            "selected": false,
+            "text": "44487",
+            "value": "44487"
+          },
+          {
+            "selected": false,
+            "text": "44508",
+            "value": "44508"
+          },
+          {
+            "selected": false,
+            "text": "49155",
+            "value": "49155"
+          },
+          {
+            "selected": false,
+            "text": "49156",
+            "value": "49156"
+          },
+          {
+            "selected": false,
+            "text": "49157",
+            "value": "49157"
+          },
+          {
+            "selected": false,
+            "text": "49158",
+            "value": "49158"
+          },
+          {
+            "selected": false,
+            "text": "49166",
+            "value": "49166"
+          },
+          {
+            "selected": false,
+            "text": "52825",
+            "value": "52825"
+          },
+          {
+            "selected": false,
+            "text": "53367",
+            "value": "53367"
+          },
+          {
+            "selected": false,
+            "text": "59532",
+            "value": "59532"
+          },
+          {
+            "selected": false,
+            "text": "59533",
+            "value": "59533"
+          },
+          {
+            "selected": false,
+            "text": "59596",
+            "value": "59596"
+          },
+          {
+            "selected": false,
+            "text": "60001",
+            "value": "60001"
+          },
+          {
+            "selected": false,
+            "text": "65235",
+            "value": "65235"
+          }
+        ],
+        "query": "{\"find\": \"terms\", \"field\": \"serverPort\", \"query\": \"\"}",
+        "refresh": 0,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-DCE",
+        "definition": "{\"find\": \"terms\", \"field\": \"clientPort\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Client Port",
+        "multi": false,
+        "name": "clientPort",
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "1025",
+            "value": "1025"
+          },
+          {
+            "selected": false,
+            "text": "1026",
+            "value": "1026"
+          },
+          {
+            "selected": false,
+            "text": "1031",
+            "value": "1031"
+          },
+          {
+            "selected": false,
+            "text": "1032",
+            "value": "1032"
+          },
+          {
+            "selected": false,
+            "text": "1033",
+            "value": "1033"
+          },
+          {
+            "selected": false,
+            "text": "1034",
+            "value": "1034"
+          },
+          {
+            "selected": false,
+            "text": "1038",
+            "value": "1038"
+          },
+          {
+            "selected": false,
+            "text": "1039",
+            "value": "1039"
+          },
+          {
+            "selected": false,
+            "text": "1042",
+            "value": "1042"
+          },
+          {
+            "selected": false,
+            "text": "1043",
+            "value": "1043"
+          },
+          {
+            "selected": false,
+            "text": "1046",
+            "value": "1046"
+          },
+          {
+            "selected": false,
+            "text": "1047",
+            "value": "1047"
+          },
+          {
+            "selected": false,
+            "text": "1057",
+            "value": "1057"
+          },
+          {
+            "selected": false,
+            "text": "1058",
+            "value": "1058"
+          },
+          {
+            "selected": false,
+            "text": "1061",
+            "value": "1061"
+          },
+          {
+            "selected": false,
+            "text": "1065",
+            "value": "1065"
+          },
+          {
+            "selected": false,
+            "text": "1066",
+            "value": "1066"
+          },
+          {
+            "selected": false,
+            "text": "1067",
+            "value": "1067"
+          },
+          {
+            "selected": false,
+            "text": "1068",
+            "value": "1068"
+          },
+          {
+            "selected": false,
+            "text": "1070",
+            "value": "1070"
+          },
+          {
+            "selected": false,
+            "text": "1074",
+            "value": "1074"
+          },
+          {
+            "selected": false,
+            "text": "1076",
+            "value": "1076"
+          },
+          {
+            "selected": false,
+            "text": "1084",
+            "value": "1084"
+          },
+          {
+            "selected": false,
+            "text": "1094",
+            "value": "1094"
+          },
+          {
+            "selected": false,
+            "text": "1097",
+            "value": "1097"
+          },
+          {
+            "selected": false,
+            "text": "1101",
+            "value": "1101"
+          },
+          {
+            "selected": false,
+            "text": "1107",
+            "value": "1107"
+          },
+          {
+            "selected": false,
+            "text": "1108",
+            "value": "1108"
+          },
+          {
+            "selected": false,
+            "text": "1112",
+            "value": "1112"
+          },
+          {
+            "selected": false,
+            "text": "1120",
+            "value": "1120"
+          },
+          {
+            "selected": false,
+            "text": "1121",
+            "value": "1121"
+          },
+          {
+            "selected": false,
+            "text": "1123",
+            "value": "1123"
+          },
+          {
+            "selected": false,
+            "text": "1137",
+            "value": "1137"
+          },
+          {
+            "selected": false,
+            "text": "1162",
+            "value": "1162"
+          },
+          {
+            "selected": false,
+            "text": "1170",
+            "value": "1170"
+          },
+          {
+            "selected": false,
+            "text": "1171",
+            "value": "1171"
+          },
+          {
+            "selected": false,
+            "text": "1172",
+            "value": "1172"
+          },
+          {
+            "selected": false,
+            "text": "1173",
+            "value": "1173"
+          },
+          {
+            "selected": false,
+            "text": "1180",
+            "value": "1180"
+          },
+          {
+            "selected": false,
+            "text": "1181",
+            "value": "1181"
+          },
+          {
+            "selected": false,
+            "text": "1182",
+            "value": "1182"
+          },
+          {
+            "selected": false,
+            "text": "1185",
+            "value": "1185"
+          },
+          {
+            "selected": false,
+            "text": "1207",
+            "value": "1207"
+          },
+          {
+            "selected": false,
+            "text": "1208",
+            "value": "1208"
+          },
+          {
+            "selected": false,
+            "text": "1223",
+            "value": "1223"
+          },
+          {
+            "selected": false,
+            "text": "1225",
+            "value": "1225"
+          },
+          {
+            "selected": false,
+            "text": "1243",
+            "value": "1243"
+          },
+          {
+            "selected": false,
+            "text": "1244",
+            "value": "1244"
+          },
+          {
+            "selected": false,
+            "text": "1267",
+            "value": "1267"
+          },
+          {
+            "selected": false,
+            "text": "1268",
+            "value": "1268"
+          },
+          {
+            "selected": false,
+            "text": "1270",
+            "value": "1270"
+          },
+          {
+            "selected": false,
+            "text": "1273",
+            "value": "1273"
+          },
+          {
+            "selected": false,
+            "text": "1274",
+            "value": "1274"
+          },
+          {
+            "selected": false,
+            "text": "1275",
+            "value": "1275"
+          },
+          {
+            "selected": false,
+            "text": "1278",
+            "value": "1278"
+          },
+          {
+            "selected": false,
+            "text": "1280",
+            "value": "1280"
+          },
+          {
+            "selected": false,
+            "text": "1281",
+            "value": "1281"
+          },
+          {
+            "selected": false,
+            "text": "1286",
+            "value": "1286"
+          },
+          {
+            "selected": false,
+            "text": "1289",
+            "value": "1289"
+          },
+          {
+            "selected": false,
+            "text": "1290",
+            "value": "1290"
+          },
+          {
+            "selected": false,
+            "text": "1309",
+            "value": "1309"
+          },
+          {
+            "selected": false,
+            "text": "1310",
+            "value": "1310"
+          },
+          {
+            "selected": false,
+            "text": "1314",
+            "value": "1314"
+          },
+          {
+            "selected": false,
+            "text": "1319",
+            "value": "1319"
+          },
+          {
+            "selected": false,
+            "text": "1322",
+            "value": "1322"
+          },
+          {
+            "selected": false,
+            "text": "1324",
+            "value": "1324"
+          },
+          {
+            "selected": false,
+            "text": "1326",
+            "value": "1326"
+          },
+          {
+            "selected": false,
+            "text": "1327",
+            "value": "1327"
+          },
+          {
+            "selected": false,
+            "text": "1331",
+            "value": "1331"
+          },
+          {
+            "selected": false,
+            "text": "1376",
+            "value": "1376"
+          },
+          {
+            "selected": false,
+            "text": "1378",
+            "value": "1378"
+          },
+          {
+            "selected": false,
+            "text": "1379",
+            "value": "1379"
+          },
+          {
+            "selected": false,
+            "text": "1380",
+            "value": "1380"
+          },
+          {
+            "selected": false,
+            "text": "1384",
+            "value": "1384"
+          },
+          {
+            "selected": false,
+            "text": "1390",
+            "value": "1390"
+          },
+          {
+            "selected": false,
+            "text": "1395",
+            "value": "1395"
+          },
+          {
+            "selected": false,
+            "text": "1396",
+            "value": "1396"
+          },
+          {
+            "selected": false,
+            "text": "1400",
+            "value": "1400"
+          },
+          {
+            "selected": false,
+            "text": "1408",
+            "value": "1408"
+          },
+          {
+            "selected": false,
+            "text": "1409",
+            "value": "1409"
+          },
+          {
+            "selected": false,
+            "text": "1428",
+            "value": "1428"
+          },
+          {
+            "selected": false,
+            "text": "1430",
+            "value": "1430"
+          },
+          {
+            "selected": false,
+            "text": "1431",
+            "value": "1431"
+          },
+          {
+            "selected": false,
+            "text": "1432",
+            "value": "1432"
+          },
+          {
+            "selected": false,
+            "text": "1433",
+            "value": "1433"
+          },
+          {
+            "selected": false,
+            "text": "1434",
+            "value": "1434"
+          },
+          {
+            "selected": false,
+            "text": "1435",
+            "value": "1435"
+          },
+          {
+            "selected": false,
+            "text": "1436",
+            "value": "1436"
+          },
+          {
+            "selected": false,
+            "text": "1437",
+            "value": "1437"
+          },
+          {
+            "selected": false,
+            "text": "1438",
+            "value": "1438"
+          },
+          {
+            "selected": false,
+            "text": "1439",
+            "value": "1439"
+          },
+          {
+            "selected": false,
+            "text": "1440",
+            "value": "1440"
+          },
+          {
+            "selected": false,
+            "text": "1441",
+            "value": "1441"
+          },
+          {
+            "selected": false,
+            "text": "1442",
+            "value": "1442"
+          },
+          {
+            "selected": false,
+            "text": "1443",
+            "value": "1443"
+          },
+          {
+            "selected": false,
+            "text": "1444",
+            "value": "1444"
+          },
+          {
+            "selected": false,
+            "text": "1445",
+            "value": "1445"
+          },
+          {
+            "selected": false,
+            "text": "1446",
+            "value": "1446"
+          },
+          {
+            "selected": false,
+            "text": "1463",
+            "value": "1463"
+          },
+          {
+            "selected": false,
+            "text": "1464",
+            "value": "1464"
+          },
+          {
+            "selected": false,
+            "text": "1465",
+            "value": "1465"
+          },
+          {
+            "selected": false,
+            "text": "1466",
+            "value": "1466"
+          },
+          {
+            "selected": false,
+            "text": "1467",
+            "value": "1467"
+          },
+          {
+            "selected": false,
+            "text": "1468",
+            "value": "1468"
+          },
+          {
+            "selected": false,
+            "text": "1469",
+            "value": "1469"
+          },
+          {
+            "selected": false,
+            "text": "1470",
+            "value": "1470"
+          },
+          {
+            "selected": false,
+            "text": "1471",
+            "value": "1471"
+          },
+          {
+            "selected": false,
+            "text": "1472",
+            "value": "1472"
+          },
+          {
+            "selected": false,
+            "text": "1473",
+            "value": "1473"
+          },
+          {
+            "selected": false,
+            "text": "1474",
+            "value": "1474"
+          },
+          {
+            "selected": false,
+            "text": "1475",
+            "value": "1475"
+          },
+          {
+            "selected": false,
+            "text": "1476",
+            "value": "1476"
+          },
+          {
+            "selected": false,
+            "text": "1477",
+            "value": "1477"
+          },
+          {
+            "selected": false,
+            "text": "1478",
+            "value": "1478"
+          },
+          {
+            "selected": false,
+            "text": "1479",
+            "value": "1479"
+          },
+          {
+            "selected": false,
+            "text": "1483",
+            "value": "1483"
+          },
+          {
+            "selected": false,
+            "text": "1503",
+            "value": "1503"
+          },
+          {
+            "selected": false,
+            "text": "1508",
+            "value": "1508"
+          },
+          {
+            "selected": false,
+            "text": "1509",
+            "value": "1509"
+          },
+          {
+            "selected": false,
+            "text": "1527",
+            "value": "1527"
+          },
+          {
+            "selected": false,
+            "text": "1576",
+            "value": "1576"
+          },
+          {
+            "selected": false,
+            "text": "1580",
+            "value": "1580"
+          },
+          {
+            "selected": false,
+            "text": "1597",
+            "value": "1597"
+          },
+          {
+            "selected": false,
+            "text": "1627",
+            "value": "1627"
+          },
+          {
+            "selected": false,
+            "text": "1628",
+            "value": "1628"
+          },
+          {
+            "selected": false,
+            "text": "1655",
+            "value": "1655"
+          },
+          {
+            "selected": false,
+            "text": "1664",
+            "value": "1664"
+          },
+          {
+            "selected": false,
+            "text": "1674",
+            "value": "1674"
+          },
+          {
+            "selected": false,
+            "text": "1685",
+            "value": "1685"
+          },
+          {
+            "selected": false,
+            "text": "1720",
+            "value": "1720"
+          },
+          {
+            "selected": false,
+            "text": "1737",
+            "value": "1737"
+          },
+          {
+            "selected": false,
+            "text": "1748",
+            "value": "1748"
+          },
+          {
+            "selected": false,
+            "text": "1752",
+            "value": "1752"
+          },
+          {
+            "selected": false,
+            "text": "1753",
+            "value": "1753"
+          },
+          {
+            "selected": false,
+            "text": "1755",
+            "value": "1755"
+          },
+          {
+            "selected": false,
+            "text": "1756",
+            "value": "1756"
+          },
+          {
+            "selected": false,
+            "text": "1758",
+            "value": "1758"
+          },
+          {
+            "selected": false,
+            "text": "1759",
+            "value": "1759"
+          },
+          {
+            "selected": false,
+            "text": "1761",
+            "value": "1761"
+          },
+          {
+            "selected": false,
+            "text": "1762",
+            "value": "1762"
+          },
+          {
+            "selected": false,
+            "text": "1763",
+            "value": "1763"
+          },
+          {
+            "selected": false,
+            "text": "1764",
+            "value": "1764"
+          },
+          {
+            "selected": false,
+            "text": "1765",
+            "value": "1765"
+          },
+          {
+            "selected": false,
+            "text": "1766",
+            "value": "1766"
+          },
+          {
+            "selected": false,
+            "text": "1767",
+            "value": "1767"
+          },
+          {
+            "selected": false,
+            "text": "1768",
+            "value": "1768"
+          },
+          {
+            "selected": false,
+            "text": "1769",
+            "value": "1769"
+          },
+          {
+            "selected": false,
+            "text": "1781",
+            "value": "1781"
+          },
+          {
+            "selected": false,
+            "text": "1791",
+            "value": "1791"
+          },
+          {
+            "selected": false,
+            "text": "1792",
+            "value": "1792"
+          },
+          {
+            "selected": false,
+            "text": "1794",
+            "value": "1794"
+          },
+          {
+            "selected": false,
+            "text": "1819",
+            "value": "1819"
+          },
+          {
+            "selected": false,
+            "text": "1840",
+            "value": "1840"
+          },
+          {
+            "selected": false,
+            "text": "1846",
+            "value": "1846"
+          },
+          {
+            "selected": false,
+            "text": "1848",
+            "value": "1848"
+          },
+          {
+            "selected": false,
+            "text": "1850",
+            "value": "1850"
+          },
+          {
+            "selected": false,
+            "text": "1851",
+            "value": "1851"
+          },
+          {
+            "selected": false,
+            "text": "1852",
+            "value": "1852"
+          },
+          {
+            "selected": false,
+            "text": "1853",
+            "value": "1853"
+          },
+          {
+            "selected": false,
+            "text": "1854",
+            "value": "1854"
+          },
+          {
+            "selected": false,
+            "text": "1855",
+            "value": "1855"
+          },
+          {
+            "selected": false,
+            "text": "1856",
+            "value": "1856"
+          },
+          {
+            "selected": false,
+            "text": "1857",
+            "value": "1857"
+          },
+          {
+            "selected": false,
+            "text": "1858",
+            "value": "1858"
+          },
+          {
+            "selected": false,
+            "text": "1859",
+            "value": "1859"
+          },
+          {
+            "selected": false,
+            "text": "1860",
+            "value": "1860"
+          },
+          {
+            "selected": false,
+            "text": "1861",
+            "value": "1861"
+          },
+          {
+            "selected": false,
+            "text": "1862",
+            "value": "1862"
+          },
+          {
+            "selected": false,
+            "text": "1863",
+            "value": "1863"
+          },
+          {
+            "selected": false,
+            "text": "1864",
+            "value": "1864"
+          },
+          {
+            "selected": false,
+            "text": "1865",
+            "value": "1865"
+          },
+          {
+            "selected": false,
+            "text": "1868",
+            "value": "1868"
+          },
+          {
+            "selected": false,
+            "text": "1869",
+            "value": "1869"
+          },
+          {
+            "selected": false,
+            "text": "1870",
+            "value": "1870"
+          },
+          {
+            "selected": false,
+            "text": "1888",
+            "value": "1888"
+          },
+          {
+            "selected": false,
+            "text": "1889",
+            "value": "1889"
+          },
+          {
+            "selected": false,
+            "text": "1925",
+            "value": "1925"
+          },
+          {
+            "selected": false,
+            "text": "1926",
+            "value": "1926"
+          },
+          {
+            "selected": false,
+            "text": "1953",
+            "value": "1953"
+          },
+          {
+            "selected": false,
+            "text": "1964",
+            "value": "1964"
+          },
+          {
+            "selected": false,
+            "text": "1975",
+            "value": "1975"
+          },
+          {
+            "selected": false,
+            "text": "1980",
+            "value": "1980"
+          },
+          {
+            "selected": false,
+            "text": "1981",
+            "value": "1981"
+          },
+          {
+            "selected": false,
+            "text": "2030",
+            "value": "2030"
+          },
+          {
+            "selected": false,
+            "text": "2034",
+            "value": "2034"
+          },
+          {
+            "selected": false,
+            "text": "2038",
+            "value": "2038"
+          },
+          {
+            "selected": false,
+            "text": "2041",
+            "value": "2041"
+          },
+          {
+            "selected": false,
+            "text": "2042",
+            "value": "2042"
+          },
+          {
+            "selected": false,
+            "text": "2046",
+            "value": "2046"
+          },
+          {
+            "selected": false,
+            "text": "2066",
+            "value": "2066"
+          },
+          {
+            "selected": false,
+            "text": "2068",
+            "value": "2068"
+          },
+          {
+            "selected": false,
+            "text": "2069",
+            "value": "2069"
+          },
+          {
+            "selected": false,
+            "text": "2070",
+            "value": "2070"
+          },
+          {
+            "selected": false,
+            "text": "2071",
+            "value": "2071"
+          },
+          {
+            "selected": false,
+            "text": "2074",
+            "value": "2074"
+          },
+          {
+            "selected": false,
+            "text": "2075",
+            "value": "2075"
+          },
+          {
+            "selected": false,
+            "text": "2076",
+            "value": "2076"
+          },
+          {
+            "selected": false,
+            "text": "2079",
+            "value": "2079"
+          },
+          {
+            "selected": false,
+            "text": "2083",
+            "value": "2083"
+          },
+          {
+            "selected": false,
+            "text": "2084",
+            "value": "2084"
+          },
+          {
+            "selected": false,
+            "text": "2085",
+            "value": "2085"
+          },
+          {
+            "selected": false,
+            "text": "2086",
+            "value": "2086"
+          },
+          {
+            "selected": false,
+            "text": "2087",
+            "value": "2087"
+          },
+          {
+            "selected": false,
+            "text": "2088",
+            "value": "2088"
+          },
+          {
+            "selected": false,
+            "text": "2116",
+            "value": "2116"
+          },
+          {
+            "selected": false,
+            "text": "2117",
+            "value": "2117"
+          },
+          {
+            "selected": false,
+            "text": "2130",
+            "value": "2130"
+          },
+          {
+            "selected": false,
+            "text": "2131",
+            "value": "2131"
+          },
+          {
+            "selected": false,
+            "text": "2161",
+            "value": "2161"
+          },
+          {
+            "selected": false,
+            "text": "2187",
+            "value": "2187"
+          },
+          {
+            "selected": false,
+            "text": "2189",
+            "value": "2189"
+          },
+          {
+            "selected": false,
+            "text": "2198",
+            "value": "2198"
+          },
+          {
+            "selected": false,
+            "text": "2202",
+            "value": "2202"
+          },
+          {
+            "selected": false,
+            "text": "2224",
+            "value": "2224"
+          },
+          {
+            "selected": false,
+            "text": "2225",
+            "value": "2225"
+          },
+          {
+            "selected": false,
+            "text": "2229",
+            "value": "2229"
+          },
+          {
+            "selected": false,
+            "text": "2241",
+            "value": "2241"
+          },
+          {
+            "selected": false,
+            "text": "2242",
+            "value": "2242"
+          },
+          {
+            "selected": false,
+            "text": "2243",
+            "value": "2243"
+          },
+          {
+            "selected": false,
+            "text": "2255",
+            "value": "2255"
+          },
+          {
+            "selected": false,
+            "text": "2258",
+            "value": "2258"
+          },
+          {
+            "selected": false,
+            "text": "2261",
+            "value": "2261"
+          },
+          {
+            "selected": false,
+            "text": "2266",
+            "value": "2266"
+          },
+          {
+            "selected": false,
+            "text": "2271",
+            "value": "2271"
+          },
+          {
+            "selected": false,
+            "text": "2276",
+            "value": "2276"
+          },
+          {
+            "selected": false,
+            "text": "2280",
+            "value": "2280"
+          },
+          {
+            "selected": false,
+            "text": "2286",
+            "value": "2286"
+          },
+          {
+            "selected": false,
+            "text": "2303",
+            "value": "2303"
+          },
+          {
+            "selected": false,
+            "text": "2304",
+            "value": "2304"
+          },
+          {
+            "selected": false,
+            "text": "2335",
+            "value": "2335"
+          },
+          {
+            "selected": false,
+            "text": "2336",
+            "value": "2336"
+          },
+          {
+            "selected": false,
+            "text": "2347",
+            "value": "2347"
+          },
+          {
+            "selected": false,
+            "text": "2360",
+            "value": "2360"
+          },
+          {
+            "selected": false,
+            "text": "2361",
+            "value": "2361"
+          },
+          {
+            "selected": false,
+            "text": "2362",
+            "value": "2362"
+          },
+          {
+            "selected": false,
+            "text": "2363",
+            "value": "2363"
+          },
+          {
+            "selected": false,
+            "text": "2364",
+            "value": "2364"
+          },
+          {
+            "selected": false,
+            "text": "2375",
+            "value": "2375"
+          },
+          {
+            "selected": false,
+            "text": "2393",
+            "value": "2393"
+          },
+          {
+            "selected": false,
+            "text": "2396",
+            "value": "2396"
+          },
+          {
+            "selected": false,
+            "text": "2403",
+            "value": "2403"
+          },
+          {
+            "selected": false,
+            "text": "2410",
+            "value": "2410"
+          },
+          {
+            "selected": false,
+            "text": "2413",
+            "value": "2413"
+          },
+          {
+            "selected": false,
+            "text": "2414",
+            "value": "2414"
+          },
+          {
+            "selected": false,
+            "text": "2422",
+            "value": "2422"
+          },
+          {
+            "selected": false,
+            "text": "2423",
+            "value": "2423"
+          },
+          {
+            "selected": false,
+            "text": "2425",
+            "value": "2425"
+          },
+          {
+            "selected": false,
+            "text": "2426",
+            "value": "2426"
+          },
+          {
+            "selected": false,
+            "text": "2430",
+            "value": "2430"
+          },
+          {
+            "selected": false,
+            "text": "2431",
+            "value": "2431"
+          },
+          {
+            "selected": false,
+            "text": "2435",
+            "value": "2435"
+          },
+          {
+            "selected": false,
+            "text": "2436",
+            "value": "2436"
+          },
+          {
+            "selected": false,
+            "text": "2445",
+            "value": "2445"
+          },
+          {
+            "selected": false,
+            "text": "2449",
+            "value": "2449"
+          },
+          {
+            "selected": false,
+            "text": "2451",
+            "value": "2451"
+          },
+          {
+            "selected": false,
+            "text": "2454",
+            "value": "2454"
+          },
+          {
+            "selected": false,
+            "text": "2461",
+            "value": "2461"
+          },
+          {
+            "selected": false,
+            "text": "2464",
+            "value": "2464"
+          },
+          {
+            "selected": false,
+            "text": "2465",
+            "value": "2465"
+          },
+          {
+            "selected": false,
+            "text": "2477",
+            "value": "2477"
+          },
+          {
+            "selected": false,
+            "text": "2478",
+            "value": "2478"
+          },
+          {
+            "selected": false,
+            "text": "2482",
+            "value": "2482"
+          },
+          {
+            "selected": false,
+            "text": "2483",
+            "value": "2483"
+          },
+          {
+            "selected": false,
+            "text": "2486",
+            "value": "2486"
+          },
+          {
+            "selected": false,
+            "text": "2487",
+            "value": "2487"
+          },
+          {
+            "selected": false,
+            "text": "2499",
+            "value": "2499"
+          },
+          {
+            "selected": false,
+            "text": "2500",
+            "value": "2500"
+          },
+          {
+            "selected": false,
+            "text": "2501",
+            "value": "2501"
+          },
+          {
+            "selected": false,
+            "text": "2502",
+            "value": "2502"
+          },
+          {
+            "selected": false,
+            "text": "2503",
+            "value": "2503"
+          },
+          {
+            "selected": false,
+            "text": "2504",
+            "value": "2504"
+          },
+          {
+            "selected": false,
+            "text": "2507",
+            "value": "2507"
+          },
+          {
+            "selected": false,
+            "text": "2508",
+            "value": "2508"
+          },
+          {
+            "selected": false,
+            "text": "2510",
+            "value": "2510"
+          },
+          {
+            "selected": false,
+            "text": "2525",
+            "value": "2525"
+          },
+          {
+            "selected": false,
+            "text": "2534",
+            "value": "2534"
+          },
+          {
+            "selected": false,
+            "text": "2535",
+            "value": "2535"
+          },
+          {
+            "selected": false,
+            "text": "2536",
+            "value": "2536"
+          },
+          {
+            "selected": false,
+            "text": "2560",
+            "value": "2560"
+          },
+          {
+            "selected": false,
+            "text": "2561",
+            "value": "2561"
+          },
+          {
+            "selected": false,
+            "text": "2570",
+            "value": "2570"
+          },
+          {
+            "selected": false,
+            "text": "2572",
+            "value": "2572"
+          },
+          {
+            "selected": false,
+            "text": "2573",
+            "value": "2573"
+          },
+          {
+            "selected": false,
+            "text": "2579",
+            "value": "2579"
+          },
+          {
+            "selected": false,
+            "text": "2580",
+            "value": "2580"
+          },
+          {
+            "selected": false,
+            "text": "2587",
+            "value": "2587"
+          },
+          {
+            "selected": false,
+            "text": "2588",
+            "value": "2588"
+          },
+          {
+            "selected": false,
+            "text": "2601",
+            "value": "2601"
+          },
+          {
+            "selected": false,
+            "text": "2604",
+            "value": "2604"
+          },
+          {
+            "selected": false,
+            "text": "2606",
+            "value": "2606"
+          },
+          {
+            "selected": false,
+            "text": "2607",
+            "value": "2607"
+          },
+          {
+            "selected": false,
+            "text": "2610",
+            "value": "2610"
+          },
+          {
+            "selected": false,
+            "text": "2611",
+            "value": "2611"
+          },
+          {
+            "selected": false,
+            "text": "2612",
+            "value": "2612"
+          },
+          {
+            "selected": false,
+            "text": "2627",
+            "value": "2627"
+          },
+          {
+            "selected": false,
+            "text": "2629",
+            "value": "2629"
+          },
+          {
+            "selected": false,
+            "text": "2630",
+            "value": "2630"
+          },
+          {
+            "selected": false,
+            "text": "2631",
+            "value": "2631"
+          },
+          {
+            "selected": false,
+            "text": "2638",
+            "value": "2638"
+          },
+          {
+            "selected": false,
+            "text": "2649",
+            "value": "2649"
+          },
+          {
+            "selected": false,
+            "text": "2656",
+            "value": "2656"
+          },
+          {
+            "selected": false,
+            "text": "2660",
+            "value": "2660"
+          },
+          {
+            "selected": false,
+            "text": "2661",
+            "value": "2661"
+          },
+          {
+            "selected": false,
+            "text": "2664",
+            "value": "2664"
+          },
+          {
+            "selected": false,
+            "text": "2670",
+            "value": "2670"
+          },
+          {
+            "selected": false,
+            "text": "2680",
+            "value": "2680"
+          },
+          {
+            "selected": false,
+            "text": "2681",
+            "value": "2681"
+          },
+          {
+            "selected": false,
+            "text": "2686",
+            "value": "2686"
+          },
+          {
+            "selected": false,
+            "text": "2687",
+            "value": "2687"
+          },
+          {
+            "selected": false,
+            "text": "2690",
+            "value": "2690"
+          },
+          {
+            "selected": false,
+            "text": "2693",
+            "value": "2693"
+          },
+          {
+            "selected": false,
+            "text": "2696",
+            "value": "2696"
+          },
+          {
+            "selected": false,
+            "text": "2697",
+            "value": "2697"
+          },
+          {
+            "selected": false,
+            "text": "2699",
+            "value": "2699"
+          },
+          {
+            "selected": false,
+            "text": "2701",
+            "value": "2701"
+          },
+          {
+            "selected": false,
+            "text": "2702",
+            "value": "2702"
+          },
+          {
+            "selected": false,
+            "text": "2703",
+            "value": "2703"
+          },
+          {
+            "selected": false,
+            "text": "2709",
+            "value": "2709"
+          },
+          {
+            "selected": false,
+            "text": "2712",
+            "value": "2712"
+          },
+          {
+            "selected": false,
+            "text": "2713",
+            "value": "2713"
+          },
+          {
+            "selected": false,
+            "text": "2714",
+            "value": "2714"
+          },
+          {
+            "selected": false,
+            "text": "2715",
+            "value": "2715"
+          },
+          {
+            "selected": false,
+            "text": "2733",
+            "value": "2733"
+          },
+          {
+            "selected": false,
+            "text": "2734",
+            "value": "2734"
+          },
+          {
+            "selected": false,
+            "text": "2736",
+            "value": "2736"
+          },
+          {
+            "selected": false,
+            "text": "2737",
+            "value": "2737"
+          },
+          {
+            "selected": false,
+            "text": "2738",
+            "value": "2738"
+          },
+          {
+            "selected": false,
+            "text": "2745",
+            "value": "2745"
+          },
+          {
+            "selected": false,
+            "text": "2746",
+            "value": "2746"
+          },
+          {
+            "selected": false,
+            "text": "2763",
+            "value": "2763"
+          },
+          {
+            "selected": false,
+            "text": "2766",
+            "value": "2766"
+          },
+          {
+            "selected": false,
+            "text": "2773",
+            "value": "2773"
+          },
+          {
+            "selected": false,
+            "text": "2774",
+            "value": "2774"
+          },
+          {
+            "selected": false,
+            "text": "2775",
+            "value": "2775"
+          },
+          {
+            "selected": false,
+            "text": "2784",
+            "value": "2784"
+          },
+          {
+            "selected": false,
+            "text": "2785",
+            "value": "2785"
+          },
+          {
+            "selected": false,
+            "text": "2787",
+            "value": "2787"
+          },
+          {
+            "selected": false,
+            "text": "2788",
+            "value": "2788"
+          },
+          {
+            "selected": false,
+            "text": "2794",
+            "value": "2794"
+          },
+          {
+            "selected": false,
+            "text": "2803",
+            "value": "2803"
+          },
+          {
+            "selected": false,
+            "text": "2839",
+            "value": "2839"
+          },
+          {
+            "selected": false,
+            "text": "2840",
+            "value": "2840"
+          },
+          {
+            "selected": false,
+            "text": "2844",
+            "value": "2844"
+          },
+          {
+            "selected": false,
+            "text": "2845",
+            "value": "2845"
+          },
+          {
+            "selected": false,
+            "text": "2846",
+            "value": "2846"
+          },
+          {
+            "selected": false,
+            "text": "2847",
+            "value": "2847"
+          },
+          {
+            "selected": false,
+            "text": "2848",
+            "value": "2848"
+          },
+          {
+            "selected": false,
+            "text": "2849",
+            "value": "2849"
+          },
+          {
+            "selected": false,
+            "text": "2857",
+            "value": "2857"
+          },
+          {
+            "selected": false,
+            "text": "2858",
+            "value": "2858"
+          },
+          {
+            "selected": false,
+            "text": "2861",
+            "value": "2861"
+          },
+          {
+            "selected": false,
+            "text": "2862",
+            "value": "2862"
+          },
+          {
+            "selected": false,
+            "text": "2863",
+            "value": "2863"
+          },
+          {
+            "selected": false,
+            "text": "2864",
+            "value": "2864"
+          },
+          {
+            "selected": false,
+            "text": "2868",
+            "value": "2868"
+          },
+          {
+            "selected": false,
+            "text": "2872",
+            "value": "2872"
+          },
+          {
+            "selected": false,
+            "text": "2874",
+            "value": "2874"
+          },
+          {
+            "selected": false,
+            "text": "2879",
+            "value": "2879"
+          },
+          {
+            "selected": false,
+            "text": "2882",
+            "value": "2882"
+          },
+          {
+            "selected": false,
+            "text": "2889",
+            "value": "2889"
+          },
+          {
+            "selected": false,
+            "text": "2895",
+            "value": "2895"
+          },
+          {
+            "selected": false,
+            "text": "2896",
+            "value": "2896"
+          },
+          {
+            "selected": false,
+            "text": "2948",
+            "value": "2948"
+          },
+          {
+            "selected": false,
+            "text": "2949",
+            "value": "2949"
+          },
+          {
+            "selected": false,
+            "text": "2959",
+            "value": "2959"
+          },
+          {
+            "selected": false,
+            "text": "2960",
+            "value": "2960"
+          },
+          {
+            "selected": false,
+            "text": "2973",
+            "value": "2973"
+          },
+          {
+            "selected": false,
+            "text": "2994",
+            "value": "2994"
+          },
+          {
+            "selected": false,
+            "text": "2997",
+            "value": "2997"
+          },
+          {
+            "selected": false,
+            "text": "2998",
+            "value": "2998"
+          },
+          {
+            "selected": false,
+            "text": "2999",
+            "value": "2999"
+          },
+          {
+            "selected": false,
+            "text": "3000",
+            "value": "3000"
+          },
+          {
+            "selected": false,
+            "text": "3001",
+            "value": "3001"
+          },
+          {
+            "selected": false,
+            "text": "3002",
+            "value": "3002"
+          },
+          {
+            "selected": false,
+            "text": "3003",
+            "value": "3003"
+          },
+          {
+            "selected": false,
+            "text": "3004",
+            "value": "3004"
+          },
+          {
+            "selected": false,
+            "text": "3005",
+            "value": "3005"
+          },
+          {
+            "selected": false,
+            "text": "3006",
+            "value": "3006"
+          },
+          {
+            "selected": false,
+            "text": "3007",
+            "value": "3007"
+          },
+          {
+            "selected": false,
+            "text": "3008",
+            "value": "3008"
+          },
+          {
+            "selected": false,
+            "text": "3009",
+            "value": "3009"
+          },
+          {
+            "selected": false,
+            "text": "3010",
+            "value": "3010"
+          },
+          {
+            "selected": false,
+            "text": "3011",
+            "value": "3011"
+          },
+          {
+            "selected": false,
+            "text": "3012",
+            "value": "3012"
+          },
+          {
+            "selected": false,
+            "text": "3014",
+            "value": "3014"
+          },
+          {
+            "selected": false,
+            "text": "3016",
+            "value": "3016"
+          },
+          {
+            "selected": false,
+            "text": "3017",
+            "value": "3017"
+          },
+          {
+            "selected": false,
+            "text": "3018",
+            "value": "3018"
+          },
+          {
+            "selected": false,
+            "text": "3020",
+            "value": "3020"
+          },
+          {
+            "selected": false,
+            "text": "3026",
+            "value": "3026"
+          },
+          {
+            "selected": false,
+            "text": "3027",
+            "value": "3027"
+          },
+          {
+            "selected": false,
+            "text": "3028",
+            "value": "3028"
+          },
+          {
+            "selected": false,
+            "text": "3029",
+            "value": "3029"
+          },
+          {
+            "selected": false,
+            "text": "3038",
+            "value": "3038"
+          },
+          {
+            "selected": false,
+            "text": "3053",
+            "value": "3053"
+          },
+          {
+            "selected": false,
+            "text": "3054",
+            "value": "3054"
+          },
+          {
+            "selected": false,
+            "text": "3055",
+            "value": "3055"
+          },
+          {
+            "selected": false,
+            "text": "3065",
+            "value": "3065"
+          },
+          {
+            "selected": false,
+            "text": "3076",
+            "value": "3076"
+          },
+          {
+            "selected": false,
+            "text": "3082",
+            "value": "3082"
+          },
+          {
+            "selected": false,
+            "text": "3088",
+            "value": "3088"
+          },
+          {
+            "selected": false,
+            "text": "3089",
+            "value": "3089"
+          },
+          {
+            "selected": false,
+            "text": "3102",
+            "value": "3102"
+          },
+          {
+            "selected": false,
+            "text": "3110",
+            "value": "3110"
+          },
+          {
+            "selected": false,
+            "text": "3123",
+            "value": "3123"
+          },
+          {
+            "selected": false,
+            "text": "3124",
+            "value": "3124"
+          },
+          {
+            "selected": false,
+            "text": "3125",
+            "value": "3125"
+          },
+          {
+            "selected": false,
+            "text": "3126",
+            "value": "3126"
+          },
+          {
+            "selected": false,
+            "text": "3130",
+            "value": "3130"
+          },
+          {
+            "selected": false,
+            "text": "3131",
+            "value": "3131"
+          },
+          {
+            "selected": false,
+            "text": "3136",
+            "value": "3136"
+          },
+          {
+            "selected": false,
+            "text": "3137",
+            "value": "3137"
+          },
+          {
+            "selected": false,
+            "text": "3151",
+            "value": "3151"
+          },
+          {
+            "selected": false,
+            "text": "3152",
+            "value": "3152"
+          },
+          {
+            "selected": false,
+            "text": "3165",
+            "value": "3165"
+          },
+          {
+            "selected": false,
+            "text": "3169",
+            "value": "3169"
+          },
+          {
+            "selected": false,
+            "text": "3180",
+            "value": "3180"
+          },
+          {
+            "selected": false,
+            "text": "3193",
+            "value": "3193"
+          },
+          {
+            "selected": false,
+            "text": "3194",
+            "value": "3194"
+          },
+          {
+            "selected": false,
+            "text": "3196",
+            "value": "3196"
+          },
+          {
+            "selected": false,
+            "text": "3197",
+            "value": "3197"
+          },
+          {
+            "selected": false,
+            "text": "3210",
+            "value": "3210"
+          },
+          {
+            "selected": false,
+            "text": "3211",
+            "value": "3211"
+          },
+          {
+            "selected": false,
+            "text": "3212",
+            "value": "3212"
+          },
+          {
+            "selected": false,
+            "text": "3225",
+            "value": "3225"
+          },
+          {
+            "selected": false,
+            "text": "3239",
+            "value": "3239"
+          },
+          {
+            "selected": false,
+            "text": "3256",
+            "value": "3256"
+          },
+          {
+            "selected": false,
+            "text": "3257",
+            "value": "3257"
+          },
+          {
+            "selected": false,
+            "text": "3263",
+            "value": "3263"
+          },
+          {
+            "selected": false,
+            "text": "3273",
+            "value": "3273"
+          },
+          {
+            "selected": false,
+            "text": "3274",
+            "value": "3274"
+          },
+          {
+            "selected": false,
+            "text": "3279",
+            "value": "3279"
+          },
+          {
+            "selected": false,
+            "text": "3293",
+            "value": "3293"
+          },
+          {
+            "selected": false,
+            "text": "3300",
+            "value": "3300"
+          },
+          {
+            "selected": false,
+            "text": "3301",
+            "value": "3301"
+          },
+          {
+            "selected": false,
+            "text": "3302",
+            "value": "3302"
+          },
+          {
+            "selected": false,
+            "text": "3303",
+            "value": "3303"
+          },
+          {
+            "selected": false,
+            "text": "3317",
+            "value": "3317"
+          },
+          {
+            "selected": false,
+            "text": "3318",
+            "value": "3318"
+          },
+          {
+            "selected": false,
+            "text": "3319",
+            "value": "3319"
+          },
+          {
+            "selected": false,
+            "text": "3320",
+            "value": "3320"
+          },
+          {
+            "selected": false,
+            "text": "3321",
+            "value": "3321"
+          },
+          {
+            "selected": false,
+            "text": "3322",
+            "value": "3322"
+          },
+          {
+            "selected": false,
+            "text": "3323",
+            "value": "3323"
+          },
+          {
+            "selected": false,
+            "text": "3324",
+            "value": "3324"
+          },
+          {
+            "selected": false,
+            "text": "3325",
+            "value": "3325"
+          },
+          {
+            "selected": false,
+            "text": "3326",
+            "value": "3326"
+          },
+          {
+            "selected": false,
+            "text": "3327",
+            "value": "3327"
+          },
+          {
+            "selected": false,
+            "text": "3328",
+            "value": "3328"
+          },
+          {
+            "selected": false,
+            "text": "3329",
+            "value": "3329"
+          },
+          {
+            "selected": false,
+            "text": "3330",
+            "value": "3330"
+          },
+          {
+            "selected": false,
+            "text": "3331",
+            "value": "3331"
+          },
+          {
+            "selected": false,
+            "text": "3332",
+            "value": "3332"
+          },
+          {
+            "selected": false,
+            "text": "3333",
+            "value": "3333"
+          },
+          {
+            "selected": false,
+            "text": "3334",
+            "value": "3334"
+          },
+          {
+            "selected": false,
+            "text": "3335",
+            "value": "3335"
+          },
+          {
+            "selected": false,
+            "text": "3336",
+            "value": "3336"
+          },
+          {
+            "selected": false,
+            "text": "3337",
+            "value": "3337"
+          },
+          {
+            "selected": false,
+            "text": "3338",
+            "value": "3338"
+          },
+          {
+            "selected": false,
+            "text": "3339",
+            "value": "3339"
+          },
+          {
+            "selected": false,
+            "text": "3340",
+            "value": "3340"
+          },
+          {
+            "selected": false,
+            "text": "3349",
+            "value": "3349"
+          },
+          {
+            "selected": false,
+            "text": "3350",
+            "value": "3350"
+          },
+          {
+            "selected": false,
+            "text": "3352",
+            "value": "3352"
+          },
+          {
+            "selected": false,
+            "text": "3353",
+            "value": "3353"
+          },
+          {
+            "selected": false,
+            "text": "3355",
+            "value": "3355"
+          },
+          {
+            "selected": false,
+            "text": "3356",
+            "value": "3356"
+          },
+          {
+            "selected": false,
+            "text": "3367",
+            "value": "3367"
+          },
+          {
+            "selected": false,
+            "text": "3374",
+            "value": "3374"
+          },
+          {
+            "selected": false,
+            "text": "3375",
+            "value": "3375"
+          },
+          {
+            "selected": false,
+            "text": "3376",
+            "value": "3376"
+          },
+          {
+            "selected": false,
+            "text": "3377",
+            "value": "3377"
+          },
+          {
+            "selected": false,
+            "text": "3384",
+            "value": "3384"
+          },
+          {
+            "selected": false,
+            "text": "3385",
+            "value": "3385"
+          },
+          {
+            "selected": false,
+            "text": "3386",
+            "value": "3386"
+          },
+          {
+            "selected": false,
+            "text": "3387",
+            "value": "3387"
+          },
+          {
+            "selected": false,
+            "text": "3394",
+            "value": "3394"
+          },
+          {
+            "selected": false,
+            "text": "3395",
+            "value": "3395"
+          },
+          {
+            "selected": false,
+            "text": "3396",
+            "value": "3396"
+          },
+          {
+            "selected": false,
+            "text": "3397",
+            "value": "3397"
+          },
+          {
+            "selected": false,
+            "text": "3411",
+            "value": "3411"
+          },
+          {
+            "selected": false,
+            "text": "3412",
+            "value": "3412"
+          },
+          {
+            "selected": false,
+            "text": "3414",
+            "value": "3414"
+          },
+          {
+            "selected": false,
+            "text": "3417",
+            "value": "3417"
+          },
+          {
+            "selected": false,
+            "text": "3418",
+            "value": "3418"
+          },
+          {
+            "selected": false,
+            "text": "3419",
+            "value": "3419"
+          },
+          {
+            "selected": false,
+            "text": "3420",
+            "value": "3420"
+          },
+          {
+            "selected": false,
+            "text": "3421",
+            "value": "3421"
+          },
+          {
+            "selected": false,
+            "text": "3426",
+            "value": "3426"
+          },
+          {
+            "selected": false,
+            "text": "3428",
+            "value": "3428"
+          },
+          {
+            "selected": false,
+            "text": "3429",
+            "value": "3429"
+          },
+          {
+            "selected": false,
+            "text": "3431",
+            "value": "3431"
+          },
+          {
+            "selected": false,
+            "text": "3432",
+            "value": "3432"
+          },
+          {
+            "selected": false,
+            "text": "3438",
+            "value": "3438"
+          },
+          {
+            "selected": false,
+            "text": "3439",
+            "value": "3439"
+          },
+          {
+            "selected": false,
+            "text": "3447",
+            "value": "3447"
+          },
+          {
+            "selected": false,
+            "text": "3455",
+            "value": "3455"
+          },
+          {
+            "selected": false,
+            "text": "3467",
+            "value": "3467"
+          },
+          {
+            "selected": false,
+            "text": "3472",
+            "value": "3472"
+          },
+          {
+            "selected": false,
+            "text": "3481",
+            "value": "3481"
+          }
+        ],
+        "query": "{\"find\": \"terms\", \"field\": \"clientPort\", \"query\": \"\"}",
+        "refresh": 0,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "datasource": "TD-DCE",
+        "filters": [],
+        "hide": 0,
+        "label": "",
+        "name": "Filter",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"]
+  },
+  "timezone": "",
+  "title": "DCE-Monitor",
+  "uid": "dce_rpc-monitor",
+  "version": 2
+}

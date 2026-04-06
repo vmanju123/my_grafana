@@ -1,0 +1,4119 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "cisco-monitor-nxos",
+    "url": "/d/cisco-monitor-nxos/cisco-monitor-nxos",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2023-02-20T10:06:30Z",
+    "updated": "2023-04-03T12:10:21Z",
+    "updatedBy": "admin",
+    "createdBy": "Anonymous",
+    "version": 34,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 164,
+    "folderTitle": "Admin",
+    "folderUrl": "/dashboards/f/jQixN4L4k/admin",
+    "provisioned": false,
+    "provisionedExternalId": "Cisco-Monitor.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 28,
+  "iteration": 1679938761107,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "TD-discovery",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Down",
+                    "to": "",
+                    "type": 1,
+                    "value": "false"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "UP",
+                    "to": "",
+                    "type": 1,
+                    "value": "true"
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-text"
+              },
+              {
+                "id": "custom.width",
+                "value": 44
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Device IP"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 84
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Last known status"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OS"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 253
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 9,
+        "x": 0,
+        "y": 0
+      },
+      "id": 12,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:145",
+              "fake": true,
+              "field": "i_sysName",
+              "id": "17",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:168",
+              "fake": true,
+              "field": "osDescr",
+              "id": "18",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:236",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "21",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:319",
+              "fake": true,
+              "field": "i_status",
+              "id": "22",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:466",
+              "fake": true,
+              "field": "ts",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:460",
+              "field": "ifMtu",
+              "id": "12",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_osName:\"Cisco NX-OS\"",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "24h",
+      "timeShift": null,
+      "title": "System Info",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "ifIndex": true,
+              "ts": false
+            },
+            "indexByName": {
+              "Count": 4,
+              "deviceIp": 0,
+              "i_status": 2,
+              "i_sysName": 1,
+              "osDescr": 3
+            },
+            "renameByName": {
+              "Max": "MTU",
+              "Max ifMtu": "MTU",
+              "Max ifSpeed": "ifSpeed(Mbps)",
+              "Sum ifInDiscards": "InDiscards",
+              "Sum ifInErrors": "InErrors",
+              "Sum ifInNUcastPkts": "InNUCastPkts",
+              "Sum ifInOctets": "InOctets",
+              "Sum ifInUcastPkts": "InUCastPkts",
+              "Sum ifOutDiscards": "OutDiscards",
+              "Sum ifOutErrors": "OutErrors",
+              "Sum ifOutNUcastPkts": "OutNUCastPkts",
+              "Sum ifOutOctets": "OutOctets",
+              "Sum ifOutUcastPkts": "OutUCastPkts",
+              "_type": "",
+              "deviceIp": "Device IP",
+              "i_ifAdminStatus": "AdminStatus",
+              "i_ifName": "IfName",
+              "i_ifOperStatus": "OperatingStatus",
+              "i_status": "Status",
+              "i_sysName": "SysName",
+              "ifAdminStatus": "AdminStatus",
+              "ifDescr": "Interface",
+              "ifInDiscards": "InDiscards",
+              "ifInErrors": "InErrors",
+              "ifInNUcastPkts": "InNUCastPkts",
+              "ifInOctets": "InOctets",
+              "ifInUcastPkts": "InUCastPkts",
+              "ifInUnknownProtos": "InUnknownProto",
+              "ifIndex": "",
+              "ifLastChange": "LastChange",
+              "ifMtu": "MTU",
+              "ifOperStatus": "OpStatus",
+              "ifOutDiscards": "OutDiscards",
+              "ifOutErrors": "OutErrors",
+              "ifOutNUcastPkts": "OutNUCastPkts",
+              "ifOutOctets": "OutOctets",
+              "ifOutQLen": "OutQlen",
+              "ifOutUcastPkts": "OutUCastPkts",
+              "ifPhysAddress": "MACAddr",
+              "ifSpeed": "Speed",
+              "ifType": "ifType",
+              "osDescr": "OS",
+              "sensorId": "Sensor",
+              "ts": "Last known status"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-entsensorvalueentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 5000
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Voltage"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "mvolt"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Amps"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "mamph"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Temperature"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 9,
+        "y": 0
+      },
+      "id": 13,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["max"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "alias": "Voltage",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:466",
+              "fake": true,
+              "field": "ts",
+              "id": "16",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:460",
+              "field": "entSensorValue",
+              "id": "12",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_entSensorType:4",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "System Voltage",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "ifIndex": true,
+              "ts": false
+            },
+            "indexByName": {
+              "Count": 0,
+              "ciscoEnvMonFanState": 2,
+              "ciscoEnvMonFanStatusDescr": 1
+            },
+            "renameByName": {
+              "Max": "MTU",
+              "Max ifMtu": "MTU",
+              "Max ifSpeed": "ifSpeed(Mbps)",
+              "Sum ifInDiscards": "InDiscards",
+              "Sum ifInErrors": "InErrors",
+              "Sum ifInNUcastPkts": "InNUCastPkts",
+              "Sum ifInOctets": "InOctets",
+              "Sum ifInUcastPkts": "InUCastPkts",
+              "Sum ifOutDiscards": "OutDiscards",
+              "Sum ifOutErrors": "OutErrors",
+              "Sum ifOutNUcastPkts": "OutNUCastPkts",
+              "Sum ifOutOctets": "OutOctets",
+              "Sum ifOutUcastPkts": "OutUCastPkts",
+              "_type": "",
+              "ciscoEnvMonFanState": "Status",
+              "ciscoEnvMonFanStatusDescr": "Description",
+              "deviceIp": "Device IP",
+              "i_ifAdminStatus": "AdminStatus",
+              "i_ifName": "IfName",
+              "i_ifOperStatus": "OperatingStatus",
+              "i_status": "Status",
+              "i_sysName": "SysName",
+              "ifAdminStatus": "AdminStatus",
+              "ifDescr": "Interface",
+              "ifInDiscards": "InDiscards",
+              "ifInErrors": "InErrors",
+              "ifInNUcastPkts": "InNUCastPkts",
+              "ifInOctets": "InOctets",
+              "ifInUcastPkts": "InUCastPkts",
+              "ifInUnknownProtos": "InUnknownProto",
+              "ifIndex": "",
+              "ifLastChange": "LastChange",
+              "ifMtu": "MTU",
+              "ifOperStatus": "OpStatus",
+              "ifOutDiscards": "OutDiscards",
+              "ifOutErrors": "OutErrors",
+              "ifOutNUcastPkts": "OutNUCastPkts",
+              "ifOutOctets": "OutOctets",
+              "ifOutQLen": "OutQlen",
+              "ifOutUcastPkts": "OutUCastPkts",
+              "ifPhysAddress": "MACAddr",
+              "ifSpeed": "Speed",
+              "ifType": "ifType",
+              "osDescr": "OS",
+              "sensorId": "Sensor",
+              "ts": "Last known status"
+            }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-mib-entsensorvalueentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 9000
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Voltage"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "mvolt"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Amps"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "mamph"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Temperature"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 12,
+        "y": 0
+      },
+      "id": 21,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["max"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "alias": "Amps",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:466",
+              "fake": true,
+              "field": "ts",
+              "id": "16",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:460",
+              "field": "entSensorValue",
+              "id": "12",
+              "inlineScript": "_value*0.001",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*0.001"
+                }
+              },
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_entSensorType:5",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "System Current",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "ifIndex": true,
+              "ts": false
+            },
+            "indexByName": {
+              "Count": 0,
+              "ciscoEnvMonFanState": 2,
+              "ciscoEnvMonFanStatusDescr": 1
+            },
+            "renameByName": {
+              "Max": "MTU",
+              "Max ifMtu": "MTU",
+              "Max ifSpeed": "ifSpeed(Mbps)",
+              "Sum ifInDiscards": "InDiscards",
+              "Sum ifInErrors": "InErrors",
+              "Sum ifInNUcastPkts": "InNUCastPkts",
+              "Sum ifInOctets": "InOctets",
+              "Sum ifInUcastPkts": "InUCastPkts",
+              "Sum ifOutDiscards": "OutDiscards",
+              "Sum ifOutErrors": "OutErrors",
+              "Sum ifOutNUcastPkts": "OutNUCastPkts",
+              "Sum ifOutOctets": "OutOctets",
+              "Sum ifOutUcastPkts": "OutUCastPkts",
+              "_type": "",
+              "ciscoEnvMonFanState": "Status",
+              "ciscoEnvMonFanStatusDescr": "Description",
+              "deviceIp": "Device IP",
+              "i_ifAdminStatus": "AdminStatus",
+              "i_ifName": "IfName",
+              "i_ifOperStatus": "OperatingStatus",
+              "i_status": "Status",
+              "i_sysName": "SysName",
+              "ifAdminStatus": "AdminStatus",
+              "ifDescr": "Interface",
+              "ifInDiscards": "InDiscards",
+              "ifInErrors": "InErrors",
+              "ifInNUcastPkts": "InNUCastPkts",
+              "ifInOctets": "InOctets",
+              "ifInUcastPkts": "InUCastPkts",
+              "ifInUnknownProtos": "InUnknownProto",
+              "ifIndex": "",
+              "ifLastChange": "LastChange",
+              "ifMtu": "MTU",
+              "ifOperStatus": "OpStatus",
+              "ifOutDiscards": "OutDiscards",
+              "ifOutErrors": "OutErrors",
+              "ifOutNUcastPkts": "OutNUCastPkts",
+              "ifOutOctets": "OutOctets",
+              "ifOutQLen": "OutQlen",
+              "ifOutUcastPkts": "OutUCastPkts",
+              "ifPhysAddress": "MACAddr",
+              "ifSpeed": "Speed",
+              "ifType": "ifType",
+              "osDescr": "OS",
+              "sensorId": "Sensor",
+              "ts": "Last known status"
+            }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-mib-entsensorvalueentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 35
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Voltage"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "mvolt"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Amps"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "mamph"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Temperature"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 15,
+        "y": 0
+      },
+      "id": 22,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["max"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "alias": "Temperature",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:466",
+              "fake": true,
+              "field": "ts",
+              "id": "16",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:460",
+              "field": "entSensorValue",
+              "id": "12",
+              "inlineScript": "_value*0.001",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*0.001"
+                }
+              },
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_entSensorType:8",
+          "refId": "C",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "System Temperature",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "ifIndex": true,
+              "ts": false
+            },
+            "indexByName": {
+              "Count": 0,
+              "ciscoEnvMonFanState": 2,
+              "ciscoEnvMonFanStatusDescr": 1
+            },
+            "renameByName": {
+              "Max": "MTU",
+              "Max ifMtu": "MTU",
+              "Max ifSpeed": "ifSpeed(Mbps)",
+              "Sum ifInDiscards": "InDiscards",
+              "Sum ifInErrors": "InErrors",
+              "Sum ifInNUcastPkts": "InNUCastPkts",
+              "Sum ifInOctets": "InOctets",
+              "Sum ifInUcastPkts": "InUCastPkts",
+              "Sum ifOutDiscards": "OutDiscards",
+              "Sum ifOutErrors": "OutErrors",
+              "Sum ifOutNUcastPkts": "OutNUCastPkts",
+              "Sum ifOutOctets": "OutOctets",
+              "Sum ifOutUcastPkts": "OutUCastPkts",
+              "_type": "",
+              "ciscoEnvMonFanState": "Status",
+              "ciscoEnvMonFanStatusDescr": "Description",
+              "deviceIp": "Device IP",
+              "i_ifAdminStatus": "AdminStatus",
+              "i_ifName": "IfName",
+              "i_ifOperStatus": "OperatingStatus",
+              "i_status": "Status",
+              "i_sysName": "SysName",
+              "ifAdminStatus": "AdminStatus",
+              "ifDescr": "Interface",
+              "ifInDiscards": "InDiscards",
+              "ifInErrors": "InErrors",
+              "ifInNUcastPkts": "InNUCastPkts",
+              "ifInOctets": "InOctets",
+              "ifInUcastPkts": "InUCastPkts",
+              "ifInUnknownProtos": "InUnknownProto",
+              "ifIndex": "",
+              "ifLastChange": "LastChange",
+              "ifMtu": "MTU",
+              "ifOperStatus": "OpStatus",
+              "ifOutDiscards": "OutDiscards",
+              "ifOutErrors": "OutErrors",
+              "ifOutNUcastPkts": "OutNUCastPkts",
+              "ifOutOctets": "OutOctets",
+              "ifOutQLen": "OutQlen",
+              "ifOutUcastPkts": "OutUCastPkts",
+              "ifPhysAddress": "MACAddr",
+              "ifSpeed": "Speed",
+              "ifType": "ifType",
+              "osDescr": "OS",
+              "sensorId": "Sensor",
+              "ts": "Last known status"
+            }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-mib-cefcfrupowersupplygroupentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "cus"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Current Drawn"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "Amps@12vdc"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 18,
+        "y": 0
+      },
+      "id": 23,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["max"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:466",
+              "fake": true,
+              "field": "ts",
+              "id": "16",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:460",
+              "field": "cefcTotalDrawnCurrent",
+              "id": "12",
+              "inlineScript": "_value*0.01",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value*0.01"
+                }
+              },
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$hostIp",
+          "refId": "C",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Drawn Current",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Max cefcTotalDrawnCurrent": "Current Drawn",
+              "Time": ""
+            }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-mib-cefcfantraystatusentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OperStatus"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Unk",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Up",
+                    "to": "",
+                    "type": 1,
+                    "value": "2"
+                  },
+                  {
+                    "from": "",
+                    "id": 3,
+                    "text": "Down",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 4,
+                    "text": "Warning",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 45
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TrayDirection"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Unk",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "FrontToBack",
+                    "to": "",
+                    "type": 1,
+                    "value": "2"
+                  },
+                  {
+                    "from": "",
+                    "id": 3,
+                    "text": "BackToFront",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 112
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIndex"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 58
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 21,
+        "y": 0
+      },
+      "id": 24,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:229",
+              "fake": true,
+              "field": "i_row_index",
+              "id": "18",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:460",
+              "field": "cefcFanTrayOperStatus",
+              "id": "12",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:186",
+              "field": "cefcFanTrayDirection",
+              "id": "17",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$hostIp",
+          "refId": "C",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Fan Operation Status",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "i_row_index": false
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Max cefcFanTrayDirection": "TrayDirection",
+              "Max cefcFanTrayOperStatus": "OperStatus",
+              "i_row_index": "DeviceIndex"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-cpmcputotalentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "1001"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 4
+      },
+      "hiddenSeries": false,
+      "id": 18,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:466",
+              "fake": true,
+              "field": "ts",
+              "id": "16",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:2183",
+              "field": "cpmCPUTotal5minRev",
+              "id": "17",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:97",
+              "field": "cpmCPUTotal1minRev",
+              "id": "18",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:105",
+              "field": "cpmCPUTotal5secRev",
+              "id": "19",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$hostIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "CPU Usage",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:1493",
+          "format": "percent",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:1494",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-cpmcputotalentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average cpmCPUMemoryFree"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "deckbytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average cpmCPUMemoryUsed"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "deckbytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 4
+      },
+      "hiddenSeries": false,
+      "id": 17,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:466",
+              "fake": true,
+              "field": "ts",
+              "id": "16",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:460",
+              "field": "cpmCPUMemoryFree",
+              "id": "12",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:1749",
+              "field": "cpmCPUMemoryUsed",
+              "id": "17",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "deviceIp:$hostIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Memory usage",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "ifIndex": true,
+              "ts": true
+            },
+            "indexByName": {
+              "Max": 4,
+              "deviceIp": 0,
+              "i_ifAdminStatus": 2,
+              "i_ifName": 1,
+              "i_ifOperStatus": 3
+            },
+            "renameByName": {
+              "Max": "MTU",
+              "Max ifMtu": "MTU",
+              "Max ifSpeed": "ifSpeed(Mbps)",
+              "Sum ifInDiscards": "InDiscards",
+              "Sum ifInErrors": "InErrors",
+              "Sum ifInNUcastPkts": "InNUCastPkts",
+              "Sum ifInOctets": "InOctets",
+              "Sum ifInUcastPkts": "InUCastPkts",
+              "Sum ifOutDiscards": "OutDiscards",
+              "Sum ifOutErrors": "OutErrors",
+              "Sum ifOutNUcastPkts": "OutNUCastPkts",
+              "Sum ifOutOctets": "OutOctets",
+              "Sum ifOutUcastPkts": "OutUCastPkts",
+              "_type": "",
+              "deviceIp": "Device IP",
+              "i_ifAdminStatus": "AdminStatus",
+              "i_ifName": "IfName",
+              "i_ifOperStatus": "OperatingStatus",
+              "ifAdminStatus": "AdminStatus",
+              "ifDescr": "Interface",
+              "ifInDiscards": "InDiscards",
+              "ifInErrors": "InErrors",
+              "ifInNUcastPkts": "InNUCastPkts",
+              "ifInOctets": "InOctets",
+              "ifInUcastPkts": "InUCastPkts",
+              "ifInUnknownProtos": "InUnknownProto",
+              "ifIndex": "",
+              "ifLastChange": "LastChange",
+              "ifMtu": "MTU",
+              "ifOperStatus": "OpStatus",
+              "ifOutDiscards": "OutDiscards",
+              "ifOutErrors": "OutErrors",
+              "ifOutNUcastPkts": "OutNUCastPkts",
+              "ifOutOctets": "OutOctets",
+              "ifOutQLen": "OutQlen",
+              "ifOutUcastPkts": "OutUCastPkts",
+              "ifPhysAddress": "MACAddr",
+              "ifSpeed": "Speed",
+              "ifType": "ifType",
+              "sensorId": "Sensor"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:1493",
+          "format": "deckbytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:1494",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-cpmprocessentry*",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "µs"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 11
+      },
+      "hiddenSeries": false,
+      "id": 20,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1731",
+              "fake": true,
+              "field": "cpmProcessName",
+              "id": "17",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "12",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:466",
+              "fake": true,
+              "field": "ts",
+              "id": "16",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:460",
+              "field": "cpmProcessAverageUSecs",
+              "id": "12",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "deviceIp:$hostIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "CPU usage by Process by Microsecs",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "ifIndex": true,
+              "ts": true
+            },
+            "indexByName": {
+              "Max": 4,
+              "deviceIp": 0,
+              "i_ifAdminStatus": 2,
+              "i_ifName": 1,
+              "i_ifOperStatus": 3
+            },
+            "renameByName": {
+              "Max": "MTU",
+              "Max ifMtu": "MTU",
+              "Max ifSpeed": "ifSpeed(Mbps)",
+              "Sum ifInDiscards": "InDiscards",
+              "Sum ifInErrors": "InErrors",
+              "Sum ifInNUcastPkts": "InNUCastPkts",
+              "Sum ifInOctets": "InOctets",
+              "Sum ifInUcastPkts": "InUCastPkts",
+              "Sum ifOutDiscards": "OutDiscards",
+              "Sum ifOutErrors": "OutErrors",
+              "Sum ifOutNUcastPkts": "OutNUCastPkts",
+              "Sum ifOutOctets": "OutOctets",
+              "Sum ifOutUcastPkts": "OutUCastPkts",
+              "_type": "",
+              "deviceIp": "Device IP",
+              "i_ifAdminStatus": "AdminStatus",
+              "i_ifName": "IfName",
+              "i_ifOperStatus": "OperatingStatus",
+              "ifAdminStatus": "AdminStatus",
+              "ifDescr": "Interface",
+              "ifInDiscards": "InDiscards",
+              "ifInErrors": "InErrors",
+              "ifInNUcastPkts": "InNUCastPkts",
+              "ifInOctets": "InOctets",
+              "ifInUcastPkts": "InUCastPkts",
+              "ifInUnknownProtos": "InUnknownProto",
+              "ifIndex": "",
+              "ifLastChange": "LastChange",
+              "ifMtu": "MTU",
+              "ifOperStatus": "OpStatus",
+              "ifOutDiscards": "OutDiscards",
+              "ifOutErrors": "OutErrors",
+              "ifOutNUcastPkts": "OutNUCastPkts",
+              "ifOutOctets": "OutOctets",
+              "ifOutQLen": "OutQlen",
+              "ifOutUcastPkts": "OutUCastPkts",
+              "ifPhysAddress": "MACAddr",
+              "ifSpeed": "Speed",
+              "ifType": "ifType",
+              "sensorId": "Sensor"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:1493",
+          "decimals": 0,
+          "format": "µs",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:1494",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-cpmprocessextreventry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 11
+      },
+      "hiddenSeries": false,
+      "id": 19,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "connected",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:466",
+              "fake": true,
+              "field": "ts",
+              "id": "16",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:460",
+              "field": "cpmProcExtPriorityRev",
+              "id": "12",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:160",
+              "field": "cpmProcExtInvokedRev",
+              "id": "18",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:173",
+              "field": "cpmProcExtRuntimeRev",
+              "id": "19",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "deviceIp:$hostIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Memory Usage by Process in Time",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "ifIndex": true,
+              "ts": true
+            },
+            "indexByName": {
+              "Max": 4,
+              "deviceIp": 0,
+              "i_ifAdminStatus": 2,
+              "i_ifName": 1,
+              "i_ifOperStatus": 3
+            },
+            "renameByName": {
+              "Max": "MTU",
+              "Max ifMtu": "MTU",
+              "Max ifSpeed": "ifSpeed(Mbps)",
+              "Sum ifInDiscards": "InDiscards",
+              "Sum ifInErrors": "InErrors",
+              "Sum ifInNUcastPkts": "InNUCastPkts",
+              "Sum ifInOctets": "InOctets",
+              "Sum ifInUcastPkts": "InUCastPkts",
+              "Sum ifOutDiscards": "OutDiscards",
+              "Sum ifOutErrors": "OutErrors",
+              "Sum ifOutNUcastPkts": "OutNUCastPkts",
+              "Sum ifOutOctets": "OutOctets",
+              "Sum ifOutUcastPkts": "OutUCastPkts",
+              "_type": "",
+              "deviceIp": "Device IP",
+              "i_ifAdminStatus": "AdminStatus",
+              "i_ifName": "IfName",
+              "i_ifOperStatus": "OperatingStatus",
+              "ifAdminStatus": "AdminStatus",
+              "ifDescr": "Interface",
+              "ifInDiscards": "InDiscards",
+              "ifInErrors": "InErrors",
+              "ifInNUcastPkts": "InNUCastPkts",
+              "ifInOctets": "InOctets",
+              "ifInUcastPkts": "InUCastPkts",
+              "ifInUnknownProtos": "InUnknownProto",
+              "ifIndex": "",
+              "ifLastChange": "LastChange",
+              "ifMtu": "MTU",
+              "ifOperStatus": "OpStatus",
+              "ifOutDiscards": "OutDiscards",
+              "ifOutErrors": "OutErrors",
+              "ifOutNUcastPkts": "OutNUCastPkts",
+              "ifOutOctets": "OutOctets",
+              "ifOutQLen": "OutQlen",
+              "ifOutUcastPkts": "OutUCastPkts",
+              "ifPhysAddress": "MACAddr",
+              "ifSpeed": "Speed",
+              "ifType": "ifType",
+              "sensorId": "Sensor"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:1493",
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:1494",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AdminStatus"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Shutdown",
+                    "to": "",
+                    "type": 1,
+                    "value": "2"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Running",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OperatingStatus"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Shutdown",
+                    "to": "",
+                    "type": 1,
+                    "value": "2"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Running",
+                    "to": "",
+                    "type": 1,
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 18
+      },
+      "id": 6,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "OperatingStatus"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:464",
+              "fake": true,
+              "field": "i_ifAdminStatus",
+              "id": "13",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "12",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:465",
+              "fake": true,
+              "field": "i_ifOperStatus",
+              "id": "14",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "12",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:466",
+              "fake": true,
+              "field": "i_ifName",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "12",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:460",
+              "field": "ifMtu",
+              "id": "12",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:461",
+              "field": "ifSpeed",
+              "id": "17",
+              "inlineScript": "_value/1000000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value/1000000"
+                }
+              },
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ifName:$ifName AND (i_ifConnectorPresent:1 OR i_ifType:24)",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Interface Status",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "ifIndex": true,
+              "ts": true
+            },
+            "indexByName": {
+              "Max": 4,
+              "deviceIp": 0,
+              "i_ifAdminStatus": 2,
+              "i_ifName": 1,
+              "i_ifOperStatus": 3
+            },
+            "renameByName": {
+              "Max": "MTU",
+              "Max ifMtu": "MTU",
+              "Max ifSpeed": "ifSpeed(Mbps)",
+              "Sum ifInDiscards": "InDiscards",
+              "Sum ifInErrors": "InErrors",
+              "Sum ifInNUcastPkts": "InNUCastPkts",
+              "Sum ifInOctets": "InOctets",
+              "Sum ifInUcastPkts": "InUCastPkts",
+              "Sum ifOutDiscards": "OutDiscards",
+              "Sum ifOutErrors": "OutErrors",
+              "Sum ifOutNUcastPkts": "OutNUCastPkts",
+              "Sum ifOutOctets": "OutOctets",
+              "Sum ifOutUcastPkts": "OutUCastPkts",
+              "_type": "",
+              "deviceIp": "Device IP",
+              "i_ifAdminStatus": "AdminStatus",
+              "i_ifName": "IfName",
+              "i_ifOperStatus": "OperatingStatus",
+              "ifAdminStatus": "AdminStatus",
+              "ifDescr": "Interface",
+              "ifInDiscards": "InDiscards",
+              "ifInErrors": "InErrors",
+              "ifInNUcastPkts": "InNUCastPkts",
+              "ifInOctets": "InOctets",
+              "ifInUcastPkts": "InUCastPkts",
+              "ifInUnknownProtos": "InUnknownProto",
+              "ifIndex": "",
+              "ifLastChange": "LastChange",
+              "ifMtu": "MTU",
+              "ifOperStatus": "OpStatus",
+              "ifOutDiscards": "OutDiscards",
+              "ifOutErrors": "OutErrors",
+              "ifOutNUcastPkts": "OutNUCastPkts",
+              "ifOutOctets": "OutOctets",
+              "ifOutQLen": "OutQlen",
+              "ifOutUcastPkts": "OutUCastPkts",
+              "ifPhysAddress": "MACAddr",
+              "ifSpeed": "Speed",
+              "ifType": "ifType",
+              "sensorId": "Sensor"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 18
+      },
+      "hiddenSeries": false,
+      "id": 4,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:430",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:422",
+              "field": "ifInErrors",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:423",
+              "field": "ifOutErrors",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:424",
+              "field": "ifInDiscards",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:425",
+              "field": "ifOutDiscards",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND !(i_ifOperStatus:2)",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Errors and Discards",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:505",
+          "decimals": 0,
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:506",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "InDiscards"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-text"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.width",
+                "value": 84
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OutDiscards"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-text"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.width",
+                "value": 104
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "InErrors"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-text"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.width",
+                "value": 74
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OutErrors"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-text"
+              },
+              {
+                "id": "custom.width",
+                "value": 87
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "InOctets"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 145
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OutOctets"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 166
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "InMulticastPkts"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OutMulticastPkts"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "InUcastPkts"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OutUcastPkts"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ifName"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 127
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Device IP"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 106
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ConnectorPresent"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 137
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ifType"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 25
+      },
+      "id": 2,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "InOctets"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:539",
+              "fake": true,
+              "field": "i_ifName",
+              "id": "13",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:540",
+              "fake": true,
+              "field": "i_ifConnectorPresent",
+              "id": "26",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:541",
+              "fake": true,
+              "field": "i_ifType",
+              "id": "27",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:542",
+              "field": "deviceIp",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "20"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:495",
+              "field": "ifInDiscards",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:496",
+              "field": "ifOutDiscards",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:497",
+              "field": "ifInErrors",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:498",
+              "field": "ifOutErrors",
+              "id": "6",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:499",
+              "field": "ifHCInOctets",
+              "id": "7",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:500",
+              "field": "ifHCOutOctets",
+              "id": "8",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:501",
+              "field": "ifHCInUcastPkts",
+              "id": "9",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:502",
+              "field": "ifHCOutUcastPkts",
+              "id": "10",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:503",
+              "field": "ifHCInMulticastPkts",
+              "id": "11",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:504",
+              "field": "ifHCOutMulticastPkts",
+              "id": "12",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ifName:$ifName AND !(i_ifOperStatus:2)",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Interface Statistics",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Sum ifHCInMulticastPkts": false,
+              "Sum ifHCInOctets": false,
+              "Sum ifHCInUcastPkts": false,
+              "Sum ifHCOutMulticastPkts": false,
+              "Sum ifHCOutOctets": false,
+              "Sum ifHCOutUcastPkts": false,
+              "Sum ifInMulticastPkts": true,
+              "Sum ifInOctets": true,
+              "Sum ifInUcastPkts": true,
+              "Sum ifOutMulticastPkts": true,
+              "Sum ifOutOctets": true,
+              "Sum ifOutUcastPkts": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "i_ifConnectorPresent": false,
+              "i_ifType": true,
+              "ifIndex": true,
+              "ts": true
+            },
+            "indexByName": {
+              "Sum ifHCInMulticastPkts": 10,
+              "Sum ifHCInOctets": 6,
+              "Sum ifHCInUcastPkts": 8,
+              "Sum ifHCOutMulticastPkts": 11,
+              "Sum ifHCOutOctets": 7,
+              "Sum ifHCOutUcastPkts": 9,
+              "Sum ifInDiscards": 2,
+              "Sum ifInErrors": 4,
+              "Sum ifOutDiscards": 3,
+              "Sum ifOutErrors": 5,
+              "deviceIp": 0,
+              "i_ifConnectorPresent": 12,
+              "i_ifName": 1,
+              "i_ifType": 13
+            },
+            "renameByName": {
+              "Average": "Utilization",
+              "Sum ifHCInMulticastPkts": "InMulticastPkts",
+              "Sum ifHCInOctets": "InOctets",
+              "Sum ifHCInUcastPkts": "InUcastPkts",
+              "Sum ifHCOutMulticastPkts": "OutMulticastPkts",
+              "Sum ifHCOutOctets": "OutOctets",
+              "Sum ifHCOutUcastPkts": "OutUcastPkts",
+              "Sum ifInDiscards": "InDiscards",
+              "Sum ifInErrors": "InErrors",
+              "Sum ifInNUcastPkts": "InNUCastPkts",
+              "Sum ifInOctets": "InOctets",
+              "Sum ifInUcastPkts": "InUCastPkts",
+              "Sum ifOutDiscards": "OutDiscards",
+              "Sum ifOutErrors": "OutErrors",
+              "Sum ifOutNUcastPkts": "OutNUCastPkts",
+              "Sum ifOutOctets": "OutOctets",
+              "Sum ifOutUcastPkts": "OutUCastPkts",
+              "_type": "",
+              "deviceIp": "Device IP",
+              "i_ifConnectorPresent": "ConnectorPresent",
+              "i_ifName": "ifName",
+              "i_ifType": "ifType",
+              "ifAdminStatus": "AdminStatus",
+              "ifDescr": "Interface",
+              "ifInDiscards": "InDiscards",
+              "ifInErrors": "InErrors",
+              "ifInNUcastPkts": "InNUCastPkts",
+              "ifInOctets": "InOctets",
+              "ifInUcastPkts": "InUCastPkts",
+              "ifInUnknownProtos": "InUnknownProto",
+              "ifIndex": "",
+              "ifLastChange": "LastChange",
+              "ifMtu": "MTU",
+              "ifName": "ifName",
+              "ifOperStatus": "OpStatus",
+              "ifOutDiscards": "OutDiscards",
+              "ifOutErrors": "OutErrors",
+              "ifOutNUcastPkts": "OutNUCastPkts",
+              "ifOutOctets": "OutOctets",
+              "ifOutQLen": "OutQlen",
+              "ifOutUcastPkts": "OutUCastPkts",
+              "ifPhysAddress": "MACAddr",
+              "ifSpeed": "Speed",
+              "ifType": "ifType",
+              "params.var1+params.var2": "InTraffic",
+              "params.var11+params.var12": "OutMcastPkts",
+              "params.var3+params.var4": "OutTraffic",
+              "params.var5+params.var6": "InUcastPkts",
+              "params.var7+params.var8": "OutUcastPkts",
+              "params.var9+params.var10": "InMcastPkts",
+              "sensorId": "Sensor"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifHCInOctets+Sum ifInOctets"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "InOctets"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifHCOutOctets+Sum ifOutOctets"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "OutOctets"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifHCInUcastPkts + Sum ifInUcastPkts"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "InPkts"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifHCOutUcastPkts+Sum ifOutUcastPkts"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "OutPkts"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 34
+      },
+      "hiddenSeries": false,
+      "id": 7,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "alias": "InPkts",
+          "yaxis": 2
+        },
+        {
+          "alias": "OutPkts",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "ifHCInOctets",
+              "hide": true,
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "ifHCOutOctets",
+              "hide": true,
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "ifHCInUcastPkts",
+              "hide": true,
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "ifHCOutUcastPkts",
+              "hide": true,
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "ifInOctets",
+              "hide": true,
+              "id": "6",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "ifOutOctets",
+              "hide": true,
+              "id": "7",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "ifInUcastPkts",
+              "hide": true,
+              "id": "8",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "ifOutUcastPkts",
+              "hide": true,
+              "id": "9",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "field": "select field",
+              "id": "10",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var1",
+                  "pipelineAgg": "1"
+                },
+                {
+                  "name": "var2",
+                  "pipelineAgg": "6"
+                }
+              ],
+              "settings": {
+                "script": "params.var1+params.var2"
+              },
+              "type": "bucket_script"
+            },
+            {
+              "field": "select field",
+              "id": "11",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var3",
+                  "pipelineAgg": "3"
+                },
+                {
+                  "name": "var4",
+                  "pipelineAgg": "7"
+                }
+              ],
+              "settings": {
+                "script": "params.var3+params.var4"
+              },
+              "type": "bucket_script"
+            },
+            {
+              "field": "select field",
+              "id": "12",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var5",
+                  "pipelineAgg": "4"
+                },
+                {
+                  "name": "var6",
+                  "pipelineAgg": "8"
+                }
+              ],
+              "settings": {
+                "script": "params.var5 + params.var6"
+              },
+              "type": "bucket_script"
+            },
+            {
+              "field": "select field",
+              "id": "13",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var7",
+                  "pipelineAgg": "5"
+                },
+                {
+                  "name": "var8",
+                  "pipelineAgg": "9"
+                }
+              ],
+              "settings": {
+                "script": "params.var7+params.var8"
+              },
+              "type": "bucket_script"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ifName:$ifName AND (i_ifConnectorPresent:1 OR i_ifType:24)",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "In/Out Traffic Vs In/Out UCastPkts",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifHCInBroadcastPkts+Sum ifInBroadcastPkts"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "InBroadcastPkts"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifHCOutBroadcastPkts+Sum ifOutBroadcastPkts"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "OutBroadcastPkts"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifHCInMulticastPkts+Sum ifInMulticastPkts"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "InMulticastPkts"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifHCOutMulticastPkts+Sum ifOutMulticastPkts"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "OutMulticastPkts"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 34
+      },
+      "hiddenSeries": false,
+      "id": 8,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:3627",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:3603",
+              "field": "ifHCInBroadcastPkts",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:3604",
+              "field": "ifHCOutBroadcastPkts",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:3605",
+              "field": "ifHCInMulticastPkts",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:3606",
+              "field": "ifHCOutMulticastPkts",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ifName:$ifName AND (i_ifConnectorPresent:1 OR i_ifType:24)",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "In/Out Broadcast Vs In/Out Multicast(Pkts)",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Sum ifHCInBroadcastPkts": "InBcast",
+              "Sum ifHCInMulticastPkts": "InMcast",
+              "Sum ifHCOutBroadcastPkts": "OutBcast",
+              "Sum ifHCOutMulticastPkts": "OutMcast",
+              "Sum ifInBroadcastPkts": ""
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:3784",
+          "decimals": 0,
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:3785",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifInOctets"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifOutOctets"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 42
+      },
+      "hiddenSeries": false,
+      "id": 10,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "$$hashKey": "object:4041",
+          "alias": "Sum ifOutUcastPkts",
+          "yaxis": 2
+        },
+        {
+          "$$hashKey": "object:4042",
+          "alias": "Sum ifInUcastPkts",
+          "yaxis": 2
+        },
+        {
+          "$$hashKey": "object:4043",
+          "alias": "Sum ifHCInMulticastPkts",
+          "yaxis": 2
+        },
+        {
+          "$$hashKey": "object:4044",
+          "alias": "Sum ifHCOutMulticastPkts",
+          "yaxis": 2
+        },
+        {
+          "$$hashKey": "object:4045",
+          "alias": "Sum ifHCInUcastPkts",
+          "yaxis": 2
+        },
+        {
+          "$$hashKey": "object:4046",
+          "alias": "Sum ifHCOutUcastPkts",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:3964",
+              "fake": true,
+              "field": "i_ifName",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:3965",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:3962",
+              "field": "i_netio",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ifName:$ifName AND (i_ifConnectorPresent:1 OR i_ifType:24)",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Network IO",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:4083",
+          "format": "binbps",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:4084",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifInOctets"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sum ifOutOctets"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 42
+      },
+      "hiddenSeries": false,
+      "id": 11,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [
+        {
+          "$$hashKey": "object:1023",
+          "alias": "Sum ifOutUcastPkts",
+          "yaxis": 2
+        },
+        {
+          "$$hashKey": "object:1024",
+          "alias": "Sum ifInUcastPkts",
+          "yaxis": 2
+        },
+        {
+          "$$hashKey": "object:1025",
+          "alias": "Sum ifHCInMulticastPkts",
+          "yaxis": 2
+        },
+        {
+          "$$hashKey": "object:1026",
+          "alias": "Sum ifHCOutMulticastPkts",
+          "yaxis": 2
+        },
+        {
+          "$$hashKey": "object:1027",
+          "alias": "Sum ifHCInUcastPkts",
+          "yaxis": 2
+        },
+        {
+          "$$hashKey": "object:1028",
+          "alias": "Sum ifHCOutUcastPkts",
+          "yaxis": 2
+        }
+      ],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:950",
+              "fake": true,
+              "field": "i_ifName",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:951",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:948",
+              "field": "i_netUtil",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ifName:$ifName AND (i_ifConnectorPresent:1 OR i_ifType:24)",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Network Utilization",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:1065",
+          "format": "percent",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:1066",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max i_latency"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "µs"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 50
+      },
+      "hiddenSeries": false,
+      "id": 9,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:847",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:845",
+              "field": "i_latency",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ifName:$ifName",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Network Latency",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Average i_latency": "Network Latency"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:912",
+          "format": "µs",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:913",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": "10.10.1.12",
+          "value": "10.10.1.12"
+        },
+        "datasource": "TD-discovery",
+        "definition": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"i_osName:\\\"Cisco NX-OS\\\"\"}",
+        "hide": 0,
+        "includeAll": false,
+        "label": "DeviceIP",
+        "multi": false,
+        "name": "hostIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"i_osName:\\\"Cisco NX-OS\\\"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "datasource": "TD-mib-ifxentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_ifName\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Interface",
+        "multi": true,
+        "name": "ifName",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_ifName\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Cisco-Monitor-NXOS",
+  "uid": "cisco-monitor-nxos",
+  "version": 34
+}

@@ -1,0 +1,129 @@
+<page-header model="navModel"></page-header>
+<style>
+    .delete {
+        color: rgb(230, 122, 140);
+    }
+
+    .delete:hover {
+        display: block;
+        color: red;
+        cursor: pointer;
+    }
+</style>
+<div class="page-container page-body">
+    <h3 class="page-sub-heading">Edit Service/Group Definition</h3>
+    <br>
+    <form name="serviceDefForm" class="gf-form-group" style="line-height: 3;">
+        <div class="gf-form-button-row" style="text-align: right; padding-top: 0px; ">
+            <button type="submit" class="btn btn-primary" ng-click="update()">Update</button>
+            <button type="submit" class="btn btn-inverse" ng-click="cancel()">Cancel</button>
+        </div>
+        <div class="gf-form">
+            <span class="gf-form-label width-10">Service/Group</span>
+            <span class="width-1"></span>
+            <input id="service-name" autofocus type="text" required ng-model="serviceDef.service"
+                class="gf-form-input max-width-25" />
+        </div>
+        <div class="gf-form">
+            <span class="gf-form-label width-10">Community</span>
+            <span class="width-1"></span>
+            <gf-form-checkbox on-change="changeV_srvCom('client')" label="client" checked="v_srvComCli">
+            </gf-form-checkbox>
+            <span class="width-1"></span>
+            <gf-form-checkbox on-change="changeV_srvCom('server')" label="server" checked="v_srvComServ">
+            </gf-form-checkbox>
+            <span class="width-1"></span>
+            <gf-form-checkbox on-change="changeV_srvCom('host')" label="host" checked="v_srvComHost">
+            </gf-form-checkbox>
+            <span class="width-1"></span>
+            <gf-form-checkbox on-change="changeV_srvCom('link')" label="link" checked="v_srvComLink">
+            </gf-form-checkbox>
+            <span class="width-1"></span>
+            <gf-form-checkbox on-change="changeV_srvCom('apm')" label="apm" checked="v_srvComApm">
+            </gf-form-checkbox>
+            <span class="width-1"></span>
+            <gf-form-checkbox on-change="changeV_srvCom('url')" label="url" checked="v_srvComUrl">
+            </gf-form-checkbox>
+            <span class="width-1"></span>
+            <gf-form-checkbox on-change="changeV_srvCom('logs')" label="logs" checked="v_srvComLogs">
+            </gf-form-checkbox>
+            <span class="width-1"></span>
+            <gf-form-checkbox on-change="changeV_srvCom('process')" label="process" checked="v_srvComProc">
+            </gf-form-checkbox>
+        </div>
+        <div class="gf-form ">
+            <span class="gf-form-label width-10">Geo Latitude</span>
+            <span class="width-1"></span>
+            <input type="number" step="0.0001" ng-model="serviceDef.geolat" class="gf-form-input max-width-25" />
+        </div>
+        <div class="gf-form ">
+            <!-- <span class="width-1"></span> -->
+            <span class="gf-form-label width-10 ">Geo Longitude</span>
+            <span class="width-1"></span>
+            <input type="number" step="0.0001" ng-model="serviceDef.geolon" class="gf-form-input max-width-25" />
+        </div>
+        <div class="gf-form ">
+            <span class="gf-form-label width-10 ">Pattern</span>
+            <span class="width-1"></span>
+            <!-- <input type="text" ng-model="serviceDef.pattern" class="gf-form-input max-width-25" /> -->
+            <TextArea type="text" ng-model="serviceDef.pattern" class="gf-form-input max-width-40">
+        </div>
+        <div class="gf-form ">
+            <span class="gf-form-label width-10">Teams</span>
+            <span class="width-1"></span>
+            <select id="teams" ng-change="changes_in_teams(selectedTeam)" ng-model="selectedTeam"
+                ng-options="team as team.name for team in serviceDef.teams">
+                <option value="">Default</option>
+            </select>
+        </div>
+        <div class="gf-form">
+            <span class="gf-form-label width-10">Context</span>
+            <span class="width-1"></span>
+            <select id="serviceDef.context" ng-model="serviceDef.context">
+                <option value="default">Default</option>
+                <option value="location">Location</option>
+                <option value="organization">Organization</option>
+                <option value="group">Group</option>
+                <option value="networkhierarchy">NetworkHierarchy</option>
+                <option value="criticaldevice">CriticalDevice</option>
+                <option value="criticalconnection">CriticalConnection</option>
+                <option value="locationgroup">LocationGroup</option>
+                <option value="organizationgroup">OrganizationGroup</option>
+                <option value="criticallink">CriticalLink</option>
+                <option value="noncriticallink">NonCriticalLink</option>
+                <option value="decomissioneddevice">DeCommissionedDevice</option>
+                <option value="criticalprocess">CriticalProcess</option>
+            </select>
+        </div>
+        <div class="gf-form ">
+            <span class="gf-form-label width-10 ">Subnet</span>
+            <span class="width-1"></span>
+            <input id="subnet" type="text" placeholder="1.2.3.4/24:[1-65535]" ng-model="subnetM"
+                ng-change="changes_in_subnet()" class="gf-form-input max-width-25" />
+            <br></br>
+        </div>
+        <div class="gf-form">
+            <span class="gf-form-label width-10 ">Added Subnets</span>
+            <span class="width-1"></span>
+            <span class="gf-form-inline">
+                <div class="gf-form" ng-model="serviceDef.subnets"
+                    ng-repeat="subnet in serviceDef.subnets track by $index" ng-value="{{$index}}">
+                    <span id="span{{$index}}" ng-model="subnetC" ng-dblclick="edit_subnet($index)"
+                        class="gf-form-label">
+                        {{ subnet }}
+                        <span class="delete" style="font-size: 30px;" ng-click="delete_subnet($index)">
+                            &nbsp;&nbsp; &#215;
+                        </span>
+                    </span>
+                    <input id="input{{$index}}" type="text" ng-model="subnetC" placeholder="{{subnet}}"
+                        ng-change="change_subnet($index, subnetC)" class="gf-form-input" />
+                </div>
+            </span>
+        </div>
+
+        <!-- <div class="gf-form-button-row" style=" margin-left: auto; margin-right: 6%;  width: 50%; display: block;">
+            <button type="submit" class="btn btn-primary" ng-click="update()">Update</button>
+            <button type="submit" class="btn btn-inverse" ng-click="cancel()">Cancel</button>
+        </div> -->
+    </form>
+</div>

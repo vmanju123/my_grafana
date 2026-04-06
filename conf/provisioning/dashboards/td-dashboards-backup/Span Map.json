@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "span-map",
+    "url": "/d/span-map/span-map",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2022-08-16T10:05:23Z",
+    "updated": "2022-08-24T10:41:44Z",
+    "updatedBy": "admin",
+    "createdBy": "Anonymous",
+    "version": 7,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "Span Map.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 112,
+  "iteration": 1661337654416,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "APM-Span",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 31,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "pluginVersion": "7.2.1",
+      "settings": {
+        "animate": true,
+        "dataMapping": {
+          "baselineRtUpper": "threshold",
+          "errorRateColumn": "error-rate",
+          "errorRateOutgoingColumn": "error-rate-out",
+          "extOrigin": "service.name.keyword",
+          "extTarget": "",
+          "requestRateColumn": "Unique Count",
+          "requestRateOutgoingColumn": "request-rate-out",
+          "responseTimeColumn": "Sum",
+          "responseTimeOutgoingColumn": "",
+          "sourceComponentPrefix": "",
+          "targetComponentPrefix": "context.destination.",
+          "type": "span.type.keyword"
+        },
+        "drillDownLink": "",
+        "externalIcons": [
+          {
+            "$$hashKey": "object:133",
+            "filename": "web",
+            "name": "web"
+          },
+          {
+            "$$hashKey": "object:134",
+            "filename": "message",
+            "name": "jms"
+          },
+          {
+            "$$hashKey": "object:135",
+            "filename": "database",
+            "name": "jdbc"
+          },
+          {
+            "$$hashKey": "object:136",
+            "filename": "http",
+            "name": "http"
+          }
+        ],
+        "filterEmptyConnections": true,
+        "serviceIcons": [
+          {
+            "$$hashKey": "object:129",
+            "filename": "java",
+            "pattern": "java"
+          },
+          {
+            "$$hashKey": "object:130",
+            "filename": "star_trek",
+            "name": "web",
+            "pattern": "spok|star trek"
+          }
+        ],
+        "showBaselines": false,
+        "showConnectionStats": true,
+        "showDebugInformation": false,
+        "showDummyData": false,
+        "style": {
+          "dangerColor": "rgb(184, 36, 36)",
+          "healthyColor": "rgb(0, 204, 0)",
+          "unknownColor": "rgb(123, 123, 138)"
+        },
+        "sumTimings": true
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:58",
+              "fake": true,
+              "field": "span.type.keyword",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:61",
+              "fake": true,
+              "field": "service.name.keyword",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:355",
+              "fake": true,
+              "field": "context.destination.service.type.keyword",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:374",
+              "fake": true,
+              "field": "span.subtype.keyword",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:62",
+              "fake": true,
+              "field": "context.destination.service.name.keyword",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:54",
+              "field": "duration",
+              "id": "1",
+              "inlineScript": "_value * 1000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value * 1000"
+                }
+              },
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:55",
+              "field": "id.keyword",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "transaction_id.keyword:$transaction_id",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Service Dependency",
+      "type": "novatec-sdg-panel"
+    }
+  ],
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "service.name.keyword",
+          "value": "service.name.keyword"
+        },
+        "hide": 2,
+        "label": null,
+        "name": "aggregationType",
+        "options": [
+          {
+            "selected": true,
+            "text": "service.parent_id",
+            "value": "service.parent_id"
+          }
+        ],
+        "query": "service.parent_id",
+        "skipUrlSync": false,
+        "type": "constant"
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Span",
+        "definition": "{\"find\": \"terms\", \"field\": \"transaction_id.keyword\", \"query\": \"\",\"orderBy\": \"doc_count\", \"min_doc_count\":5}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Transaction",
+        "multi": false,
+        "name": "transaction_id",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"transaction_id.keyword\", \"query\": \"\",\"orderBy\": \"doc_count\", \"min_doc_count\":5}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Span Map",
+  "uid": "span-map",
+  "version": 7
+}

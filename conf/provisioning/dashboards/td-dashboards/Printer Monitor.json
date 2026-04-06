@@ -1,0 +1,3837 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 256,
+  "iteration": 1727350333774,
+  "links": [],
+  "panels": [
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-ifentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {},
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 13,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1022",
+              "fake": true,
+              "field": "i_ifDescr",
+              "id": "5",
+              "settings": {
+                "min_doc_count": 0,
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:887",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:885",
+              "field": "ifOutOctets",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:903",
+              "field": "ifInOctets",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:915",
+              "field": "select field",
+              "id": "4",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "$$hashKey": "object:926",
+                  "name": "var1",
+                  "pipelineAgg": "1"
+                },
+                {
+                  "$$hashKey": "object:931",
+                  "name": "var2",
+                  "pipelineAgg": "3"
+                }
+              ],
+              "settings": {
+                "script": "params.var1+params.var2"
+              },
+              "type": "bucket_script"
+            }
+          ],
+          "query": "deviceIp:$deviceIp AND !i_ifDescr:lo",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Interface Activity",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Sum ifInOctets": true,
+              "Sum ifOutOctets": true,
+              "eth0 Sum ifInOctets": true,
+              "eth0 Sum ifOutOctets": true,
+              "lo Sum ifInOctets": true,
+              "lo Sum ifOutOctets": true,
+              "lo Sum ifOutOctets+Sum ifInOctets": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Sum ifOutOctets+Sum ifInOctets": "Bytes",
+              "eth0 Sum ifOutOctets+Sum ifInOctets": "Usage"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-mib-hrdiskstorageentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Capacity"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "deckbytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 71
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Reset"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 193
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "NotResetting",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "4",
+                    "id": 2,
+                    "text": "Reset",
+                    "to": "6",
+                    "type": 2
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "systemVersion"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 94
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Mode"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 77
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Removable"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 88
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Media"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 86
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "id": 11,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "DeviceIp"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:9",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:7",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "logs"
+            }
+          ],
+          "query": "deviceIp:$deviceIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Printer Storage Info",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "i_groupId": true,
+              "i_hrDeviceType": true,
+              "i_row_index": true,
+              "prtAuxiliarySheetBannerPage": true,
+              "prtAuxiliarySheetStartupPage": true,
+              "prtConsoleLocalization": true,
+              "prtConsoleNumberOfDisplayChars": true,
+              "prtConsoleNumberOfDisplayLines": true,
+              "prtGeneralCurrentLocalization": true,
+              "prtInputDefaultIndex": true,
+              "prtMarkerDefaultIndex": true,
+              "prtMediaPathDefaultIndex": true,
+              "prtOutputDefaultIndex": true,
+              "sensorId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "_id": 6,
+              "_index": 7,
+              "_source": 8,
+              "_type": 9,
+              "deviceIp": 0,
+              "i_groupId": 10,
+              "i_row_index": 11,
+              "prtAlertAllEvents": 4,
+              "prtAlertCriticalEvents": 13,
+              "prtAuxiliarySheetBannerPage": 15,
+              "prtAuxiliarySheetStartupPage": 16,
+              "prtConsoleDisable": 3,
+              "prtConsoleLocalization": 17,
+              "prtConsoleNumberOfDisplayChars": 18,
+              "prtConsoleNumberOfDisplayLines": 19,
+              "prtGeneralConfigChanges": 14,
+              "prtGeneralCurrentLocalization": 20,
+              "prtGeneralPrinterName": 1,
+              "prtGeneralReset": 21,
+              "prtGeneralSerialNumber": 2,
+              "prtInputDefaultIndex": 22,
+              "prtMarkerDefaultIndex": 23,
+              "prtMediaPathDefaultIndex": 24,
+              "prtOutputDefaultIndex": 25,
+              "sensorId": 12,
+              "ts": 5
+            },
+            "renameByName": {
+              "alarmOutput": "",
+              "deviceClass": "Class",
+              "deviceIp": "DeviceIp",
+              "deviceStatus": "Status",
+              "deviceType": "Type",
+              "hrDeviceDescr": "Descr",
+              "hrDeviceErrors": "Errors",
+              "hrDiskStorageAccess": "Mode",
+              "hrDiskStorageCapacity": "Capacity",
+              "hrDiskStorageRemoveble": "Removable",
+              "hrPrinterDetectedErrorState": "ErrorState",
+              "hrPrinterStatus": "Status",
+              "i_hrDeviceStatus": "DeviceStatus",
+              "i_hrDeviceType": "",
+              "i_hrDiskStorageMedia": "Media",
+              "machineName": "Name",
+              "prtAlertAllEvents": "#Alerts",
+              "prtAlertCriticalEvents": "#Alerts-Critical",
+              "prtConsoleDisable": "Console",
+              "prtGeneralConfigChanges": "#ConfigChanges",
+              "prtGeneralPrinterName": "Name",
+              "prtGeneralReset": "Reset",
+              "prtGeneralSerialNumber": "Serial Number",
+              "serialNumber": "SerialNo"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-prtcoverentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 146
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Open",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Closed",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "semi-dark-red",
+                      "value": null
+                    },
+                    {
+                      "color": "semi-dark-green",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 193
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "systemVersion"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 98
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CoverDescr"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 207
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:254",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:245",
+              "fake": true,
+              "field": "prtCoverDescription",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:233",
+              "field": "prtCoverStatus",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:231",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "deviceIp:$deviceIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Printer Cover Information",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "i_groupId": true,
+              "i_row_index": true,
+              "ipAddr": true,
+              "ipVersion": true,
+              "prtCoverIndex": true,
+              "sensorId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "_id": 4,
+              "_index": 5,
+              "_source": 6,
+              "_type": 7,
+              "alarmInput": 8,
+              "alarmOutput": 9,
+              "deviceClass": 10,
+              "deviceIp": 0,
+              "deviceStatus": 2,
+              "deviceType": 11,
+              "i_groupId": 12,
+              "i_row_index": 13,
+              "machineName": 1,
+              "sensorId": 14,
+              "serialNumber": 15,
+              "systemVersion": 16,
+              "ts": 3,
+              "videoChannel": 17
+            },
+            "renameByName": {
+              "alarmOutput": "",
+              "alternateDns": "AlternateDNS",
+              "defaultGateway": "GW",
+              "deviceClass": "Class",
+              "deviceIp": "DeviceIp",
+              "deviceStatus": "Status",
+              "deviceType": "Type",
+              "getIpmode": "Mode",
+              "macAddr": "MAC",
+              "machineName": "Name",
+              "preferredDns": "PreferredDNS",
+              "prtCoverDescription": "CoverDescr",
+              "prtCoverIndex": "",
+              "prtCoverStatus": "Status",
+              "serialNumber": "SerialNo",
+              "subnetMast": "Mask"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-prtinputentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unit"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 92
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Sheets",
+                    "to": "",
+                    "type": 1,
+                    "value": "8"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CurrentLevel"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 193
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "unknown",
+                    "to": "",
+                    "type": 1,
+                    "value": "-2"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Available",
+                    "to": "",
+                    "type": 1,
+                    "value": "-3"
+                  },
+                  {
+                    "from": "",
+                    "id": 3,
+                    "text": "Unknown",
+                    "to": "",
+                    "type": 1,
+                    "value": "0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Security"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "NotPresent",
+                    "to": "",
+                    "type": 1,
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Manual",
+                    "to": "",
+                    "type": 1,
+                    "value": "5"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "NonRemovable",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Available",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Unavailable",
+                    "to": "",
+                    "type": 1,
+                    "value": "19"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 12,
+        "y": 4
+      },
+      "id": 4,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Camera Channel No"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:367",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:375",
+              "fake": true,
+              "field": "prtInputCapacityUnit",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:382",
+              "fake": true,
+              "field": "prtInputCurrentLevel",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:389",
+              "fake": true,
+              "field": "prtInputDescription",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:396",
+              "fake": true,
+              "field": "prtInputDimUnit",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:403",
+              "fake": true,
+              "field": "prtInputType",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:410",
+              "fake": true,
+              "field": "prtInputSecurity",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:358",
+              "fake": true,
+              "field": "prtInputSecurity",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:601",
+              "fake": true,
+              "field": "prtInputMediaName",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:608",
+              "fake": true,
+              "field": "prtInputMediaDimFeedDirChosen",
+              "id": "12",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:615",
+              "fake": true,
+              "field": "prtInputMediaDimFeedDirDeclared",
+              "id": "13",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:622",
+              "fake": true,
+              "field": "prtInputMediaDimXFeedDirChosen",
+              "id": "14",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:629",
+              "fake": true,
+              "field": "prtInputMediaDimXFeedDirDeclared",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:868",
+              "fake": true,
+              "field": "prtInputStatus",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:346",
+              "field": "prtInputModel",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:344",
+              "field": "ts",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$deviceIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Printer Input Information",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "deviceIp": false,
+              "i_groupId": true,
+              "i_row_index": true,
+              "ipAddr": true,
+              "ipVersion": true,
+              "prtInputDescription": true,
+              "prtInputDimUnit": true,
+              "prtInputIndex": true,
+              "prtInputMediaDimFeedDirChosen": true,
+              "prtInputMediaDimFeedDirDeclared": true,
+              "prtInputMediaDimXFeedDirChosen": true,
+              "prtInputMediaDimXFeedDirDeclared": true,
+              "prtInputType": false,
+              "remoteDeviceStatus": false,
+              "sensorId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "_id": 4,
+              "_index": 5,
+              "_source": 6,
+              "_type": 7,
+              "alarmInput": 8,
+              "alarmOutput": 9,
+              "deviceClass": 10,
+              "deviceIp": 0,
+              "deviceStatus": 2,
+              "deviceType": 11,
+              "i_groupId": 12,
+              "i_row_index": 13,
+              "machineName": 1,
+              "sensorId": 14,
+              "serialNumber": 15,
+              "systemVersion": 16,
+              "ts": 3,
+              "videoChannel": 17
+            },
+            "renameByName": {
+              "alarmOutput": "",
+              "alternateDns": "AlternateDNS",
+              "defaultGateway": "GW",
+              "deviceClass": "Class",
+              "deviceIp": "DeviceIp",
+              "deviceStatus": "Status",
+              "deviceType": "Type",
+              "getIpmode": "Mode",
+              "logicNo": "LogicNo",
+              "macAddr": "MAC",
+              "machineName": "Name",
+              "physicNo": "PhyNo",
+              "physicalVolumeName": "VolName",
+              "physicalVolumeStatus": "VolStatus",
+              "preferredDns": "PreferredDNS",
+              "prtInputCapacityUnit": "Unit",
+              "prtInputCurrentLevel": "CurrentLevel",
+              "prtInputMaxCapacity": "MaxCapacity",
+              "prtInputModel": "Model",
+              "prtInputSecurity": "Security",
+              "prtInputStatus": "Status",
+              "prtInputType": "Type",
+              "remoteDeviceIndex": "Camera Channel No",
+              "remoteDeviceIpAddr": "Camera IP",
+              "remoteDeviceName": "Camera Name",
+              "remoteDeviceStatus": "Status",
+              "sensorId": "",
+              "serialNumber": "SerialNo",
+              "subnetMast": "Mask"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-hrdeviceentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Console"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 92
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Enabled",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Disabled",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Reset"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 193
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "NotResetting",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "4",
+                    "id": 2,
+                    "text": "Reset",
+                    "to": "6",
+                    "type": 2
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "systemVersion"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Errors"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 68
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 104
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LastSeen"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 6
+      },
+      "id": 9,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "DeviceIp"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:28",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:36",
+              "fake": true,
+              "field": "hrDeviceDescr",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:19",
+              "fake": true,
+              "field": "i_hrDeviceType",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": null,
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:9",
+              "field": "i_hrDeviceStatus",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:7",
+              "field": "hrDeviceErrors",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:812",
+              "field": "ts",
+              "id": "6",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$deviceIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Printer Status",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "i_groupId": true,
+              "i_hrDeviceType": true,
+              "i_row_index": true,
+              "prtAuxiliarySheetBannerPage": true,
+              "prtAuxiliarySheetStartupPage": true,
+              "prtConsoleLocalization": true,
+              "prtConsoleNumberOfDisplayChars": true,
+              "prtConsoleNumberOfDisplayLines": true,
+              "prtGeneralCurrentLocalization": true,
+              "prtInputDefaultIndex": true,
+              "prtMarkerDefaultIndex": true,
+              "prtMediaPathDefaultIndex": true,
+              "prtOutputDefaultIndex": true,
+              "sensorId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "_id": 6,
+              "_index": 7,
+              "_source": 8,
+              "_type": 9,
+              "deviceIp": 0,
+              "i_groupId": 10,
+              "i_row_index": 11,
+              "prtAlertAllEvents": 4,
+              "prtAlertCriticalEvents": 13,
+              "prtAuxiliarySheetBannerPage": 15,
+              "prtAuxiliarySheetStartupPage": 16,
+              "prtConsoleDisable": 3,
+              "prtConsoleLocalization": 17,
+              "prtConsoleNumberOfDisplayChars": 18,
+              "prtConsoleNumberOfDisplayLines": 19,
+              "prtGeneralConfigChanges": 14,
+              "prtGeneralCurrentLocalization": 20,
+              "prtGeneralPrinterName": 1,
+              "prtGeneralReset": 21,
+              "prtGeneralSerialNumber": 2,
+              "prtInputDefaultIndex": 22,
+              "prtMarkerDefaultIndex": 23,
+              "prtMediaPathDefaultIndex": 24,
+              "prtOutputDefaultIndex": 25,
+              "sensorId": 12,
+              "ts": 5
+            },
+            "renameByName": {
+              "Max": "#Errors",
+              "Max hrDeviceErrors": "#Errors",
+              "Max ts": "LastSeen",
+              "alarmOutput": "",
+              "deviceClass": "Class",
+              "deviceIp": "DeviceIp",
+              "deviceStatus": "Status",
+              "deviceType": "Type",
+              "hrDeviceDescr": "Descr",
+              "hrDeviceErrors": "Errors",
+              "i_hrDeviceStatus": "DeviceStatus",
+              "i_hrDeviceType": "",
+              "machineName": "Name",
+              "prtAlertAllEvents": "#Alerts",
+              "prtAlertCriticalEvents": "#Alerts-Critical",
+              "prtConsoleDisable": "Console",
+              "prtGeneralConfigChanges": "#ConfigChanges",
+              "prtGeneralPrinterName": "Name",
+              "prtGeneralReset": "Reset",
+              "prtGeneralSerialNumber": "Serial Number",
+              "serialNumber": "SerialNo"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-hrprinterentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Console"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 92
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Enabled",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Disabled",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Reset"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 193
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "NotResetting",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "4",
+                    "id": 2,
+                    "text": "Reset",
+                    "to": "6",
+                    "type": 2
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "systemVersion"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 107
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ErrorState"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 247
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 6
+      },
+      "id": 10,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "DeviceIp"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:187",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:195",
+              "fake": true,
+              "field": "hrPrinterDetectedErrorState",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:202",
+              "fake": true,
+              "field": "hrPrinterStatus",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:7",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "deviceIp:$deviceIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Printer Error Status",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "i_groupId": true,
+              "i_hrDeviceType": true,
+              "i_row_index": true,
+              "prtAuxiliarySheetBannerPage": true,
+              "prtAuxiliarySheetStartupPage": true,
+              "prtConsoleLocalization": true,
+              "prtConsoleNumberOfDisplayChars": true,
+              "prtConsoleNumberOfDisplayLines": true,
+              "prtGeneralCurrentLocalization": true,
+              "prtInputDefaultIndex": true,
+              "prtMarkerDefaultIndex": true,
+              "prtMediaPathDefaultIndex": true,
+              "prtOutputDefaultIndex": true,
+              "sensorId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "_id": 6,
+              "_index": 7,
+              "_source": 8,
+              "_type": 9,
+              "deviceIp": 0,
+              "i_groupId": 10,
+              "i_row_index": 11,
+              "prtAlertAllEvents": 4,
+              "prtAlertCriticalEvents": 13,
+              "prtAuxiliarySheetBannerPage": 15,
+              "prtAuxiliarySheetStartupPage": 16,
+              "prtConsoleDisable": 3,
+              "prtConsoleLocalization": 17,
+              "prtConsoleNumberOfDisplayChars": 18,
+              "prtConsoleNumberOfDisplayLines": 19,
+              "prtGeneralConfigChanges": 14,
+              "prtGeneralCurrentLocalization": 20,
+              "prtGeneralPrinterName": 1,
+              "prtGeneralReset": 21,
+              "prtGeneralSerialNumber": 2,
+              "prtInputDefaultIndex": 22,
+              "prtMarkerDefaultIndex": 23,
+              "prtMediaPathDefaultIndex": 24,
+              "prtOutputDefaultIndex": 25,
+              "sensorId": 12,
+              "ts": 5
+            },
+            "renameByName": {
+              "alarmOutput": "",
+              "deviceClass": "Class",
+              "deviceIp": "DeviceIp",
+              "deviceStatus": "Status",
+              "deviceType": "Type",
+              "hrDeviceDescr": "Descr",
+              "hrDeviceErrors": "Errors",
+              "hrPrinterDetectedErrorState": "ErrorState",
+              "hrPrinterStatus": "Status",
+              "i_hrDeviceStatus": "DeviceStatus",
+              "i_hrDeviceType": "",
+              "machineName": "Name",
+              "prtAlertAllEvents": "#Alerts",
+              "prtAlertCriticalEvents": "#Alerts-Critical",
+              "prtConsoleDisable": "Console",
+              "prtGeneralConfigChanges": "#ConfigChanges",
+              "prtGeneralPrinterName": "Name",
+              "prtGeneralReset": "Reset",
+              "prtGeneralSerialNumber": "Serial Number",
+              "serialNumber": "SerialNo"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-prtalertentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ChannelStatus"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 118
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Available",
+                    "to": "",
+                    "type": 1,
+                    "value": "0"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Unavailable",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 193
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "DataAccepted",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "DataNotAccepted",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "systemVersion"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "prtChannelState"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 144
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LastSeen"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 13,
+        "x": 0,
+        "y": 10
+      },
+      "id": 3,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "prtChannelType"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:906",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:914",
+              "fake": true,
+              "field": "prtAlertCode",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:921",
+              "fake": true,
+              "field": "prtAlertDescription",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:928",
+              "fake": true,
+              "field": "prtAlertLocation",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:935",
+              "fake": true,
+              "field": "prtAlertSeverityLevel",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:127",
+              "field": "ts",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$deviceIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Printer Alerts",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "i_groupId": true,
+              "i_row_index": true,
+              "ipAddr": true,
+              "ipVersion": true,
+              "prtAlertGroupIndex": true,
+              "prtChannelCurrentJobCntlLangIndex": true,
+              "prtChannelDefaultPageDescLangIndex": true,
+              "prtChannelIndex": true,
+              "sensorId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "_id": 4,
+              "_index": 5,
+              "_source": 6,
+              "_type": 7,
+              "alarmInput": 8,
+              "alarmOutput": 9,
+              "deviceClass": 10,
+              "deviceIp": 0,
+              "deviceStatus": 2,
+              "deviceType": 11,
+              "i_groupId": 12,
+              "i_row_index": 13,
+              "machineName": 1,
+              "sensorId": 14,
+              "serialNumber": 15,
+              "systemVersion": 16,
+              "ts": 3,
+              "videoChannel": 17
+            },
+            "renameByName": {
+              "Max": "LastSeen",
+              "alarmOutput": "",
+              "alternateDns": "AlternateDNS",
+              "defaultGateway": "GW",
+              "deviceClass": "Class",
+              "deviceIp": "DeviceIp",
+              "deviceStatus": "Status",
+              "deviceType": "Type",
+              "getIpmode": "Mode",
+              "macAddr": "MAC",
+              "machineName": "Name",
+              "preferredDns": "PreferredDNS",
+              "prtAlertCode": "AlertCode",
+              "prtAlertDescription": "Descr",
+              "prtAlertGroup": "Group",
+              "prtAlertLocation": "Location",
+              "prtAlertSeverityLevel": "Severity",
+              "prtAlertTime": "Time",
+              "prtAlertTrainingLevel": "TrainingLevel",
+              "prtChannelIndex": "",
+              "prtChannelState": "State",
+              "prtChannelStatus": "ChannelStatus",
+              "prtChannelType": "Type",
+              "serialNumber": "SerialNo",
+              "subnetMast": "Mask"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-prtgeneralentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Console"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 92
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Enabled",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Disabled",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Reset"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 193
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "NotResetting",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "4",
+                    "id": 2,
+                    "text": "Reset",
+                    "to": "6",
+                    "type": 2
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "systemVersion"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 137
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Serial Number"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 154
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Alerts"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Alerts-Critical"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 119
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#ConfigChanges"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 11,
+        "x": 13,
+        "y": 10
+      },
+      "id": 2,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "#Alerts"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "logs"
+            }
+          ],
+          "query": "deviceIp:$deviceIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Printer Information",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "i_groupId": true,
+              "i_row_index": true,
+              "prtAuxiliarySheetBannerPage": true,
+              "prtAuxiliarySheetStartupPage": true,
+              "prtConsoleLocalization": true,
+              "prtConsoleNumberOfDisplayChars": true,
+              "prtConsoleNumberOfDisplayLines": true,
+              "prtGeneralCurrentLocalization": true,
+              "prtInputDefaultIndex": true,
+              "prtMarkerDefaultIndex": true,
+              "prtMediaPathDefaultIndex": true,
+              "prtOutputDefaultIndex": true,
+              "sensorId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "_id": 6,
+              "_index": 7,
+              "_source": 8,
+              "_type": 9,
+              "deviceIp": 0,
+              "i_groupId": 10,
+              "i_row_index": 11,
+              "prtAlertAllEvents": 4,
+              "prtAlertCriticalEvents": 13,
+              "prtAuxiliarySheetBannerPage": 15,
+              "prtAuxiliarySheetStartupPage": 16,
+              "prtConsoleDisable": 3,
+              "prtConsoleLocalization": 17,
+              "prtConsoleNumberOfDisplayChars": 18,
+              "prtConsoleNumberOfDisplayLines": 19,
+              "prtGeneralConfigChanges": 14,
+              "prtGeneralCurrentLocalization": 20,
+              "prtGeneralPrinterName": 1,
+              "prtGeneralReset": 21,
+              "prtGeneralSerialNumber": 2,
+              "prtInputDefaultIndex": 22,
+              "prtMarkerDefaultIndex": 23,
+              "prtMediaPathDefaultIndex": 24,
+              "prtOutputDefaultIndex": 25,
+              "sensorId": 12,
+              "ts": 5
+            },
+            "renameByName": {
+              "alarmOutput": "",
+              "deviceClass": "Class",
+              "deviceIp": "DeviceIp",
+              "deviceStatus": "Status",
+              "deviceType": "Type",
+              "machineName": "Name",
+              "prtAlertAllEvents": "#Alerts",
+              "prtAlertCriticalEvents": "#Alerts-Critical",
+              "prtConsoleDisable": "Console",
+              "prtGeneralConfigChanges": "#ConfigChanges",
+              "prtGeneralPrinterName": "Name",
+              "prtGeneralReset": "Reset",
+              "prtGeneralSerialNumber": "Serial Number",
+              "serialNumber": "SerialNo"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-prtmarkersuppliesentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Class"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 128
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "ReceptacleFilled",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Level"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 155
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "SupplyRemaining",
+                    "to": "",
+                    "type": 1,
+                    "value": "-3"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Unknown",
+                    "to": "",
+                    "type": 1,
+                    "value": "-2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MaxCapacity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Unknown",
+                    "to": "",
+                    "type": 1,
+                    "value": "-2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unit"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Impressions",
+                    "to": "",
+                    "type": 1,
+                    "value": "7"
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Wastetoner",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Descr"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 142
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Last Seen"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 11,
+        "x": 13,
+        "y": 14
+      },
+      "id": 6,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1307",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1315",
+              "fake": true,
+              "field": "prtMarkerSuppliesClass",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1322",
+              "fake": true,
+              "field": "prtMarkerSuppliesDescription",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1329",
+              "fake": true,
+              "field": "prtMarkerSuppliesLevel",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1354",
+              "fake": true,
+              "field": "prtMarkerSuppliesMaxCapacity",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1361",
+              "fake": true,
+              "field": "prtMarkerSuppliesSupplyUnit",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1298",
+              "fake": true,
+              "field": "prtMarkerSuppliesType",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1284",
+              "field": "ts",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$deviceIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Printer Supply Information",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "deviceIp": false,
+              "i_groupId": true,
+              "i_row_index": true,
+              "ipAddr": true,
+              "ipVersion": true,
+              "prtInputDimUnit": true,
+              "prtInputIndex": true,
+              "prtInputMediaDimFeedDirChosen": true,
+              "prtInputMediaDimFeedDirDeclared": true,
+              "prtInputMediaDimXFeedDirChosen": true,
+              "prtInputMediaDimXFeedDirDeclared": true,
+              "prtMarkerSuppliesColorantIndex": true,
+              "prtMarkerSuppliesIndex": true,
+              "prtMarkerSuppliesMarkerIndex": true,
+              "prtOutputBursting": true,
+              "prtOutputDecollating": true,
+              "prtOutputDimUnit": true,
+              "prtOutputIndex": true,
+              "prtOutputMaxDimFeedDir": true,
+              "prtOutputMaxDimXFeedDir": true,
+              "prtOutputMinDimFeedDir": true,
+              "prtOutputMinDimXFeedDir": true,
+              "prtOutputOffsetStacking": true,
+              "remoteDeviceStatus": false,
+              "sensorId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "_id": 2,
+              "_index": 3,
+              "_source": 4,
+              "_type": 5,
+              "deviceIp": 0,
+              "i_groupId": 6,
+              "i_row_index": 7,
+              "prtOutputBursting": 9,
+              "prtOutputCapacityUnit": 10,
+              "prtOutputDecollating": 11,
+              "prtOutputDescription": 12,
+              "prtOutputDimUnit": 13,
+              "prtOutputIndex": 14,
+              "prtOutputMaxCapacity": 15,
+              "prtOutputMaxDimFeedDir": 16,
+              "prtOutputMaxDimXFeedDir": 17,
+              "prtOutputMinDimFeedDir": 18,
+              "prtOutputMinDimXFeedDir": 20,
+              "prtOutputModel": 21,
+              "prtOutputOffsetStacking": 22,
+              "prtOutputPageCollated": 23,
+              "prtOutputPageDeliveryOrientation": 24,
+              "prtOutputRemainingCapacity": 25,
+              "prtOutputSecurity": 26,
+              "prtOutputStackingOrder": 27,
+              "prtOutputStatus": 28,
+              "prtOutputType": 19,
+              "sensorId": 8,
+              "ts": 1
+            },
+            "renameByName": {
+              "Max": "Last Seen",
+              "alarmOutput": "",
+              "alternateDns": "AlternateDNS",
+              "defaultGateway": "GW",
+              "deviceClass": "Class",
+              "deviceIp": "DeviceIp",
+              "deviceStatus": "Status",
+              "deviceType": "Type",
+              "getIpmode": "Mode",
+              "logicNo": "LogicNo",
+              "macAddr": "MAC",
+              "machineName": "Name",
+              "physicNo": "PhyNo",
+              "physicalVolumeName": "VolName",
+              "physicalVolumeStatus": "VolStatus",
+              "preferredDns": "PreferredDNS",
+              "prtInputCapacityUnit": "Unit",
+              "prtInputCurrentLevel": "CurrentLevel",
+              "prtInputMaxCapacity": "MaxCapacity",
+              "prtInputModel": "Model",
+              "prtInputSecurity": "Security",
+              "prtInputStatus": "Status",
+              "prtInputType": "Type",
+              "prtMarkerSuppliesClass": "Class",
+              "prtMarkerSuppliesColorantIndex": "",
+              "prtMarkerSuppliesDescription": "Descr",
+              "prtMarkerSuppliesIndex": "",
+              "prtMarkerSuppliesLevel": "Level",
+              "prtMarkerSuppliesMaxCapacity": "MaxCapacity",
+              "prtMarkerSuppliesSupplyUnit": "Unit",
+              "prtMarkerSuppliesType": "Type",
+              "prtOutputCapacityUnit": "Unit",
+              "prtOutputDescription": "Description",
+              "prtOutputMaxCapacity": "Capacity",
+              "prtOutputModel": "Model",
+              "prtOutputOffsetStacking": "",
+              "prtOutputPageDeliveryOrientation": "Delivery",
+              "prtOutputRemainingCapacity": "RemainingCapacity",
+              "prtOutputSecurity": "Security",
+              "prtOutputStackingOrder": "StackingOrder",
+              "prtOutputType": "Type",
+              "remoteDeviceIndex": "Camera Channel No",
+              "remoteDeviceIpAddr": "Camera IP",
+              "remoteDeviceName": "Camera Name",
+              "remoteDeviceStatus": "Status",
+              "sensorId": "",
+              "serialNumber": "SerialNo",
+              "subnetMast": "Mask"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-prtchannelentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ChannelStatus"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 118
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Available",
+                    "to": "",
+                    "type": 1,
+                    "value": "0"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "Unavailable",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 194
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "DataAccepted",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  },
+                  {
+                    "from": "",
+                    "id": 2,
+                    "text": "DataNotAccepted",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "systemVersion"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "prtChannelState"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 144
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Last Seen"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 13,
+        "x": 0,
+        "y": 16
+      },
+      "id": 8,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Type"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1423",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1431",
+              "fake": true,
+              "field": "prtChannelState",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1438",
+              "fake": true,
+              "field": "prtChannelStatus",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1445",
+              "fake": true,
+              "field": "prtChannelType",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1400",
+              "field": "ts",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$deviceIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Printer Channel Information",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "i_groupId": true,
+              "i_row_index": true,
+              "ipAddr": true,
+              "ipVersion": true,
+              "prtChannelCurrentJobCntlLangIndex": true,
+              "prtChannelDefaultPageDescLangIndex": true,
+              "prtChannelIndex": true,
+              "sensorId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "_id": 4,
+              "_index": 5,
+              "_source": 6,
+              "_type": 7,
+              "alarmInput": 8,
+              "alarmOutput": 9,
+              "deviceClass": 10,
+              "deviceIp": 0,
+              "deviceStatus": 2,
+              "deviceType": 11,
+              "i_groupId": 12,
+              "i_row_index": 13,
+              "machineName": 1,
+              "sensorId": 14,
+              "serialNumber": 15,
+              "systemVersion": 16,
+              "ts": 3,
+              "videoChannel": 17
+            },
+            "renameByName": {
+              "Max": "Last Seen",
+              "alarmOutput": "",
+              "alternateDns": "AlternateDNS",
+              "defaultGateway": "GW",
+              "deviceClass": "Class",
+              "deviceIp": "DeviceIp",
+              "deviceStatus": "Status",
+              "deviceType": "Type",
+              "getIpmode": "Mode",
+              "macAddr": "MAC",
+              "machineName": "Name",
+              "preferredDns": "PreferredDNS",
+              "prtChannelIndex": "",
+              "prtChannelState": "State",
+              "prtChannelStatus": "ChannelStatus",
+              "prtChannelType": "Type",
+              "serialNumber": "SerialNo",
+              "subnetMast": "Mask"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-prtoutputentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 152
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "RemovableBin",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "StackingOrder"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 193
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "1stToLast",
+                    "to": "",
+                    "type": 1,
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Security"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "NotPresent",
+                    "to": "",
+                    "type": 1,
+                    "value": "5"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Delivery"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Facedown",
+                    "to": "",
+                    "type": 1,
+                    "value": "4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unit"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Pages",
+                    "to": "",
+                    "type": 1,
+                    "value": "8"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RemainingCapacity"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "from": "",
+                    "id": 1,
+                    "text": "Unknown",
+                    "to": "",
+                    "type": 1,
+                    "value": "-2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 11,
+        "x": 13,
+        "y": 18
+      },
+      "id": 7,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1483",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1498",
+              "fake": true,
+              "field": "prtOutputDescription",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1505",
+              "fake": true,
+              "field": "prtOutputCapacityUnit",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1512",
+              "fake": true,
+              "field": "prtOutputType",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1519",
+              "fake": true,
+              "field": "prtOutputModel",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1526",
+              "fake": true,
+              "field": "prtOutputPageCollated",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1533",
+              "fake": true,
+              "field": "prtOutputPageDeliveryOrientation",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1474",
+              "fake": true,
+              "field": "prtOutputSecurity",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1460",
+              "field": "prtOutputMaxCapacity",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "$$hashKey": "object:1551",
+              "field": "prtOutputRemainingCapacity",
+              "id": "13",
+              "meta": {},
+              "settings": {},
+              "type": "min"
+            }
+          ],
+          "query": "deviceIp:$deviceIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Printer Output Information",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "deviceIp": false,
+              "i_groupId": true,
+              "i_row_index": true,
+              "ipAddr": true,
+              "ipVersion": true,
+              "prtInputDimUnit": true,
+              "prtInputIndex": true,
+              "prtInputMediaDimFeedDirChosen": true,
+              "prtInputMediaDimFeedDirDeclared": true,
+              "prtInputMediaDimXFeedDirChosen": true,
+              "prtInputMediaDimXFeedDirDeclared": true,
+              "prtOutputBursting": true,
+              "prtOutputDecollating": true,
+              "prtOutputDimUnit": true,
+              "prtOutputIndex": true,
+              "prtOutputMaxDimFeedDir": true,
+              "prtOutputMaxDimXFeedDir": true,
+              "prtOutputMinDimFeedDir": true,
+              "prtOutputMinDimXFeedDir": true,
+              "prtOutputOffsetStacking": true,
+              "remoteDeviceStatus": false,
+              "sensorId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "_id": 2,
+              "_index": 3,
+              "_source": 4,
+              "_type": 5,
+              "deviceIp": 0,
+              "i_groupId": 6,
+              "i_row_index": 7,
+              "prtOutputBursting": 9,
+              "prtOutputCapacityUnit": 10,
+              "prtOutputDecollating": 11,
+              "prtOutputDescription": 12,
+              "prtOutputDimUnit": 13,
+              "prtOutputIndex": 14,
+              "prtOutputMaxCapacity": 15,
+              "prtOutputMaxDimFeedDir": 16,
+              "prtOutputMaxDimXFeedDir": 17,
+              "prtOutputMinDimFeedDir": 18,
+              "prtOutputMinDimXFeedDir": 20,
+              "prtOutputModel": 21,
+              "prtOutputOffsetStacking": 22,
+              "prtOutputPageCollated": 23,
+              "prtOutputPageDeliveryOrientation": 24,
+              "prtOutputRemainingCapacity": 25,
+              "prtOutputSecurity": 26,
+              "prtOutputStackingOrder": 27,
+              "prtOutputStatus": 28,
+              "prtOutputType": 19,
+              "sensorId": 8,
+              "ts": 1
+            },
+            "renameByName": {
+              "Max": "Capacity",
+              "Min": "RemainingCapacity",
+              "alarmOutput": "",
+              "alternateDns": "AlternateDNS",
+              "defaultGateway": "GW",
+              "deviceClass": "Class",
+              "deviceIp": "DeviceIp",
+              "deviceStatus": "Status",
+              "deviceType": "Type",
+              "getIpmode": "Mode",
+              "logicNo": "LogicNo",
+              "macAddr": "MAC",
+              "machineName": "Name",
+              "physicNo": "PhyNo",
+              "physicalVolumeName": "VolName",
+              "physicalVolumeStatus": "VolStatus",
+              "preferredDns": "PreferredDNS",
+              "prtInputCapacityUnit": "Unit",
+              "prtInputCurrentLevel": "CurrentLevel",
+              "prtInputMaxCapacity": "MaxCapacity",
+              "prtInputModel": "Model",
+              "prtInputSecurity": "Security",
+              "prtInputStatus": "Status",
+              "prtInputType": "Type",
+              "prtOutputCapacityUnit": "Unit",
+              "prtOutputDescription": "Description",
+              "prtOutputMaxCapacity": "Capacity",
+              "prtOutputModel": "Model",
+              "prtOutputOffsetStacking": "",
+              "prtOutputPageCollated": "",
+              "prtOutputPageDeliveryOrientation": "Delivery",
+              "prtOutputRemainingCapacity": "RemainingCapacity",
+              "prtOutputSecurity": "Security",
+              "prtOutputStackingOrder": "StackingOrder",
+              "prtOutputType": "Type",
+              "remoteDeviceIndex": "Camera Channel No",
+              "remoteDeviceIpAddr": "Camera IP",
+              "remoteDeviceName": "Camera Name",
+              "remoteDeviceStatus": "Status",
+              "sensorId": "",
+              "serialNumber": "SerialNo",
+              "subnetMast": "Mask"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "datasource": "TD-mib-prtgeneralentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "DeviceIp",
+        "multi": true,
+        "name": "deviceIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-12h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Printer Monitor",
+  "uid": "printer_monitor",
+  "version": 23
+}

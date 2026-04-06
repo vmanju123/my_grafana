@@ -1,0 +1,870 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "apm-error-trace",
+    "url": "/d/apm-error-trace/apm-error-trace",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2023-07-07T06:13:17+02:00",
+    "updated": "2023-08-22T18:13:34+02:00",
+    "updatedBy": "admin",
+    "createdBy": "Anonymous",
+    "version": 7,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "APM Error Trace.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 2067,
+  "iteration": 1692720736547,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "APM-Error",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "context.request.url.pathname"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 235
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "content": "Client IP: {{ \"client.ip.keyword\" }}<br>\nURL: {{ \"context.request.url.full.keyword\" }}<br>\nResponse Status: {{\"context.response.status_code\"}}<br>\nCulprit: {{\"culprit.keyword\"}}<br>\nClientType: {{\"context.request.headers.x-client-type.keyword\"}}<br>\nRequested With: {{\"context.request.headers.x-requested-with.keyword\"}}<br>\nModule: {{\"exception.module.keyword\"}}<br>\nException Status Code: {{\"exception.attributes.statusCode\"}}<br>\nException Message: {{\"exception.message.keyword\"}}<br>\nEvent Time: {{ts}}<br>\nTransaction: {{\"transaction_id.keyword\"}}",
+        "defaultContent": "The query didn't return any results.",
+        "everyRow": true
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:9",
+              "fake": true,
+              "field": "context.request.url.full.keyword",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:10",
+              "fake": true,
+              "field": "context.response.status_code",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:11",
+              "fake": true,
+              "field": "culprit.keyword",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:12",
+              "fake": true,
+              "field": "context.request.headers.x-client-type.keyword",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:13",
+              "fake": true,
+              "field": "exception.message.keyword",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:14",
+              "fake": true,
+              "field": "exception.attributes.statusCode",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:15",
+              "fake": true,
+              "field": "exception.module.keyword",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:16",
+              "fake": true,
+              "field": "ts",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:17",
+              "fake": true,
+              "field": "context.request.headers.x-requested-with.keyword",
+              "id": "12",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:109",
+              "fake": true,
+              "field": "transaction_id.keyword",
+              "id": "13",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:18",
+              "fake": true,
+              "field": "client.ip.keyword",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:7",
+              "field": "span.duration.us",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "id.keyword:$errorid",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Error Details",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "context.tags": true,
+              "exception.cause": true,
+              "exception.stacktrace": false,
+              "timestamp": true
+            },
+            "indexByName": {
+              "_id": 9,
+              "_index": 10,
+              "_type": 11,
+              "agent.name": 12,
+              "client.ip": 13,
+              "context.custom": 14,
+              "context.request.headers.accept": 15,
+              "context.request.headers.accept-encoding": 16,
+              "context.request.headers.accept-language": 17,
+              "context.request.headers.authorization": 18,
+              "context.request.headers.connection": 19,
+              "context.request.headers.host": 20,
+              "context.request.headers.if-none-match": 21,
+              "context.request.headers.origin": 22,
+              "context.request.headers.referer": 23,
+              "context.request.headers.sec-ch-ua": 24,
+              "context.request.headers.sec-ch-ua-mobile": 25,
+              "context.request.headers.sec-ch-ua-platform": 26,
+              "context.request.headers.sec-fetch-dest": 27,
+              "context.request.headers.sec-fetch-mode": 28,
+              "context.request.headers.sec-fetch-site": 29,
+              "context.request.headers.user-agent": 30,
+              "context.request.headers.x-amzn-trace-id": 31,
+              "context.request.headers.x-app-version": 32,
+              "context.request.headers.x-client-type": 33,
+              "context.request.headers.x-custom-app-language": 34,
+              "context.request.headers.x-forwarded-for": 35,
+              "context.request.headers.x-forwarded-port": 36,
+              "context.request.headers.x-forwarded-proto": 37,
+              "context.request.headers.x-real-ip": 38,
+              "context.request.http_version": 39,
+              "context.request.method": 40,
+              "context.request.socket.remote_address": 41,
+              "context.request.url.full": 42,
+              "context.request.url.hostname": 43,
+              "context.request.url.pathname": 2,
+              "context.request.url.port": 44,
+              "context.request.url.protocol": 45,
+              "context.request.url.raw": 46,
+              "context.response.finished": 47,
+              "context.response.headers.access-control-allow-origin": 48,
+              "context.response.headers.connection": 49,
+              "context.response.headers.content-security-policy": 50,
+              "context.response.headers.date": 51,
+              "context.response.headers.etag": 52,
+              "context.response.headers.expect-ct": 53,
+              "context.response.headers.keep-alive": 54,
+              "context.response.headers.referrer-policy": 55,
+              "context.response.headers.strict-transport-security": 56,
+              "context.response.headers.vary": 57,
+              "context.response.headers.x-content-type-options": 58,
+              "context.response.headers.x-dns-prefetch-control": 59,
+              "context.response.headers.x-download-options": 60,
+              "context.response.headers.x-frame-options": 61,
+              "context.response.headers.x-permitted-cross-domain-policies": 62,
+              "context.response.headers.x-ratelimit-limit": 63,
+              "context.response.headers.x-ratelimit-remaining": 64,
+              "context.response.headers.x-ratelimit-reset": 65,
+              "context.response.headers.x-xss-protection": 66,
+              "context.response.headers_sent": 67,
+              "context.response.status_code": 68,
+              "context.tags": 69,
+              "context.user": 70,
+              "culprit": 71,
+              "exception.attributes.extendedRequestId": 72,
+              "exception.attributes.message": 3,
+              "exception.attributes.requestId": 73,
+              "exception.attributes.retryDelay": 74,
+              "exception.attributes.retryable": 75,
+              "exception.attributes.statusCode": 76,
+              "exception.attributes.time": 77,
+              "exception.code": 6,
+              "exception.handled": 5,
+              "exception.message": 4,
+              "exception.module": 7,
+              "exception.stacktrace": 8,
+              "exception.type": 78,
+              "host.hostname": 79,
+              "host.ip": 80,
+              "host.os.platform": 81,
+              "id": 1,
+              "parent_id": 82,
+              "process.pid": 83,
+              "process.title": 84,
+              "service.name": 85,
+              "timestamp": 86,
+              "trace_id": 87,
+              "transaction.name": 88,
+              "transaction.sampled": 89,
+              "transaction.type": 90,
+              "transaction_id": 91,
+              "ts": 0
+            },
+            "renameByName": {
+              "client.ip": "clientIp",
+              "context.request.headers.accept.keyword": "fjhg",
+              "exception.attributes.message": "Error Message"
+            }
+          }
+        }
+      ],
+      "type": "marcusolsson-dynamictext-panel"
+    },
+    {
+      "datasource": "APM-Transaction",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "context.request.url.pathname"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 235
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 6,
+      "options": {
+        "content": "Client IP:{{ \"client.ip.keyword\" }}<br>\nURL: {{ \"context.request.url.pathname.keyword\" }}<br>\nResponse Status: {{\"context.response.status_code\"}}<br>\nTransaction: {{\"name.keyword\"}}<br>\nType: {{\"type.keyword\"}}<br>\nHost: {{\"host.hostname.keyword\"}}<br>\nResult: {{\"result.keyword\"}}<br>\nOutCome: {{\"outcome.keyword\"}}<br>\nEvent Time: {{ts}}<br>\nTransaction: {{\"id.keyword\"}}",
+        "defaultContent": "The query didn't return any results.",
+        "everyRow": true
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:9",
+              "fake": true,
+              "field": "context.request.url.pathname.keyword",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:10",
+              "fake": true,
+              "field": "context.response.status_code",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:11",
+              "fake": true,
+              "field": "name.keyword",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:12",
+              "fake": true,
+              "field": "type.keyword",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:13",
+              "fake": true,
+              "field": "host.hostname.keyword",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:14",
+              "fake": true,
+              "field": "result.keyword",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:646",
+              "fake": true,
+              "field": "outcome.keyword",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:659",
+              "fake": true,
+              "field": "id.keyword",
+              "id": "12",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:737",
+              "fake": true,
+              "field": "ts",
+              "id": "13",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:15",
+              "fake": true,
+              "field": "client.ip.keyword",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:7",
+              "field": "span.duration.us",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "id.keyword:$transaction_id",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Transaction Details",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "context.tags": true,
+              "exception.cause": true,
+              "exception.stacktrace": false,
+              "timestamp": true
+            },
+            "indexByName": {
+              "_id": 9,
+              "_index": 10,
+              "_type": 11,
+              "agent.name": 12,
+              "client.ip": 13,
+              "context.custom": 14,
+              "context.request.headers.accept": 15,
+              "context.request.headers.accept-encoding": 16,
+              "context.request.headers.accept-language": 17,
+              "context.request.headers.authorization": 18,
+              "context.request.headers.connection": 19,
+              "context.request.headers.host": 20,
+              "context.request.headers.if-none-match": 21,
+              "context.request.headers.origin": 22,
+              "context.request.headers.referer": 23,
+              "context.request.headers.sec-ch-ua": 24,
+              "context.request.headers.sec-ch-ua-mobile": 25,
+              "context.request.headers.sec-ch-ua-platform": 26,
+              "context.request.headers.sec-fetch-dest": 27,
+              "context.request.headers.sec-fetch-mode": 28,
+              "context.request.headers.sec-fetch-site": 29,
+              "context.request.headers.user-agent": 30,
+              "context.request.headers.x-amzn-trace-id": 31,
+              "context.request.headers.x-app-version": 32,
+              "context.request.headers.x-client-type": 33,
+              "context.request.headers.x-custom-app-language": 34,
+              "context.request.headers.x-forwarded-for": 35,
+              "context.request.headers.x-forwarded-port": 36,
+              "context.request.headers.x-forwarded-proto": 37,
+              "context.request.headers.x-real-ip": 38,
+              "context.request.http_version": 39,
+              "context.request.method": 40,
+              "context.request.socket.remote_address": 41,
+              "context.request.url.full": 42,
+              "context.request.url.hostname": 43,
+              "context.request.url.pathname": 2,
+              "context.request.url.port": 44,
+              "context.request.url.protocol": 45,
+              "context.request.url.raw": 46,
+              "context.response.finished": 47,
+              "context.response.headers.access-control-allow-origin": 48,
+              "context.response.headers.connection": 49,
+              "context.response.headers.content-security-policy": 50,
+              "context.response.headers.date": 51,
+              "context.response.headers.etag": 52,
+              "context.response.headers.expect-ct": 53,
+              "context.response.headers.keep-alive": 54,
+              "context.response.headers.referrer-policy": 55,
+              "context.response.headers.strict-transport-security": 56,
+              "context.response.headers.vary": 57,
+              "context.response.headers.x-content-type-options": 58,
+              "context.response.headers.x-dns-prefetch-control": 59,
+              "context.response.headers.x-download-options": 60,
+              "context.response.headers.x-frame-options": 61,
+              "context.response.headers.x-permitted-cross-domain-policies": 62,
+              "context.response.headers.x-ratelimit-limit": 63,
+              "context.response.headers.x-ratelimit-remaining": 64,
+              "context.response.headers.x-ratelimit-reset": 65,
+              "context.response.headers.x-xss-protection": 66,
+              "context.response.headers_sent": 67,
+              "context.response.status_code": 68,
+              "context.tags": 69,
+              "context.user": 70,
+              "culprit": 71,
+              "exception.attributes.extendedRequestId": 72,
+              "exception.attributes.message": 3,
+              "exception.attributes.requestId": 73,
+              "exception.attributes.retryDelay": 74,
+              "exception.attributes.retryable": 75,
+              "exception.attributes.statusCode": 76,
+              "exception.attributes.time": 77,
+              "exception.code": 6,
+              "exception.handled": 5,
+              "exception.message": 4,
+              "exception.module": 7,
+              "exception.stacktrace": 8,
+              "exception.type": 78,
+              "host.hostname": 79,
+              "host.ip": 80,
+              "host.os.platform": 81,
+              "id": 1,
+              "parent_id": 82,
+              "process.pid": 83,
+              "process.title": 84,
+              "service.name": 85,
+              "timestamp": 86,
+              "trace_id": 87,
+              "transaction.name": 88,
+              "transaction.sampled": 89,
+              "transaction.type": 90,
+              "transaction_id": 91,
+              "ts": 0
+            },
+            "renameByName": {
+              "client.ip": "clientIp",
+              "context.request.headers.accept.keyword": "fjhg",
+              "exception.attributes.message": "Error Message"
+            }
+          }
+        }
+      ],
+      "type": "marcusolsson-dynamictext-panel"
+    },
+    {
+      "datasource": "APM-Error",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "displayMode": "json-view",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 30,
+        "w": 24,
+        "x": 0,
+        "y": 9
+      },
+      "id": 5,
+      "options": {
+        "SVGBaseFix": true,
+        "add100Percentage": true,
+        "centerAlignContent": true,
+        "codeData": "{\n  \"text\": \"Random text\"\n}",
+        "css": "* {\n  font-family: Open Sans;\n}\n\n.box {\n  border: solid #555 2px;\n  border-radius: 10px;\n  padding: 10px 20px;\n}\n\nul {\n  margin-top: 0;\n  margin-bottom: 0;\n  list-style-type: none;\n}\n\n.switch {\n  position: absolute;\n  display: inline-block;\n  width: 30px;\n  height: 17px;\n  top: 20px;\n  right: 30px;\n}\n\n.switch input { \n  opacity: 0;\n  width: 0;\n  height: 0;\n}\n\n.slider {\n  position: absolute;\n  cursor: pointer;\n  top: 0;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  background-color: rgb(82, 82, 82);\n  -webkit-transition: .4s;\n  transition: .4s;\n  border-radius: 17px;\n}\n\n.slider:before {\n  position: absolute;\n  content: \"\";\n  height: 13px;\n  width: 13px;\n  left: 2px;\n  bottom: 2px;\n  background-color: rgb(21, 21, 21);\n  -webkit-transition: .4s;\n  transition: .4s;\n   border-radius: 50%;\n}\n\ninput:checked + .slider {\n  background-color: #2196F3;\n}\n\ninput:focus + .slider {\n  box-shadow: 0 0 1px #2196F3;\n}\n\ninput:checked + .slider:before {\n  -webkit-transform: translateX(13px);\n  -ms-transform: translateX(13px);\n  transform: translateX(13px);\n}\n",
+        "dynamicData": true,
+        "html": "<div style=\"text-align: left;\">\r\n\t<label class=\"switch\" id=\"switch\">\r\n\t\t<input type=\"checkbox\" id=\"toggleStack\">\r\n\t\t<span class=\"slider round\"></span>\r\n\t</label>\r\n\t<div class=\"box\" id=\"htmlgraphics-value\"></div>\r\n</div>",
+        "importedPanelOptions": "{\n    \"add100Percentage\": true,\n    \"centerAlignContent\": true,\n    \"overflow\": \"visible\",\n    \"SVGBaseFix\": true,\n    \"codeData\": \"{\\n  \\\"text\\\": \\\"Random text\\\"\\n}\",\n    \"css\": \"* {\\n  font-family: Open Sans;\\n}\\n\\n.box {\\n  border: solid #555 2px;\\n  border-radius: 10px;\\n  padding: 10px 20px;\\n}\\n\",\n    \"html\": \"<div style=\\\"text-align: left;\\\">\\r\\n  <div class=\\\"box\\\" id=\\\"htmlgraphics-value\\\"></div>\\r\\n</div>\\r\\n\",\n    \"renderOnMount\": true,\n    \"onRender\": \"// Sets the value from the first series on every refresh\\nconst htmlgraphicsValue = htmlNode.getElementById('htmlgraphics-value');\\n\\nif (htmlgraphicsValue) {\\n // htmlgraphicsValue.textContent = data.series[0].fields[0].values.get(0);\\n  htmlgraphicsValue.outerHTML = data.series[0].fields[0].values.get(0);\\n  // htmlgraphicsValue.\\n}\\n\",\n    \"dynamicData\": true,\n    \"panelupdateOnMount\": true,\n    \"onInit\": \"// Sets the text from customProperties\\nconst htmlgraphicsText = htmlNode.getElementById('htmlgraphics-text');\\n\\nif (htmlgraphicsText) {\\n  htmlgraphicsText.textContent = customProperties.text;\\n\\n  // Change the text color based on the theme\\n  if (theme.isDark) {\\n    htmlgraphicsText.style.color = 'green';\\n  } else {\\n    htmlgraphicsText.style.color = 'red';\\n  }\\n}\\n\"\n}",
+        "onInit": "// Sets the text from customProperties\nconst htmlgraphicsText = htmlNode.getElementById('htmlgraphics-text');\n\nif (htmlgraphicsText) {\n  htmlgraphicsText.textContent = customProperties.text;\n\n  // Change the text color based on the theme\n  if (theme.isDark) {\n    htmlgraphicsText.style.color = 'green';\n  } else {\n    htmlgraphicsText.style.color = 'red';\n  }\n}\n",
+        "onRender": "// Sets the value from the first series on every refresh\nconst htmlgraphicsValue = htmlNode.getElementById('htmlgraphics-value');\n\nif (htmlgraphicsValue) {\n  var values = \"\";\n  data.series[0].fields[0].values.get(0).forEach(x => {\n    values += x;\n  });\n  // htmlgraphicsValue.textContent = data.series[0].fields[0].values.get(0);\n  htmlgraphicsValue.innerHTML = values;\n  // htmlgraphicsValue.\n}\n\nconst switchT = htmlNode.getElementById('switch');\nvar open = false;\nif (switchT) {\n  var element = htmlNode.getElementById('toggleStack');\n  element.checked = open;\n  element.onclick = function () {\n    open = !open;\n    // Fetch all the details element.\n    const details = htmlNode.querySelectorAll(\"details\");\n    if (details) {\n      details.forEach((detail) => {\n        detail.open = open;\n     });\n    }\n  };\n}\n",
+        "overflow": "scroll",
+        "panelupdateOnMount": true,
+        "renderOnMount": true
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [],
+          "metrics": [
+            {
+              "$$hashKey": "object:7",
+              "field": "span.duration.us",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "size": 1
+              },
+              "type": "raw_data"
+            }
+          ],
+          "query": "id.keyword:$errorid",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Stack Trace",
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "pattern": "exception.stacktrace"
+            }
+          }
+        }
+      ],
+      "type": "gapit-htmlgraphics-panel"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "df35f2a1d2efae79efbbd30cf02c664a",
+          "value": "df35f2a1d2efae79efbbd30cf02c664a"
+        },
+        "datasource": "APM-Error",
+        "definition": "{\"find\": \"terms\", \"field\": \"id.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Error ID",
+        "multi": false,
+        "name": "errorid",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"id.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "ae4c67fce683d667",
+          "value": "ae4c67fce683d667"
+        },
+        "datasource": "APM-Error",
+        "definition": "{\"find\": \"terms\", \"field\": \"transaction_id.keyword\", \"query\": \"id.keyword:$errorid\"}",
+        "hide": 2,
+        "includeAll": false,
+        "label": "Transaction ID",
+        "multi": false,
+        "name": "transaction_id",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"transaction_id.keyword\", \"query\": \"id.keyword:$errorid\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "APM Error Trace",
+  "uid": "apm-error-trace",
+  "version": 7
+}

@@ -1,0 +1,3145 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 949,
+  "iteration": 1740734142364,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "TD-discovery",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "osDescr"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 493
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 5,
+        "x": 0,
+        "y": 0
+      },
+      "id": 54,
+      "options": {
+        "content": "Device IP: {{ \"deviceIp\" }}<br>\nSystemName: {{\"i_sysName\"}}<br>\nAliasName: {{ \"i_aliasName\" }}<br>\nGroup: {{\"i_groupId\"}}<br>\nOSName: {{\"i_osName\"}}<br>\nOSDescr: {{\"osDescr\"}}<br>\nUpSince: {{\"d_up_since\"}}<br>\nOpenTCPPorts: {{\"i_tcp_ports\"}}<br>\nOpenUDPPorts: {{\"i_udp_ports\"}}<br>",
+        "defaultContent": "The query didn't return any results.",
+        "everyRow": true
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": 0,
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "logs"
+            }
+          ],
+          "query": "deviceIp:$hostIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Device Details",
+      "type": "marcusolsson-dynamictext-panel"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-sys_load",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average i_cpuLoad"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "CPU Load"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Average i_load"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Total Load"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 5,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 51,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "i_cpuLoad",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "field": "i_load",
+              "id": "3",
+              "inlineScript": "_value/100",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value/100"
+                }
+              },
+              "type": "avg"
+            }
+          ],
+          "query": "deviceIp:$hostIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Device Load ",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "percent",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-hrstorageentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "StorageSize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "StorageUsed"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 7,
+        "w": 7,
+        "x": 11,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "id": 55,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "Mem Util",
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "ts",
+              "id": "25",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "hrStorageUsed",
+              "hide": true,
+              "id": "23",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "field": "hrStorageSize",
+              "hide": true,
+              "id": "24",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "field": "hrStorageAllocationUnits",
+              "hide": true,
+              "id": "26",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "field": "select field",
+              "id": "27",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var1",
+                  "pipelineAgg": "23"
+                },
+                {
+                  "name": "var2",
+                  "pipelineAgg": "24"
+                }
+              ],
+              "settings": {
+                "script": "params.var1*100/params.var2"
+              },
+              "type": "bucket_script"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_hrStorageType:hrStorageRam",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Memory Usage",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max hrStorageAllocationUnits": true,
+              "Max hrStorageSize": true,
+              "Max hrStorageUsed": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "ifIndex": true,
+              "ts": true
+            },
+            "indexByName": {
+              "(params.var1 * params.var2)": 6,
+              "(params.var3 * params.var4)": 5,
+              "Max hrStorageAllocationUnits": 4,
+              "Max hrStorageSize": 1,
+              "Max hrStorageUsed": 2,
+              "i_hrStorageDescr": 0,
+              "i_hrStorageType": 3
+            },
+            "renameByName": {
+              "(params.var1 * params.var2)": "StorageUsed",
+              "(params.var3 * params.var4)": "StorageSize",
+              "Average hrSWRunPerfCPU": "AvgCPU",
+              "Average hrSWRunPerfMem": "AvgMem",
+              "Max": "MTU",
+              "Max hrSWRunPerfCPU": "AvgCPU",
+              "Max hrSWRunPerfMem": "AvgMem",
+              "Max hrStorageSize": "StorageSize",
+              "Max hrStorageUsed": "StorageUsed",
+              "Sum hrSWRunPerfCPU": "CPU-Usage",
+              "Sum hrSWRunPerfMem": "Mem-Usage",
+              "Sum ifInDiscards": "InDiscards",
+              "Sum ifInErrors": "InErrors",
+              "Sum ifInNUcastPkts": "InNUCastPkts",
+              "Sum ifInOctets": "InOctets",
+              "Sum ifInUcastPkts": "InUCastPkts",
+              "Sum ifOutDiscards": "OutDiscards",
+              "Sum ifOutErrors": "OutErrors",
+              "Sum ifOutNUcastPkts": "OutNUCastPkts",
+              "Sum ifOutOctets": "OutOctets",
+              "Sum ifOutUcastPkts": "OutUCastPkts",
+              "_type": "",
+              "deviceIp": "Device IP",
+              "hrFSAccess": "FsAccess",
+              "hrFSLastFullBackupDate": "FsLastFullBackup",
+              "hrFSLastPartialBackupDate": "FsLastPartialBackup",
+              "hrFSRemoteMountPoint": "FsRemoteMountPoint",
+              "hrSWRunName": "SwProcess",
+              "hrSWRunParameters": "ProcessParams",
+              "hrSWRunPath": "ProcessPath",
+              "hrSWRunStatus": "RunStatus",
+              "hrSWRunType": "RunType",
+              "i_hrFSBootable": "FsBootable",
+              "i_hrFSMountPoint": "FsMountPoint",
+              "i_hrFSType": "FsType",
+              "i_hrStorageDescr": "StoragePath",
+              "i_hrStorageType": "StorageType",
+              "ifAdminStatus": "AdminStatus",
+              "ifDescr": "Interface",
+              "ifInDiscards": "InDiscards",
+              "ifInErrors": "InErrors",
+              "ifInNUcastPkts": "InNUCastPkts",
+              "ifInOctets": "InOctets",
+              "ifInUcastPkts": "InUCastPkts",
+              "ifInUnknownProtos": "InUnknownProto",
+              "ifIndex": "",
+              "ifLastChange": "LastChange",
+              "ifMtu": "MTU",
+              "ifOperStatus": "OpStatus",
+              "ifOutDiscards": "OutDiscards",
+              "ifOutErrors": "OutErrors",
+              "ifOutNUcastPkts": "OutNUCastPkts",
+              "ifOutOctets": "OutOctets",
+              "ifOutQLen": "OutQlen",
+              "ifOutUcastPkts": "OutUCastPkts",
+              "ifPhysAddress": "MACAddr",
+              "ifSpeed": "Speed",
+              "ifType": "ifType",
+              "sensorId": "Sensor"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "format": "percent",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-mib-hrstorageentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "StorageSize"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 99
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "StorageUsed"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 109
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "StoragePath"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 127
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "StorageType"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 141
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "id": 45,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "fake": true,
+              "field": "i_hrStorageType",
+              "id": "25",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "i_hrStorageDescr",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "hrStorageUsed",
+              "id": "23",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "field": "hrStorageSize",
+              "id": "24",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "field": "hrStorageAllocationUnits",
+              "id": "26",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            },
+            {
+              "field": "select field",
+              "id": "27",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var1",
+                  "pipelineAgg": "23"
+                },
+                {
+                  "name": "var2",
+                  "pipelineAgg": "26"
+                }
+              ],
+              "settings": {
+                "script": "(params.var1 * params.var2)"
+              },
+              "type": "bucket_script"
+            },
+            {
+              "field": "select field",
+              "id": "28",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var3",
+                  "pipelineAgg": "24"
+                },
+                {
+                  "name": "var4",
+                  "pipelineAgg": "26"
+                }
+              ],
+              "settings": {
+                "script": "(params.var3 * params.var4)"
+              },
+              "type": "bucket_script"
+            }
+          ],
+          "query": "deviceIp:$hostIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Storage Usage",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max hrStorageAllocationUnits": true,
+              "Max hrStorageSize": true,
+              "Max hrStorageUsed": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "ifIndex": true,
+              "ts": true
+            },
+            "indexByName": {
+              "(params.var1 * params.var2)": 6,
+              "(params.var3 * params.var4)": 5,
+              "Max hrStorageAllocationUnits": 4,
+              "Max hrStorageSize": 1,
+              "Max hrStorageUsed": 2,
+              "i_hrStorageDescr": 0,
+              "i_hrStorageType": 3
+            },
+            "renameByName": {
+              "(params.var1 * params.var2)": "StorageUsed",
+              "(params.var3 * params.var4)": "StorageSize",
+              "Average hrSWRunPerfCPU": "AvgCPU",
+              "Average hrSWRunPerfMem": "AvgMem",
+              "Max": "MTU",
+              "Max hrSWRunPerfCPU": "AvgCPU",
+              "Max hrSWRunPerfMem": "AvgMem",
+              "Max hrStorageSize": "StorageSize",
+              "Max hrStorageUsed": "StorageUsed",
+              "Sum hrSWRunPerfCPU": "CPU-Usage",
+              "Sum hrSWRunPerfMem": "Mem-Usage",
+              "Sum ifInDiscards": "InDiscards",
+              "Sum ifInErrors": "InErrors",
+              "Sum ifInNUcastPkts": "InNUCastPkts",
+              "Sum ifInOctets": "InOctets",
+              "Sum ifInUcastPkts": "InUCastPkts",
+              "Sum ifOutDiscards": "OutDiscards",
+              "Sum ifOutErrors": "OutErrors",
+              "Sum ifOutNUcastPkts": "OutNUCastPkts",
+              "Sum ifOutOctets": "OutOctets",
+              "Sum ifOutUcastPkts": "OutUCastPkts",
+              "_type": "",
+              "deviceIp": "Device IP",
+              "hrFSAccess": "FsAccess",
+              "hrFSLastFullBackupDate": "FsLastFullBackup",
+              "hrFSLastPartialBackupDate": "FsLastPartialBackup",
+              "hrFSRemoteMountPoint": "FsRemoteMountPoint",
+              "hrSWRunName": "SwProcess",
+              "hrSWRunParameters": "ProcessParams",
+              "hrSWRunPath": "ProcessPath",
+              "hrSWRunStatus": "RunStatus",
+              "hrSWRunType": "RunType",
+              "i_hrFSBootable": "FsBootable",
+              "i_hrFSMountPoint": "FsMountPoint",
+              "i_hrFSType": "FsType",
+              "i_hrStorageDescr": "StoragePath",
+              "i_hrStorageType": "StorageType",
+              "ifAdminStatus": "AdminStatus",
+              "ifDescr": "Interface",
+              "ifInDiscards": "InDiscards",
+              "ifInErrors": "InErrors",
+              "ifInNUcastPkts": "InNUCastPkts",
+              "ifInOctets": "InOctets",
+              "ifInUcastPkts": "InUCastPkts",
+              "ifInUnknownProtos": "InUnknownProto",
+              "ifIndex": "",
+              "ifLastChange": "LastChange",
+              "ifMtu": "MTU",
+              "ifOperStatus": "OpStatus",
+              "ifOutDiscards": "OutDiscards",
+              "ifOutErrors": "OutErrors",
+              "ifOutNUcastPkts": "OutNUCastPkts",
+              "ifOutOctets": "OutOctets",
+              "ifOutQLen": "OutQlen",
+              "ifOutUcastPkts": "OutUCastPkts",
+              "ifPhysAddress": "MACAddr",
+              "ifSpeed": "Speed",
+              "ifType": "ifType",
+              "sensorId": "Sensor"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-ltmpoolmemberentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AddressDisabled"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.9999
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AddressDown"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ServerDisabled"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SessionsDisabled"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 7
+      },
+      "id": 63,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1004",
+              "fake": true,
+              "id": "3",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "$$hashKey": "object:1166",
+                    "label": "Up",
+                    "query": "i_ltmPoolMemberMonitorStatus:4"
+                  },
+                  {
+                    "$$hashKey": "object:1167",
+                    "label": "Down",
+                    "query": "i_ltmPoolMemberMonitorStatus:19"
+                  },
+                  {
+                    "$$hashKey": "object:1168",
+                    "label": "ForcedDown",
+                    "query": "i_ltmPoolMemberMonitorStatus:20"
+                  },
+                  {
+                    "$$hashKey": "object:1169",
+                    "label": "ForcedUp",
+                    "query": "i_ltmPoolMemberMonitorStatus:3"
+                  },
+                  {
+                    "$$hashKey": "object:1170",
+                    "label": "Unchecked",
+                    "query": "i_ltmPoolMemberMonitorStatus:0"
+                  },
+                  {
+                    "$$hashKey": "object:1171",
+                    "label": "AddressDown",
+                    "query": "i_ltmPoolMemberMonitorStatus:18"
+                  },
+                  {
+                    "$$hashKey": "object:1172",
+                    "label": "Misc",
+                    "query": "i_ltmPoolMemberMonitorStatus:[1 TO 2] OR i_ltmPoolMemberMonitorStatus:[21 TO 24]"
+                  },
+                  {
+                    "$$hashKey": "object:1173",
+                    "label": "Total",
+                    "query": "*"
+                  },
+                  {
+                    "$$hashKey": "object:1174",
+                    "label": "AddressDisabled",
+                    "query": "i_ltmPoolMemberSessionStatus:2"
+                  },
+                  {
+                    "$$hashKey": "object:1175",
+                    "label": "ServerDisabled",
+                    "query": "i_ltmPoolMemberSessionStatus:3"
+                  },
+                  {
+                    "$$hashKey": "object:1176",
+                    "label": "SessionsDisabled",
+                    "query": "i_ltmPoolMemberSessionStatus:4"
+                  },
+                  {
+                    "$$hashKey": "object:1177",
+                    "label": "SessionsForcedDisabled",
+                    "query": "i_ltmPoolMemberSessionStatus:5"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:1005",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1002",
+              "field": "i_ltmPoolMemberAddr",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ltmPoolMemberMonitorStatus:$poolStatus",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "20m",
+      "timeShift": null,
+      "title": "LtmPoolMemberStatus",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "deviceIp": true,
+              "i_groupId": true,
+              "ts": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-ltmpoolstatentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolMemberPort"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_ltmPoolMemberMonitorState"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 237
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolStatServerBytesIn"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 221
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolStatServerBytesOut"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolStatServerCurConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 232
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolStatServerMaxConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 211
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 7
+      },
+      "hiddenSeries": false,
+      "id": 58,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "In-{{i_ltmPoolStatName}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:77",
+              "fake": true,
+              "field": "i_ltmPoolStatName",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:78",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:75",
+              "field": "ltmPoolStatServerBytesIn",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ltmPoolStatName:$poolName",
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "Out-{{i_ltmPoolStatName}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:83",
+              "fake": true,
+              "field": "i_ltmPoolStatName",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "3",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:84",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:81",
+              "field": "ltmPoolStatServerBytesOut",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ltmPoolStatName:$poolName",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "LtmPoolStats",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "deviceIp": true,
+              "i_groupId": true,
+              "ts": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:160",
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:161",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-ltmpoolstatentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolMemberPort"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_ltmPoolMemberMonitorState"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 237
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolStatServerBytesIn"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 221
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolStatServerBytesOut"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 182
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolStatServerCurConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 232
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolStatServerMaxConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 211
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 7
+      },
+      "hiddenSeries": false,
+      "id": 59,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:323",
+              "fake": true,
+              "field": "i_ltmPoolStatName",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:324",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:321",
+              "field": "ltmPoolStatServerCurConns",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ltmPoolStatName:$poolName",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "LtmPoolStats-Connections",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "deviceIp": true,
+              "i_groupId": true,
+              "ts": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:380",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:381",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-mib-ltmpoolmemberentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolMemberPort"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_ltmPoolMemberMonitorState"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 237
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_ltmPoolMemberAddrType"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": null
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_ltmPoolMemberPoolName"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 363
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_ltmPoolMemberAddr"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 204
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Addr"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Availability"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 98
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 15
+      },
+      "id": 57,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Reason"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1208",
+              "fake": true,
+              "field": "i_ltmPoolMemberAddr",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1209",
+              "fake": true,
+              "field": "i_ltmPoolMemberAddrType",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1210",
+              "fake": true,
+              "field": "i_ltmPoolMemberAvailabilityState",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1211",
+              "fake": true,
+              "field": "i_ltmPoolMemberEnabledState",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1212",
+              "fake": true,
+              "field": "i_ltmPoolMemberPoolName",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1213",
+              "fake": true,
+              "field": "i_ltmPoolMemberSessionStatus",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1214",
+              "fake": true,
+              "field": "i_ltmPoolMemberMonitorStatus",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1215",
+              "fake": true,
+              "field": "ltmPoolMemberStatusReason",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1216",
+              "fake": true,
+              "field": "ltmPoolMemberRatio",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1206",
+              "field": "ts",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "max"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND i_ltmPoolMemberMonitorStatus:$poolStatus",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "20m",
+      "timeShift": null,
+      "title": "LtmPoolMemberEntry",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Max": true,
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "deviceIp": true,
+              "i_groupId": true,
+              "ts": true
+            },
+            "indexByName": {
+              "Max": 9,
+              "i_ltmPoolMemberAddr": 1,
+              "i_ltmPoolMemberAddrType": 2,
+              "i_ltmPoolMemberAvailabilityState": 3,
+              "i_ltmPoolMemberEnabledState": 4,
+              "i_ltmPoolMemberMonitorStatus": 6,
+              "i_ltmPoolMemberPoolName": 0,
+              "i_ltmPoolMemberSessionStatus": 5,
+              "ltmPoolMemberRatio": 8,
+              "ltmPoolMemberStatusReason": 7
+            },
+            "renameByName": {
+              "i_ltmPoolMemberAddr": "Addr",
+              "i_ltmPoolMemberAddrType": "Type",
+              "i_ltmPoolMemberAvailabilityState": "Availability",
+              "i_ltmPoolMemberEnabledState": "Enabled",
+              "i_ltmPoolMemberMonitorStatus": "Status",
+              "i_ltmPoolMemberPoolName": "Name",
+              "i_ltmPoolMemberSessionStatus": "SessionStatus",
+              "ltmPoolMemberRatio": "MemberRatio",
+              "ltmPoolMemberStatusReason": "Reason"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-ltmvirtualservstatentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolMemberPort"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_ltmPoolMemberMonitorState"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 237
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatCycleCount"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 231
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatCsMaxConnDur"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 65
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatClientEvictedConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 39
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatClientMaxConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 32
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_row_index"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 24
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatClientCurConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatClientBytesIn"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 221
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatClientBytesOut"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 241
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 15
+      },
+      "hiddenSeries": false,
+      "id": 61,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "In-{{i_ltmVirtualServStatName}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:412",
+              "fake": true,
+              "field": "i_ltmVirtualServStatName",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:413",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:410",
+              "field": "ltmVirtualServStatClientBytesIn",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND  i_ltmVirtualServStatName:$serverName",
+          "refId": "A",
+          "timeField": "ts"
+        },
+        {
+          "alias": "Out-{{i_ltmVirtualServStatName}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:418",
+              "fake": true,
+              "field": "i_ltmVirtualServStatName",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:419",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:416",
+              "field": "ltmVirtualServStatClientBytesOut",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND  i_ltmVirtualServStatName:$serverName",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "VirtualServerStats",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "deviceIp": true,
+              "i_groupId": true,
+              "ts": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:495",
+          "format": "bytes",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:496",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-ltmvirtualservstatentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmPoolMemberPort"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_ltmPoolMemberMonitorState"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 237
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatCycleCount"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 231
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatCsMaxConnDur"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 65
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatClientEvictedConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 39
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatClientMaxConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 32
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_row_index"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 24
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatClientCurConns"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatClientBytesIn"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 221
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ltmVirtualServStatClientBytesOut"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 241
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 15
+      },
+      "hiddenSeries": false,
+      "id": 62,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "In-{{i_ltmVirtualServStatName}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:523",
+              "fake": true,
+              "field": "i_ltmVirtualServStatName",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:524",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:521",
+              "field": "ltmVirtualServStatClientCurConns",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "deviceIp:$hostIp AND  i_ltmVirtualServStatName:$serverName",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "VirtualServerStats-Connections",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "deviceIp": true,
+              "i_groupId": true,
+              "ts": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:580",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:581",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-sysglobaldnsstat",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 23
+      },
+      "hiddenSeries": false,
+      "id": 64,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1248",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1246",
+              "field": "sysDnsStatAReqs",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1264",
+              "field": "sysDnsStatAaaaReqs",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1281",
+              "field": "sysDnsStatAnyReqs",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1292",
+              "field": "sysDnsStatCnameReqs",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1299",
+              "field": "sysDnsStatDns64Reqs",
+              "id": "6",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "deviceIp:$hostIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Global DNS Stats",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Sum sysDnsStatAReqs": "AReqs",
+              "Sum sysDnsStatAaaaReqs": "AAAReqs",
+              "Sum sysDnsStatAnyReqs": "AnyReqs",
+              "Sum sysDnsStatCnameReqs": "CNameReqs",
+              "Sum sysDnsStatDns64Reqs": "Dns64Reqs"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:1379",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:1380",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-mib-sysglobaldnsstat",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 23
+      },
+      "hiddenSeries": false,
+      "id": 65,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:1248",
+              "field": "ts",
+              "id": "2",
+              "settings": {
+                "interval": "auto",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:1246",
+              "field": "sysDnsStatRcodeServfail",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1264",
+              "field": "sysDnsStatDns64Failures",
+              "id": "3",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1281",
+              "field": "sysDnsStatDrops",
+              "id": "4",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1292",
+              "field": "sysDnsStatFastDnsDrops",
+              "id": "5",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1299",
+              "field": "sysDnsStatMalformed",
+              "id": "6",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1585",
+              "field": "sysDnsStatMalicious",
+              "id": "7",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1592",
+              "field": "sysDnsStatRcodeNxdomain",
+              "id": "8",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1599",
+              "field": "sysDnsStatRcodeRefused",
+              "id": "9",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1606",
+              "field": "sysDnsStatFastDnsRespNx",
+              "id": "10",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:1629",
+              "field": "sysDnsStatFastDnsRespRf",
+              "id": "11",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "deviceIp:$hostIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "Global DNS Errors",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Sum sysDnsStatRcodeNxdomain": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Sum sysDnsStatAReqs": "AReqs",
+              "Sum sysDnsStatAaaaReqs": "AAAReqs",
+              "Sum sysDnsStatAnyReqs": "AnyReqs",
+              "Sum sysDnsStatCnameReqs": "CNameReqs",
+              "Sum sysDnsStatDns64Failures": "Dns64Fail",
+              "Sum sysDnsStatDns64Reqs": "Dns64Reqs",
+              "Sum sysDnsStatDrops": "StatDrops",
+              "Sum sysDnsStatFastDnsDrops": "FastStatDrops",
+              "Sum sysDnsStatFastDnsRespNx": "FastNxDomain",
+              "Sum sysDnsStatFastDnsRespRf": "FastRefused",
+              "Sum sysDnsStatMalformed": "Malformed",
+              "Sum sysDnsStatMalicious": "Malicious",
+              "Sum sysDnsStatRcodeNxdomain": "NxDomain",
+              "Sum sysDnsStatRcodeRefused": "Refused",
+              "Sum sysDnsStatRcodeServfail": "SrvFail"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:1379",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        },
+        {
+          "$$hashKey": "object:1380",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "10.10.45.51",
+          "value": "10.10.45.51"
+        },
+        "datasource": "TD-mib-ltmpoolstatentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Device IP",
+        "multi": false,
+        "name": "hostIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-mib-ltmpoolstatentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_ltmPoolStatName\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "PoolName",
+        "multi": false,
+        "name": "poolName",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_ltmPoolStatName\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-mib-ltmvirtualservstatentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_ltmVirtualServStatName\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "ServerName",
+        "multi": false,
+        "name": "serverName",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_ltmVirtualServStatName\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-mib-ltmpoolmemberentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_ltmPoolMemberMonitorStatus\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "PoolStatus",
+        "multi": false,
+        "name": "poolStatus",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_ltmPoolMemberMonitorStatus\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": ["5m", "15m", "30m", "1h", "2h"]
+  },
+  "timezone": "",
+  "title": "F5-Tenant-Dashboard",
+  "uid": "f5-tenant-dashboard",
+  "version": 22
+}

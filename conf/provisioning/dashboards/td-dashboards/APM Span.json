@@ -1,0 +1,1533 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "apm-span",
+    "url": "/d/apm-span/apm-span",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2023-08-24T08:00:12+02:00",
+    "updated": "2023-09-22T07:39:09+02:00",
+    "updatedBy": "admin",
+    "createdBy": "Anonymous",
+    "version": 4,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "APM Span.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 2323,
+  "iteration": 1695361004041,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "APM-Span",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "id.keyword"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "",
+                    "url": "dfgdsfgfd"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 14,
+        "x": 0,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "endField": "Bucket Script",
+        "experiments": {
+          "enabled": true,
+          "lockToExtents": true,
+          "relativeXAxis": true
+        },
+        "labelFields": ["name.keyword"],
+        "sortBy": "startTime",
+        "sortOrder": "asc",
+        "startField": "Average ts",
+        "textField": "id.keyword"
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:3384",
+              "fake": true,
+              "field": "id.keyword",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "8",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:280",
+              "fake": true,
+              "field": "duration",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "8",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:838",
+              "fake": true,
+              "field": "span.type.keyword",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "8",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1427",
+              "fake": true,
+              "field": "parent_id.keyword",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "8",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1749",
+              "fake": true,
+              "field": "name.keyword",
+              "id": "12",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "8",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:3147",
+              "field": "duration",
+              "id": "1",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:310",
+              "field": "ts",
+              "id": "8",
+              "inlineScript": null,
+              "meta": {},
+              "settings": {},
+              "type": "avg"
+            },
+            {
+              "$$hashKey": "object:321",
+              "field": "select field",
+              "id": "9",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "$$hashKey": "object:332",
+                  "name": "var1",
+                  "pipelineAgg": "1"
+                },
+                {
+                  "$$hashKey": "object:337",
+                  "name": "var2",
+                  "pipelineAgg": "8"
+                }
+              ],
+              "settings": {
+                "script": "(params.var1 + (params.var2))"
+              },
+              "type": "bucket_script"
+            }
+          ],
+          "query": "transaction_id.keyword:$transactionid AND service.name.keyword:$servicename",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Call Flow",
+      "transformations": [],
+      "type": "marcusolsson-gantt-panel"
+    },
+    {
+      "datasource": "APM-Transaction",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "context.request.url.pathname"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 235
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 5,
+        "x": 14,
+        "y": 0
+      },
+      "id": 6,
+      "options": {
+        "content": "Client IP:{{ \"client.ip.keyword\" }}<br>\nURL: {{ \"context.request.url.pathname.keyword\" }}<br>\nResponse Status: {{\"context.response.status_code\"}}<br>\nTransaction: {{\"name.keyword\"}}<br>\nType: {{\"type.keyword\"}}<br>\nHost: {{\"host.hostname.keyword\"}}<br>\nResult: {{\"result.keyword\"}}<br>\nOutCome: {{\"outcome.keyword\"}}<br>\nEvent Time: {{ts}}<br>\nTransaction: {{\"id.keyword\"}}",
+        "defaultContent": "The query didn't return any results.",
+        "everyRow": true
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:9",
+              "fake": true,
+              "field": "context.request.url.pathname.keyword",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:10",
+              "fake": true,
+              "field": "context.response.status_code",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:11",
+              "fake": true,
+              "field": "name.keyword",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:12",
+              "fake": true,
+              "field": "type.keyword",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:13",
+              "fake": true,
+              "field": "host.hostname.keyword",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:14",
+              "fake": true,
+              "field": "result.keyword",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:646",
+              "fake": true,
+              "field": "outcome.keyword",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:659",
+              "fake": true,
+              "field": "id.keyword",
+              "id": "12",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:324",
+              "fake": true,
+              "field": "ts",
+              "id": "13",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:15",
+              "fake": true,
+              "field": "client.ip.keyword",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:7",
+              "field": "span.duration.us",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "id.keyword:$transactionid",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Transaction Details",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "context.tags": true,
+              "exception.cause": true,
+              "exception.stacktrace": false,
+              "timestamp": true
+            },
+            "indexByName": {
+              "_id": 9,
+              "_index": 10,
+              "_type": 11,
+              "agent.name": 12,
+              "client.ip": 13,
+              "context.custom": 14,
+              "context.request.headers.accept": 15,
+              "context.request.headers.accept-encoding": 16,
+              "context.request.headers.accept-language": 17,
+              "context.request.headers.authorization": 18,
+              "context.request.headers.connection": 19,
+              "context.request.headers.host": 20,
+              "context.request.headers.if-none-match": 21,
+              "context.request.headers.origin": 22,
+              "context.request.headers.referer": 23,
+              "context.request.headers.sec-ch-ua": 24,
+              "context.request.headers.sec-ch-ua-mobile": 25,
+              "context.request.headers.sec-ch-ua-platform": 26,
+              "context.request.headers.sec-fetch-dest": 27,
+              "context.request.headers.sec-fetch-mode": 28,
+              "context.request.headers.sec-fetch-site": 29,
+              "context.request.headers.user-agent": 30,
+              "context.request.headers.x-amzn-trace-id": 31,
+              "context.request.headers.x-app-version": 32,
+              "context.request.headers.x-client-type": 33,
+              "context.request.headers.x-custom-app-language": 34,
+              "context.request.headers.x-forwarded-for": 35,
+              "context.request.headers.x-forwarded-port": 36,
+              "context.request.headers.x-forwarded-proto": 37,
+              "context.request.headers.x-real-ip": 38,
+              "context.request.http_version": 39,
+              "context.request.method": 40,
+              "context.request.socket.remote_address": 41,
+              "context.request.url.full": 42,
+              "context.request.url.hostname": 43,
+              "context.request.url.pathname": 2,
+              "context.request.url.port": 44,
+              "context.request.url.protocol": 45,
+              "context.request.url.raw": 46,
+              "context.response.finished": 47,
+              "context.response.headers.access-control-allow-origin": 48,
+              "context.response.headers.connection": 49,
+              "context.response.headers.content-security-policy": 50,
+              "context.response.headers.date": 51,
+              "context.response.headers.etag": 52,
+              "context.response.headers.expect-ct": 53,
+              "context.response.headers.keep-alive": 54,
+              "context.response.headers.referrer-policy": 55,
+              "context.response.headers.strict-transport-security": 56,
+              "context.response.headers.vary": 57,
+              "context.response.headers.x-content-type-options": 58,
+              "context.response.headers.x-dns-prefetch-control": 59,
+              "context.response.headers.x-download-options": 60,
+              "context.response.headers.x-frame-options": 61,
+              "context.response.headers.x-permitted-cross-domain-policies": 62,
+              "context.response.headers.x-ratelimit-limit": 63,
+              "context.response.headers.x-ratelimit-remaining": 64,
+              "context.response.headers.x-ratelimit-reset": 65,
+              "context.response.headers.x-xss-protection": 66,
+              "context.response.headers_sent": 67,
+              "context.response.status_code": 68,
+              "context.tags": 69,
+              "context.user": 70,
+              "culprit": 71,
+              "exception.attributes.extendedRequestId": 72,
+              "exception.attributes.message": 3,
+              "exception.attributes.requestId": 73,
+              "exception.attributes.retryDelay": 74,
+              "exception.attributes.retryable": 75,
+              "exception.attributes.statusCode": 76,
+              "exception.attributes.time": 77,
+              "exception.code": 6,
+              "exception.handled": 5,
+              "exception.message": 4,
+              "exception.module": 7,
+              "exception.stacktrace": 8,
+              "exception.type": 78,
+              "host.hostname": 79,
+              "host.ip": 80,
+              "host.os.platform": 81,
+              "id": 1,
+              "parent_id": 82,
+              "process.pid": 83,
+              "process.title": 84,
+              "service.name": 85,
+              "timestamp": 86,
+              "trace_id": 87,
+              "transaction.name": 88,
+              "transaction.sampled": 89,
+              "transaction.type": 90,
+              "transaction_id": 91,
+              "ts": 0
+            },
+            "renameByName": {
+              "client.ip": "clientIp",
+              "context.request.headers.accept.keyword": "fjhg",
+              "exception.attributes.message": "Error Message"
+            }
+          }
+        }
+      ],
+      "type": "marcusolsson-dynamictext-panel"
+    },
+    {
+      "datasource": "APM-Error",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "culprit.keyword"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Exception"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "#Transactions"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "agent.name.keyword"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Service Process"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "transaction_id.keyword"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Transaction ID"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "exception.type.keyword"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Exception Type"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Error Detail",
+                    "url": "/d/apm-error-details/apm-error-details?orgId=1&from=${__from}&to=${__to}&var-transaction_type=${__value.raw}&var-transactionid=$transactionid"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "transaction.type.keyword"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Transaction Type"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Error Detail",
+                    "url": "/d/apm-error-details/apm-error-details?orgId=1&from=${__from}&to=${__to}&var-transaction_type=${__value.raw}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "context.request.method.keyword"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "exception.message.keyword"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 583
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unique Count"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "#URLs"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "",
+                    "url": "/d/apm-error-trending/apm-error-trending?orgId=1&from=${__from}﻿&to=﻿${__to}﻿&var-exception_type=${__data.fields[\"exception.type.keyword\"]}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#URLs"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 101
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status Code"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 93
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 5,
+        "x": 19,
+        "y": 0
+      },
+      "id": 8,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:51",
+              "fake": true,
+              "field": "exception.type.keyword",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "0"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1567",
+              "fake": true,
+              "field": "exception.message.keyword",
+              "id": "23",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:109",
+              "fake": true,
+              "field": "context.response.status_code",
+              "id": "19",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "0",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:49",
+              "field": "select field",
+              "hide": true,
+              "id": "14",
+              "type": "count"
+            }
+          ],
+          "query": "transaction_id.keyword:$transactionid",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Error Details",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "Count": 6,
+              "Unique Count": 3,
+              "agent.name.keyword": 1,
+              "context.request.method.keyword": 2,
+              "context.response.status_code": 4,
+              "exception.message.keyword": 5,
+              "exception.type.keyword": 0
+            },
+            "renameByName": {
+              "context.response.status_code": "Status Code"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "APM-Span",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "duration"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "displayName",
+                "value": "Avg Duration"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 500000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-text"
+              },
+              {
+                "id": "custom.width",
+                "value": 400
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 500
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "#Transactions"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "span.name"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Transaction"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "span.type"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Type"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "span.action"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Action"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Service Name"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Service"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "APM-Service-Map",
+                    "url": "/d/apm-service-map/apm-service-map?orgId=1&from=${__from}&to=${__to}&var-servicename=${__data.fields[\"service.name.keyword\"]}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "span.db.rows_affected"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              },
+              {
+                "id": "displayName",
+                "value": "Rows Affected"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "url.full"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 341
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Transaction"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 268
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "span.name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 400
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SubTransactionID"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "ID"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "SPAN-Details",
+                    "url": "/d/apm-span-details/apm-span-details?orgId=1&from=${__from}&to=${__to}&var-spanid=${__value.raw}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "span.destination.service.name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 254
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "context.destination.service.name.keyword"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 235
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Result"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Error",
+                    "url": "/d/apm-error/apm-error?orgId=1&from=${__from}&to=${__to}&var-transactionid=${__data.fields[\"transaction_id.keyword\"]}"
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 86
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ts"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              },
+              {
+                "id": "custom.width",
+                "value": 176
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Transaction Name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 418
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Transaction Type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 109
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg Transaction Duration"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 183
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg Duration"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 145
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DB Query"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 909
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 22,
+        "w": 24,
+        "x": 0,
+        "y": 7
+      },
+      "id": 2,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Avg Duration"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:3913",
+              "fake": true,
+              "field": "id.keyword",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:3914",
+              "fake": true,
+              "field": "name.keyword",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": null,
+                "order": "desc",
+                "orderBy": "1",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:3915",
+              "fake": true,
+              "field": "span.type.keyword",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:3916",
+              "fake": true,
+              "field": "service.name.keyword",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:3917",
+              "fake": true,
+              "field": "context.destination.service.name.keyword",
+              "id": "17",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:158",
+              "fake": true,
+              "field": "parent_id.keyword",
+              "id": "18",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:67",
+              "fake": true,
+              "field": "outcome.keyword",
+              "id": "19",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:73",
+              "fake": true,
+              "field": "transaction_id.keyword",
+              "id": "20",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1756",
+              "fake": true,
+              "field": "span.action.keyword",
+              "id": "21",
+              "settings": {
+                "min_doc_count": "1",
+                "missing": "-",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:1907",
+              "fake": true,
+              "field": "duration",
+              "id": "22",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:3918",
+              "fake": true,
+              "field": "ts",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:3909",
+              "field": "ts",
+              "id": "1",
+              "inlineScript": "_value * 1000",
+              "meta": {},
+              "settings": {
+                "script": {
+                  "inline": "_value * 1000"
+                }
+              },
+              "type": "min"
+            }
+          ],
+          "query": "transaction_id.keyword:$transactionid AND service.name.keyword:$servicename",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "APM Spans with Response Time",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Min": true,
+              "context.destination.service.name.keyword": true,
+              "transaction_id.keyword": false
+            },
+            "indexByName": {
+              "Min": 11,
+              "context.destination.service.name.keyword": 6,
+              "duration": 5,
+              "id.keyword": 1,
+              "name.keyword": 2,
+              "outcome.keyword": 4,
+              "parent_id.keyword": 7,
+              "service.name.keyword": 10,
+              "span.action.keyword": 8,
+              "span.type.keyword": 3,
+              "transaction_id.keyword": 9,
+              "ts": 0
+            },
+            "renameByName": {
+              "Average": "",
+              "Count": "#Transactions",
+              "context.db.statement.keyword": "DB Query",
+              "context.destination.service.name.keyword": "Destination service",
+              "id.keyword": "SubTransactionID",
+              "name.keyword": "Transaction Name",
+              "outcome.keyword": "Result",
+              "parent_id.keyword": "Parent ID",
+              "service.name.keyword": "Service Name",
+              "span.action.keyword": "Transaction Action",
+              "span.type.keyword": "Transaction Type",
+              "transaction_id.keyword": "MainTransactionID"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Span",
+        "definition": "{\"find\": \"terms\", \"field\": \"transaction_id.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Transaction ID",
+        "multi": false,
+        "name": "transactionid",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"transaction_id.keyword\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Span",
+        "definition": "{\"find\": \"terms\", \"field\": \"service.name.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "ServiceName",
+        "multi": false,
+        "name": "servicename",
+        "options": [
+          {
+            "selected": false,
+            "text": "All",
+            "value": "$__all"
+          }
+        ],
+        "query": "{\"find\": \"terms\", \"field\": \"service.name.keyword\", \"query\": \"\"}",
+        "refresh": 0,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "datasource": "APM-Span",
+        "filters": [],
+        "hide": 0,
+        "label": "",
+        "name": "Filters",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "APM Span",
+  "uid": "apm-span",
+  "version": 4
+}

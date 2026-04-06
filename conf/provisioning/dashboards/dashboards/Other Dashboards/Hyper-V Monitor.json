@@ -1,0 +1,730 @@
+{
+  "meta": {
+    "canAdmin": true,
+    "canEdit": true,
+    "canSave": true,
+    "canStar": true,
+    "created": "2023-12-20T07:13:00Z",
+    "createdBy": "admin",
+    "expires": "0001-01-01T00:00:00Z",
+    "folderId": 180,
+    "folderTitle": "Admin",
+    "folderUrl": "/dashboards/f/hRLV64QVz/admin",
+    "hasAcl": false,
+    "isFolder": false,
+    "provisioned": false,
+    "provisionedExternalId": "",
+    "slug": "hyper-v-monitor",
+    "type": "db",
+    "updated": "2023-12-21T06:27:39Z",
+    "updatedBy": "admin",
+    "url": "/d/Hyper-V-Monitor/hyper-v-monitor",
+    "version": 3
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 255,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "TD-static_hyperv_hosts_det",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Uptime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Created"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "HeartBeat"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 82
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "HeartBeat"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [],
+          "metrics": [
+            {
+              "$$hashKey": "object:66",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "size": 500
+              },
+              "type": "raw_data"
+            }
+          ],
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "VM-Overall-Stats",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_type": true,
+              "i_os": true
+            },
+            "indexByName": {
+              "MemAssgnd": 8,
+              "MemDmnd": 9,
+              "MemMax": 10,
+              "MemMin": 11,
+              "MemStart": 12,
+              "UTime": 4,
+              "_id": 13,
+              "_index": 14,
+              "_type": 15,
+              "d_CTime": 5,
+              "deviceIp": 1,
+              "i_Cluster": 16,
+              "i_Heartbeat": 7,
+              "i_State": 6,
+              "i_os": 17,
+              "text_Host": 2,
+              "text_VMName": 3,
+              "ts": 0
+            },
+            "renameByName": {
+              "MemAssgnd": "",
+              "UTime": "Uptime",
+              "d_CTime": "Created",
+              "deviceIp": "Host-IP",
+              "i_Heartbeat": "HeartBeat",
+              "i_State": "State",
+              "i_os": "",
+              "text_Host": "Host-Name",
+              "text_VMName": "VM-Name",
+              "ts": ""
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-static_hyperv_hosts_ip_addr_det",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Created"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 7
+      },
+      "id": 3,
+      "options": {
+        "showHeader": true
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [],
+          "metrics": [
+            {
+              "$$hashKey": "object:66",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "size": 500
+              },
+              "type": "raw_data"
+            }
+          ],
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Net-Adapter-Details",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_type": true
+            },
+            "indexByName": {
+              "Switch": 12,
+              "_id": 5,
+              "_index": 6,
+              "_type": 7,
+              "deviceIp": 1,
+              "i_IPAddr": 8,
+              "i_State": 4,
+              "i_os": 11,
+              "text_Host": 2,
+              "text_IntfName": 9,
+              "text_Mac": 10,
+              "text_VMName": 3,
+              "ts": 0
+            },
+            "renameByName": {
+              "MemAssgnd": "",
+              "UTime": "Uptime",
+              "d_CTime": "Created",
+              "deviceIp": "Host-IP",
+              "i_IPAddr": "IP",
+              "i_State": "State",
+              "text_Host": "Host-Name",
+              "text_IntfName": "IntfName",
+              "text_Mac": "IntfMac",
+              "text_VMName": "VM-Name",
+              "ts": ""
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-hyperv_hosts_stats",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ScanDuration"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AvgRAM"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MinRAM"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalDisk"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 12
+      },
+      "id": 5,
+      "options": {
+        "showHeader": true
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [],
+          "metrics": [
+            {
+              "$$hashKey": "object:185",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "size": 500
+              },
+              "type": "raw_data"
+            }
+          ],
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "VM-Stats",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_type": true
+            },
+            "indexByName": {
+              "AggAvgDskRd": 5,
+              "AggAvgDskWr": 6,
+              "AggAvgLat": 7,
+              "AggNIOCount": 8,
+              "AvgCPU": 9,
+              "AvgRAM": 10,
+              "MinRAM": 11,
+              "Scan": 4,
+              "TotalDisk": 12,
+              "_id": 13,
+              "_index": 14,
+              "_type": 15,
+              "deviceIp": 1,
+              "i_os": 16,
+              "text_Host": 2,
+              "text_VMName": 3,
+              "ts": 0
+            },
+            "renameByName": {
+              "AvgCPU": "CPU-Mhz",
+              "Scan": "ScanDuration",
+              "deviceIp": "Host-IP",
+              "text_Host": "HostName",
+              "text_VMName": "VMName"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-hyperv_hosts_hdd_stats",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ScanDuration"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DataWr"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 20
+      },
+      "id": 6,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [],
+          "metrics": [
+            {
+              "$$hashKey": "object:185",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "size": 500
+              },
+              "type": "raw_data"
+            }
+          ],
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "VM-HDD-Stats",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_type": true,
+              "i_os": true
+            },
+            "indexByName": {
+              "AggAvgDskRd": 5,
+              "AggAvgDskWr": 6,
+              "AggAvgLat": 7,
+              "AggNIOCount": 8,
+              "AvgCPU": 9,
+              "AvgRAM": 10,
+              "MinRAM": 11,
+              "Scan": 4,
+              "TotalDisk": 12,
+              "_id": 13,
+              "_index": 14,
+              "_type": 15,
+              "deviceIp": 1,
+              "i_os": 16,
+              "text_Host": 2,
+              "text_VMName": 3,
+              "ts": 0
+            },
+            "renameByName": {
+              "AvgCPU": "CPU-Mhz",
+              "DataRd": "Reads",
+              "DataWr": "Writes",
+              "HDDName": "HDD",
+              "Scan": "ScanDuration",
+              "deviceIp": "Host-IP",
+              "text_Host": "HostName",
+              "text_VMName": "VMName"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-hyperv_hosts_net_stats",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ScanDuration"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TrafficMB"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decmbytes"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 28
+      },
+      "id": 7,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [],
+          "metrics": [
+            {
+              "$$hashKey": "object:185",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "size": 500
+              },
+              "type": "raw_data"
+            }
+          ],
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "VM-Network-Stats",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_type": true,
+              "i_os": true
+            },
+            "indexByName": {
+              "Scan": 4,
+              "TrafficMB": 5,
+              "_id": 8,
+              "_index": 9,
+              "_type": 10,
+              "deviceIp": 1,
+              "i_Dir": 6,
+              "i_IntfName": 7,
+              "i_os": 11,
+              "text_Host": 2,
+              "text_VMName": 3,
+              "ts": 0
+            },
+            "renameByName": {
+              "AvgCPU": "CPU-Mhz",
+              "Scan": "ScanDuration",
+              "TrafficMB": "Traffic",
+              "deviceIp": "Host-IP",
+              "i_Dir": "Direction",
+              "i_IntfName": "Adapter",
+              "text_Host": "HostName",
+              "text_VMName": "VMName"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Hyper-V Monitor",
+  "uid": "Hyper-V-Monitor",
+  "version": 4
+}

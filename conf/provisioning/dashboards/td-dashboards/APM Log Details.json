@@ -1,0 +1,421 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "apm-log-details",
+    "url": "/d/apm-log-details/apm-log-details",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2022-10-26T05:44:35Z",
+    "updated": "2022-11-01T06:05:00Z",
+    "updatedBy": "admin",
+    "createdBy": "admin",
+    "version": 24,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": ""
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 143,
+  "iteration": 1667282673987,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "APM-Logs",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": null,
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "message.keyword"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 417
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "log.level.keyword"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 107
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "http.response.status_code"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 153
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "message"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 615
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "responseTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "ms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "@timestamp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 205
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "context"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "service.name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 142
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "transaction.id"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Call Flow",
+                    "url": "/d/apm-span/apm-span?orgId=1&from=${__from}&to=${__to}&var-transactionid=${__value.raw}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 18,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [],
+          "metrics": [
+            {
+              "$$hashKey": "object:970",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "size": 500
+              },
+              "type": "raw_data"
+            }
+          ],
+          "query": "(req.url.keyword:$url) AND (log.level.keyword:$logType) AND (message.keyword:$message)",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Logs",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_type": true,
+              "ecs.version": true,
+              "http.response.body.bytes": true,
+              "req.id": true
+            },
+            "indexByName": {
+              "@timestamp": 0,
+              "_id": 1,
+              "_index": 2,
+              "_type": 3,
+              "context": 6,
+              "ecs.version": 7,
+              "event.dataset": 12,
+              "host.hostname": 13,
+              "http.response.body.bytes": 16,
+              "http.response.headers.access-control-allow-origin": 17,
+              "http.response.headers.content-length": 15,
+              "http.response.headers.content-security-policy": 18,
+              "http.response.headers.content-type": 19,
+              "http.response.headers.date": 20,
+              "http.response.headers.etag": 21,
+              "http.response.headers.expect-ct": 22,
+              "http.response.headers.referrer-policy": 23,
+              "http.response.headers.strict-transport-security": 24,
+              "http.response.headers.vary": 25,
+              "http.response.headers.x-content-type-options": 26,
+              "http.response.headers.x-dns-prefetch-control": 27,
+              "http.response.headers.x-download-options": 28,
+              "http.response.headers.x-frame-options": 29,
+              "http.response.headers.x-permitted-cross-domain-policies": 30,
+              "http.response.headers.x-ratelimit-limit": 31,
+              "http.response.headers.x-ratelimit-remaining": 32,
+              "http.response.headers.x-ratelimit-reset": 33,
+              "http.response.headers.x-xss-protection": 34,
+              "http.response.status_code": 11,
+              "log.level": 35,
+              "message": 9,
+              "prettyPrint": 36,
+              "process.pid": 37,
+              "req.headers.accept": 38,
+              "req.headers.accept-encoding": 39,
+              "req.headers.accept-language": 40,
+              "req.headers.authorization": 41,
+              "req.headers.cache-control": 62,
+              "req.headers.connection": 42,
+              "req.headers.content-length": 63,
+              "req.headers.content-type": 64,
+              "req.headers.host": 43,
+              "req.headers.if-none-match": 65,
+              "req.headers.origin": 44,
+              "req.headers.pragma": 66,
+              "req.headers.referer": 45,
+              "req.headers.sec-ch-ua": 46,
+              "req.headers.sec-ch-ua-mobile": 47,
+              "req.headers.sec-ch-ua-platform": 48,
+              "req.headers.sec-fetch-dest": 49,
+              "req.headers.sec-fetch-mode": 50,
+              "req.headers.sec-fetch-site": 51,
+              "req.headers.user-agent": 52,
+              "req.headers.x-amzn-trace-id": 53,
+              "req.headers.x-app-version": 67,
+              "req.headers.x-app-version-code": 68,
+              "req.headers.x-client-type": 69,
+              "req.headers.x-custom-app-language": 70,
+              "req.headers.x-forwarded-for": 54,
+              "req.headers.x-forwarded-port": 55,
+              "req.headers.x-forwarded-proto": 56,
+              "req.headers.x-kyc-flow-version": 71,
+              "req.headers.x-real-ip": 14,
+              "req.headers.x-service-name": 72,
+              "req.headers.x-source-key": 73,
+              "req.id": 57,
+              "req.method": 58,
+              "req.remoteAddress": 59,
+              "req.remotePort": 60,
+              "req.url": 8,
+              "responseTime": 10,
+              "service.name": 5,
+              "trace.id": 61,
+              "transaction.id": 4
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "null or *",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Logs",
+        "definition": "{\"find\": \"terms\", \"field\": \"log.level.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Log Type",
+        "multi": false,
+        "name": "logType",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"log.level.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "null or *",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Logs",
+        "definition": "{\"find\": \"terms\", \"field\": \"req.url.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "URL",
+        "multi": false,
+        "name": "url",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"req.url.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "null or *",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "APM-Logs",
+        "definition": "{\"find\": \"terms\", \"field\": \"message.keyword\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Messages",
+        "multi": false,
+        "name": "message",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"message.keyword\", \"query\": \"\"}",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "APM Log Details",
+  "uid": "apm-log-details",
+  "version": 24
+}

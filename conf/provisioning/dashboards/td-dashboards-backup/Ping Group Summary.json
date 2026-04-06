@@ -1,0 +1,3496 @@
+{
+  "meta": {
+    "canAdmin": true,
+    "canEdit": true,
+    "canSave": true,
+    "canStar": true,
+    "created": "2024-08-19T06:22:35Z",
+    "createdBy": "admin",
+    "expires": "0001-01-01T00:00:00Z",
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "hasAcl": false,
+    "isFolder": false,
+    "provisioned": false,
+    "provisionedExternalId": "",
+    "slug": "ping-group-summary",
+    "type": "db",
+    "updated": "2024-08-19T16:20:41Z",
+    "updatedBy": "admin",
+    "url": "/d/ping-group-summary/ping-group-summary",
+    "version": 32
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 390,
+  "iteration": 1724084403682,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Summary",
+                    "url": "d/ping_and_traceroute_summary/ping-and-traceroute-summary?orgId=1&var-Filter=nameFormatGroupId|=|$group"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "links"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 2,
+        "x": 0,
+        "y": 0
+      },
+      "hideTimeOverride": true,
+      "id": 2,
+      "maxPerRow": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "repeat": "group",
+      "repeatDirection": "v",
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "default",
+          "value": "default"
+        }
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:68",
+              "fake": true,
+              "id": "15",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "label": "Down",
+                    "query": "i_pkt_loss:100"
+                  },
+                  {
+                    "label": "Up",
+                    "query": "i_pkt_loss:0"
+                  },
+                  {
+                    "label": "Lossy",
+                    "query": "i_pkt_loss:[1 TO 99]"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:69",
+              "fake": true,
+              "field": "ts",
+              "id": "14",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:66",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "nameFormatGroupId:$group",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "5m",
+      "timeShift": null,
+      "title": "$group",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_status": "Status",
+              "i_url": "URL/IP",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 3,
+        "x": 2,
+        "y": 0
+      },
+      "hideTimeOverride": true,
+      "id": 10,
+      "options": {
+        "showHeader": true
+      },
+      "pluginVersion": "7.2.1",
+      "repeat": "group",
+      "repeatDirection": "v",
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "default",
+          "value": "default"
+        }
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:206",
+              "fake": true,
+              "field": "i_url",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:207",
+              "fake": true,
+              "field": "i_service_name",
+              "id": "14",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:204",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "nameFormatGroupId:$group AND i_pkt_loss:100",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "5m",
+      "timeShift": null,
+      "title": "$group",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_service_name": "Service",
+              "i_status": "Status",
+              "i_url": "EndPoint",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 5,
+        "w": 7,
+        "x": 5,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "hideTimeOverride": true,
+      "id": 3,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "maxDataPoints": 300,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "repeat": "group",
+      "repeatDirection": "v",
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "default",
+          "value": "default"
+        }
+      },
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_service_name}}-{{i_url}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:259",
+              "fake": true,
+              "field": "i_url",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:260",
+              "fake": true,
+              "field": "i_service_name",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:261",
+              "fake": true,
+              "field": "ts",
+              "id": "14",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "0",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:257",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "nameFormatGroupId:$group AND i_pkt_loss:100",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "$group-Top 20 EndPoints Down",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": false,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_status": "Status",
+              "i_url": "URL/IP",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:324",
+          "decimals": 0,
+          "format": "short",
+          "label": "Down",
+          "logBase": 1,
+          "max": "1",
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:325",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Summary",
+                    "url": "d/ping_and_traceroute_summary/ping-and-traceroute-summary?orgId=1&var-Filter=nameFormatGroupId|=|$group"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "links"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 2,
+        "x": 12,
+        "y": 0
+      },
+      "hideTimeOverride": true,
+      "id": 20,
+      "maxPerRow": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "repeat": "group2",
+      "repeatDirection": "v",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:68",
+              "fake": true,
+              "id": "15",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "label": "Down",
+                    "query": "i_pkt_loss:100"
+                  },
+                  {
+                    "label": "Up",
+                    "query": "i_pkt_loss:0"
+                  },
+                  {
+                    "label": "Lossy",
+                    "query": "i_pkt_loss:[1 TO 99]"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:69",
+              "fake": true,
+              "field": "ts",
+              "id": "14",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:66",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "nameFormatGroupId:$group2",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "5m",
+      "timeShift": null,
+      "title": "$group2",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_status": "Status",
+              "i_url": "URL/IP",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 3,
+        "x": 14,
+        "y": 0
+      },
+      "hideTimeOverride": true,
+      "id": 21,
+      "options": {
+        "showHeader": true
+      },
+      "pluginVersion": "7.2.1",
+      "repeat": "group2",
+      "repeatDirection": "v",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:206",
+              "fake": true,
+              "field": "i_url",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:207",
+              "fake": true,
+              "field": "i_service_name",
+              "id": "14",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:204",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "nameFormatGroupId:$group2 AND i_pkt_loss:100",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "5m",
+      "timeShift": null,
+      "title": "$group2",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_service_name": "Service",
+              "i_status": "Status",
+              "i_url": "EndPoint",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 5,
+        "w": 7,
+        "x": 17,
+        "y": 0
+      },
+      "hiddenSeries": false,
+      "hideTimeOverride": true,
+      "id": 22,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "maxDataPoints": 300,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "repeat": "group2",
+      "repeatDirection": "v",
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_service_name}}-{{i_url}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:259",
+              "fake": true,
+              "field": "i_url",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:260",
+              "fake": true,
+              "field": "i_service_name",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:261",
+              "fake": true,
+              "field": "ts",
+              "id": "14",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "0",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:257",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "nameFormatGroupId:$group2 AND i_pkt_loss:100",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "$group2-Top 20 EndPoints Down",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": false,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_status": "Status",
+              "i_url": "URL/IP",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:324",
+          "decimals": 0,
+          "format": "short",
+          "label": "Down",
+          "logBase": 1,
+          "max": "1",
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:325",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Summary",
+                    "url": "d/ping_and_traceroute_summary/ping-and-traceroute-summary?orgId=1&var-Filter=nameFormatGroupId|=|$group"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "links"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 2,
+        "x": 0,
+        "y": 5
+      },
+      "hideTimeOverride": true,
+      "id": 23,
+      "maxPerRow": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "repeatDirection": "v",
+      "repeatIteration": 1724084403682,
+      "repeatPanelId": 2,
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "TD-Boston",
+          "value": "TD-Boston"
+        }
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:68",
+              "fake": true,
+              "id": "15",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "label": "Down",
+                    "query": "i_pkt_loss:100"
+                  },
+                  {
+                    "label": "Up",
+                    "query": "i_pkt_loss:0"
+                  },
+                  {
+                    "label": "Lossy",
+                    "query": "i_pkt_loss:[1 TO 99]"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:69",
+              "fake": true,
+              "field": "ts",
+              "id": "14",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:66",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "nameFormatGroupId:$group",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "5m",
+      "timeShift": null,
+      "title": "$group",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_status": "Status",
+              "i_url": "URL/IP",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 3,
+        "x": 2,
+        "y": 5
+      },
+      "hideTimeOverride": true,
+      "id": 26,
+      "options": {
+        "showHeader": true
+      },
+      "pluginVersion": "7.2.1",
+      "repeatDirection": "v",
+      "repeatIteration": 1724084403682,
+      "repeatPanelId": 10,
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "TD-Boston",
+          "value": "TD-Boston"
+        }
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:206",
+              "fake": true,
+              "field": "i_url",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:207",
+              "fake": true,
+              "field": "i_service_name",
+              "id": "14",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:204",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "nameFormatGroupId:$group AND i_pkt_loss:100",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "5m",
+      "timeShift": null,
+      "title": "$group",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_service_name": "Service",
+              "i_status": "Status",
+              "i_url": "EndPoint",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 5,
+        "w": 7,
+        "x": 5,
+        "y": 5
+      },
+      "hiddenSeries": false,
+      "hideTimeOverride": true,
+      "id": 29,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "maxDataPoints": 300,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "repeatDirection": "v",
+      "repeatIteration": 1724084403682,
+      "repeatPanelId": 3,
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "TD-Boston",
+          "value": "TD-Boston"
+        }
+      },
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_service_name}}-{{i_url}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:259",
+              "fake": true,
+              "field": "i_url",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:260",
+              "fake": true,
+              "field": "i_service_name",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:261",
+              "fake": true,
+              "field": "ts",
+              "id": "14",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "0",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:257",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "nameFormatGroupId:$group AND i_pkt_loss:100",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "$group-Top 20 EndPoints Down",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": false,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_status": "Status",
+              "i_url": "URL/IP",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:324",
+          "decimals": 0,
+          "format": "short",
+          "label": "Down",
+          "logBase": 1,
+          "max": "1",
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:325",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Summary",
+                    "url": "d/ping_and_traceroute_summary/ping-and-traceroute-summary?orgId=1&var-Filter=nameFormatGroupId|=|$group"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "links"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 2,
+        "x": 0,
+        "y": 10
+      },
+      "hideTimeOverride": true,
+      "id": 24,
+      "maxPerRow": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "repeatDirection": "v",
+      "repeatIteration": 1724084403682,
+      "repeatPanelId": 2,
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "Localwebsite",
+          "value": "Localwebsite"
+        }
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:68",
+              "fake": true,
+              "id": "15",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "label": "Down",
+                    "query": "i_pkt_loss:100"
+                  },
+                  {
+                    "label": "Up",
+                    "query": "i_pkt_loss:0"
+                  },
+                  {
+                    "label": "Lossy",
+                    "query": "i_pkt_loss:[1 TO 99]"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:69",
+              "fake": true,
+              "field": "ts",
+              "id": "14",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:66",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "nameFormatGroupId:$group",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "5m",
+      "timeShift": null,
+      "title": "$group",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_status": "Status",
+              "i_url": "URL/IP",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 3,
+        "x": 2,
+        "y": 10
+      },
+      "hideTimeOverride": true,
+      "id": 27,
+      "options": {
+        "showHeader": true
+      },
+      "pluginVersion": "7.2.1",
+      "repeatDirection": "v",
+      "repeatIteration": 1724084403682,
+      "repeatPanelId": 10,
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "Localwebsite",
+          "value": "Localwebsite"
+        }
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:206",
+              "fake": true,
+              "field": "i_url",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:207",
+              "fake": true,
+              "field": "i_service_name",
+              "id": "14",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:204",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "nameFormatGroupId:$group AND i_pkt_loss:100",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "5m",
+      "timeShift": null,
+      "title": "$group",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_service_name": "Service",
+              "i_status": "Status",
+              "i_url": "EndPoint",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 5,
+        "w": 7,
+        "x": 5,
+        "y": 10
+      },
+      "hiddenSeries": false,
+      "hideTimeOverride": true,
+      "id": 30,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "maxDataPoints": 300,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "repeatDirection": "v",
+      "repeatIteration": 1724084403682,
+      "repeatPanelId": 3,
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "Localwebsite",
+          "value": "Localwebsite"
+        }
+      },
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_service_name}}-{{i_url}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:259",
+              "fake": true,
+              "field": "i_url",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:260",
+              "fake": true,
+              "field": "i_service_name",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:261",
+              "fake": true,
+              "field": "ts",
+              "id": "14",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "0",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:257",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "nameFormatGroupId:$group AND i_pkt_loss:100",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "$group-Top 20 EndPoints Down",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": false,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_status": "Status",
+              "i_url": "URL/IP",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:324",
+          "decimals": 0,
+          "format": "short",
+          "label": "Down",
+          "logBase": 1,
+          "max": "1",
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:325",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    },
+    {
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Summary",
+                    "url": "d/ping_and_traceroute_summary/ping-and-traceroute-summary?orgId=1&var-Filter=nameFormatGroupId|=|$group"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "links"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 2,
+        "x": 0,
+        "y": 15
+      },
+      "hideTimeOverride": true,
+      "id": 25,
+      "maxPerRow": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": ["mean"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "7.2.1",
+      "repeatDirection": "v",
+      "repeatIteration": 1724084403682,
+      "repeatPanelId": 2,
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "Group_20_20_20",
+          "value": "Group_20_20_20"
+        }
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:68",
+              "fake": true,
+              "id": "15",
+              "query": "*",
+              "settings": {
+                "filters": [
+                  {
+                    "label": "Down",
+                    "query": "i_pkt_loss:100"
+                  },
+                  {
+                    "label": "Up",
+                    "query": "i_pkt_loss:0"
+                  },
+                  {
+                    "label": "Lossy",
+                    "query": "i_pkt_loss:[1 TO 99]"
+                  }
+                ]
+              },
+              "type": "filters"
+            },
+            {
+              "$$hashKey": "object:69",
+              "fake": true,
+              "field": "ts",
+              "id": "14",
+              "settings": {
+                "interval": "1y",
+                "min_doc_count": "1",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:66",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "nameFormatGroupId:$group",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "5m",
+      "timeShift": null,
+      "title": "$group",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_status": "Status",
+              "i_url": "URL/IP",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 3,
+        "x": 2,
+        "y": 15
+      },
+      "hideTimeOverride": true,
+      "id": 28,
+      "options": {
+        "showHeader": true
+      },
+      "pluginVersion": "7.2.1",
+      "repeatDirection": "v",
+      "repeatIteration": 1724084403682,
+      "repeatPanelId": 10,
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "Group_20_20_20",
+          "value": "Group_20_20_20"
+        }
+      },
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:206",
+              "fake": true,
+              "field": "i_url",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:207",
+              "fake": true,
+              "field": "i_service_name",
+              "id": "14",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:204",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "count"
+            }
+          ],
+          "query": "nameFormatGroupId:$group AND i_pkt_loss:100",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": "5m",
+      "timeShift": null,
+      "title": "$group",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_service_name": "Service",
+              "i_status": "Status",
+              "i_url": "EndPoint",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "aliasColors": {},
+      "bars": false,
+      "dashLength": 10,
+      "dashes": false,
+      "datasource": "TD-link_health",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Down"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lossy"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fill": 1,
+      "fillGradient": 0,
+      "gridPos": {
+        "h": 5,
+        "w": 7,
+        "x": 5,
+        "y": 15
+      },
+      "hiddenSeries": false,
+      "hideTimeOverride": true,
+      "id": 31,
+      "legend": {
+        "avg": false,
+        "current": false,
+        "max": false,
+        "min": false,
+        "show": true,
+        "total": false,
+        "values": false
+      },
+      "lines": true,
+      "linewidth": 1,
+      "maxDataPoints": 300,
+      "nullPointMode": "null",
+      "options": {
+        "alertThreshold": true
+      },
+      "percentage": false,
+      "pluginVersion": "7.2.1",
+      "pointradius": 2,
+      "points": false,
+      "renderer": "flot",
+      "repeatDirection": "v",
+      "repeatIteration": 1724084403682,
+      "repeatPanelId": 3,
+      "scopedVars": {
+        "group": {
+          "selected": false,
+          "text": "Group_20_20_20",
+          "value": "Group_20_20_20"
+        }
+      },
+      "seriesOverrides": [],
+      "spaceLength": 10,
+      "stack": false,
+      "steppedLine": false,
+      "targets": [
+        {
+          "alias": "{{i_service_name}}-{{i_url}}",
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:259",
+              "fake": true,
+              "field": "i_url",
+              "id": "16",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_term",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:260",
+              "fake": true,
+              "field": "i_service_name",
+              "id": "15",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:261",
+              "fake": true,
+              "field": "ts",
+              "id": "14",
+              "settings": {
+                "interval": "5m",
+                "min_doc_count": "0",
+                "trimEdges": 0
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:257",
+              "field": "i_url",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "nameFormatGroupId:$group AND i_pkt_loss:100",
+          "refId": "B",
+          "timeField": "ts"
+        }
+      ],
+      "thresholds": [],
+      "timeFrom": null,
+      "timeRegions": [],
+      "timeShift": null,
+      "title": "$group-Top 20 EndPoints Down",
+      "tooltip": {
+        "shared": true,
+        "sort": 0,
+        "value_type": "individual"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": false,
+              "Max total_time": true
+            },
+            "indexByName": {
+              "Max i_pkt_loss": 6,
+              "Max i_rtt": 4,
+              "Max total_time": 5,
+              "i_error": 2,
+              "i_error_count": 3,
+              "i_pkt_loss": 1,
+              "i_url": 0,
+              "nameFormatGroupId": 7
+            },
+            "renameByName": {
+              "Average hop": "AvgHops",
+              "Average i_hop_time_us": "AvgHopRT",
+              "Average i_rtt": "PingRT",
+              "Average total_time": "AvgTotalTime",
+              "Max": "TotalTime",
+              "Max hop": "MaxHops",
+              "Max i_hop_time_us": "MaxHopRT",
+              "Max i_pkt_loss": "PktLoss",
+              "Max i_rtt": "PingRT",
+              "Max total_time": "TotalTime",
+              "Sum": "#Pkt Loss",
+              "d_up_since": "UpSince",
+              "d_uptime": "UpTime",
+              "filter": "Status",
+              "i_entityName": "URL/IP",
+              "i_error": "Error",
+              "i_error_count": "#ErrorCount",
+              "i_groupId": "Group",
+              "i_node_ip": "IPAddress",
+              "i_node_name": "HostName",
+              "i_pkt_loss": "Status",
+              "i_status": "Status",
+              "i_url": "URL/IP",
+              "nameFormatGroupId": "Group"
+            }
+          }
+        }
+      ],
+      "type": "graph",
+      "xaxis": {
+        "buckets": null,
+        "mode": "time",
+        "name": null,
+        "show": true,
+        "values": []
+      },
+      "yaxes": [
+        {
+          "$$hashKey": "object:324",
+          "decimals": 0,
+          "format": "short",
+          "label": "Down",
+          "logBase": 1,
+          "max": "1",
+          "min": "0",
+          "show": true
+        },
+        {
+          "$$hashKey": "object:325",
+          "format": "short",
+          "label": null,
+          "logBase": 1,
+          "max": null,
+          "min": null,
+          "show": true
+        }
+      ],
+      "yaxis": {
+        "align": false,
+        "alignLevel": null
+      }
+    }
+  ],
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-link_health",
+        "definition": "{\"find\": \"terms\", \"field\": \"nameFormatGroupId\", \"query\": \"\"}",
+        "hide": 1,
+        "includeAll": true,
+        "label": "Group",
+        "multi": false,
+        "name": "group",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"nameFormatGroupId\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-link_health",
+        "definition": "{\"find\": \"terms\", \"field\": \"nameFormatGroupId\", \"query\": \"\"}",
+        "hide": 1,
+        "includeAll": true,
+        "label": "Group",
+        "multi": false,
+        "name": "group2",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"nameFormatGroupId\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Ping Group Summary",
+  "uid": "ping-group-summary",
+  "version": 33
+}

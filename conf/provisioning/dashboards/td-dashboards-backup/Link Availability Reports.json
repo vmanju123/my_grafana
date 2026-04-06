@@ -1,0 +1,1689 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "link-availability-reports",
+    "url": "/d/link-availability-reports/link-availability-reports",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2024-05-11T07:21:35Z",
+    "updated": "2024-09-19T11:16:00Z",
+    "updatedBy": "admin",
+    "createdBy": "admin",
+    "version": 21,
+    "hasAcl": true,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "Link Availability Reports.json"
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 316,
+  "iteration": 1726744151761,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "semi-dark-red",
+                "value": null
+              },
+              {
+                "color": "semi-dark-green",
+                "value": 50
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Bucket Script"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Availability"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "semi-dark-red",
+                      "value": null
+                    },
+                    {
+                      "color": "semi-dark-green",
+                      "value": 80
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Consolidated DownTime"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 185
+              },
+              {
+                "id": "unit",
+                "value": "s"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "nameFormatGroupId"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 203
+              },
+              {
+                "id": "displayName",
+                "value": "Group"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "hostFormatDeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 339
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Device Statistics",
+                    "url": "/d/snmp-interfacestats/snmp-interfacestats?orgId=1&from=${__from}﻿﻿﻿﻿&to=﻿﻿﻿﻿${__to}﻿﻿&var-fullName=﻿${__data.fields.DeviceIP-Name}"
+                  }
+                ]
+              },
+              {
+                "id": "displayName",
+                "value": "DeviceIP-Name"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "i_row_index"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "RefIndex"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "DataPoints"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unique Count d_outage_time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "#Outages"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 10,
+      "maxDataPoints": 1,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "#Outages"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:64",
+              "fake": true,
+              "field": "nameFormatLinkGroupId",
+              "id": "17",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "9",
+                "size": "50"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:65",
+              "fake": true,
+              "field": "nameFormatGroupId",
+              "id": "13",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "9",
+                "size": "50"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:54",
+              "field": "i_duration",
+              "id": "9",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var1",
+                  "pipelineAgg": "12"
+                }
+              ],
+              "settings": {
+                "missing": 0
+              },
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:55",
+              "field": "deviceIp",
+              "id": "14",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            },
+            {
+              "$$hashKey": "object:56",
+              "field": "select field",
+              "id": "15",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "$$hashKey": "object:125",
+                  "name": "var1",
+                  "pipelineAgg": "9"
+                },
+                {
+                  "$$hashKey": "object:126",
+                  "name": "var2",
+                  "pipelineAgg": "19"
+                }
+              ],
+              "settings": {
+                "script": "100-(params.var1*100/((${__to:date:seconds}-${__from:date:seconds})*params.var2))"
+              },
+              "type": "bucket_script"
+            },
+            {
+              "$$hashKey": "object:57",
+              "field": "d_outage_time",
+              "id": "16",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            },
+            {
+              "$$hashKey": "object:1743",
+              "field": "uid",
+              "id": "19",
+              "meta": {},
+              "settings": {},
+              "type": "cardinality"
+            }
+          ],
+          "query": "nameFormatGroupId:$deviceGroup AND nameFormatLinkGroupId:$linkGroup AND  i_ifType:$ifType",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Link Availability",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "i_row_index": true
+            },
+            "indexByName": {
+              "Bucket Script": 5,
+              "Sum": 2,
+              "Unique Count d_outage_time": 6,
+              "Unique Count deviceIp": 3,
+              "Unique Count i_ifName": 4,
+              "nameFormatGroupId": 1,
+              "nameFormatLinkGroupId": 0
+            },
+            "renameByName": {
+              "Count": "",
+              "Sum": "Consolidated DownTime",
+              "Unique Count": "#Devices in Group",
+              "Unique Count deviceIp": "#Devices",
+              "Unique Count i_ifName": "#Links",
+              "Unique Count uid": "#Links",
+              "hostFormatDeviceIp": "",
+              "i_ifAlias": "LinkName",
+              "i_ifName": "Port",
+              "i_row_index": "",
+              "nameFormatGroupId": "",
+              "nameFormatLinkGroupId": "LinkGroup"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Total Down Time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "custom.width",
+                "value": 134
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DownTime(%)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "custom.width",
+                "value": 103
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Overal UpTime(%)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "semi-dark-red",
+                      "value": null
+                    },
+                    {
+                      "color": "semi-dark-green",
+                      "value": 99.9
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "custom.width",
+                "value": 126
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time Window Selected"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "HostName"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 83
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 101
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Group"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 286
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Link"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 106
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alias"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LinkGroup"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 83
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceGroup"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 14,
+        "x": 0,
+        "y": 5
+      },
+      "id": 4,
+      "interval": "",
+      "maxDataPoints": 1,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Total Down Time"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:223",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "500"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:224",
+              "fake": true,
+              "field": "i_ifName",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:225",
+              "fake": true,
+              "field": "i_ifAlias",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:226",
+              "fake": true,
+              "field": "nameFormatLinkGroupId",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:227",
+              "fake": true,
+              "field": "nameFormatGroupId",
+              "id": "12",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:228",
+              "fake": true,
+              "field": "hostFormatDeviceIp",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:215",
+              "field": "i_duration",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "missing": 0
+              },
+              "type": "sum"
+            },
+            {
+              "$$hashKey": "object:216",
+              "field": "select field",
+              "id": "4",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "$$hashKey": "object:378",
+                  "name": "var1",
+                  "pipelineAgg": "1"
+                }
+              ],
+              "settings": {
+                "script": "params.var1*100/((${__to:date:seconds}-${__from:date:seconds}))"
+              },
+              "type": "bucket_script"
+            },
+            {
+              "$$hashKey": "object:217",
+              "field": "select field",
+              "id": "5",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "$$hashKey": "object:854",
+                  "name": "var1",
+                  "pipelineAgg": "1"
+                }
+              ],
+              "settings": {
+                "script": "((${__to:date:seconds}-${__from:date:seconds}))"
+              },
+              "type": "bucket_script"
+            },
+            {
+              "$$hashKey": "object:218",
+              "field": "select field",
+              "id": "6",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "$$hashKey": "object:370",
+                  "name": "var1",
+                  "pipelineAgg": "1"
+                }
+              ],
+              "settings": {
+                "script": "100 - (params.var1*100/(${__to:date:seconds}-${__from:date:seconds}))"
+              },
+              "type": "bucket_script"
+            }
+          ],
+          "query": "_exists_:i_duration AND deviceIp:$deviceIp AND hostFormatDeviceIp:$fullName AND nameFormatGroupId:$deviceGroup AND deviceIp:$deviceIp AND i_ifName:$ifName AND nameFormatLinkGroupId:$linkGroup AND i_ifAlias:$ifAlias AND i_ifType:$ifType",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Links With Least UpTime",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "$__interval_ms": 7,
+              "100 - (params.var1*1000*100/$__interval_ms)": 4,
+              "Sum": 5,
+              "deviceIp": 1,
+              "hostFormatDeviceIp": 0,
+              "i_ifAlias": 3,
+              "i_ifName": 2,
+              "nameFormatGroupId": 9,
+              "nameFormatLinkGroupId": 8,
+              "params.var1*1000*100/$__interval_ms": 6
+            },
+            "renameByName": {
+              "$__interval_ms": "Time Window Selected",
+              "((${__to:date:seconds}-${__from:date:seconds}))": "Time Window Selected",
+              "100 - (params.var1*100/(${__to:date:seconds}-${__from:date:seconds}))": "Overal UpTime(%)",
+              "100 - (params.var1*1000*100/$__interval_ms)": "Overal UpTime(%)",
+              "100 - (params.var1*1000*100/(${__to:date:seconds}-${__from:date:seconds}))": "Overal UpTime(%)",
+              "100 - (params.var1*1000/$__interval_ms)": "UpTime(%)",
+              "Sum": "Total Down Time",
+              "deviceIp": "DeviceIp",
+              "hostFormatDeviceIp": "HostName",
+              "i_ifAlias": "Alias",
+              "i_ifName": "Link",
+              "nameFormatGroupId": "DeviceGroup",
+              "nameFormatLinkGroupId": "LinkGroup",
+              "params.var1*100/((${__to:date:seconds}-${__from:date:seconds}))": "DownTime(%)",
+              "params.var1*1000*100/$__interval_ms": "DownTime(%)",
+              "params.var1*1000/$__interval_ms": "DownTime(%)"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "semi-dark-red",
+                "value": null
+              },
+              {
+                "color": "semi-dark-green",
+                "value": 50
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "#Flaps"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "semi-dark-green",
+                      "value": null
+                    },
+                    {
+                      "color": "semi-dark-red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "noValue",
+                "value": "0"
+              },
+              {
+                "id": "custom.width",
+                "value": 79
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Port"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Port"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 203
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Link Statistics",
+                    "url": "/d/link_monitor/link_monitor?orgId=1&from=${__from}﻿﻿﻿﻿﻿﻿﻿﻿&to=﻿﻿﻿﻿﻿﻿﻿﻿${__to}﻿﻿﻿﻿﻿﻿&var-fullName=﻿﻿﻿${__data.fields.HostIP-Name}﻿﻿﻿&var-ifName=﻿${__data.fields.Port}﻿&var-hostIp=${__data.fields.DeviceIp}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "HostIP-Name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 101
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TotalPktDrops"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LinkName"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 94
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LinkGroup"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 98
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 14,
+        "y": 5
+      },
+      "id": 8,
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "#Flaps"
+          }
+        ]
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:726",
+              "fake": true,
+              "field": "hostFormatDeviceIp",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "9",
+                "size": "100"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:727",
+              "fake": true,
+              "field": "i_ifName",
+              "id": "11",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "9",
+                "size": "50"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:728",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "17",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "9",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:729",
+              "fake": true,
+              "field": "nameFormatLinkGroupId",
+              "id": "18",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "9",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:730",
+              "fake": true,
+              "field": "nameFormatGroupId",
+              "id": "19",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "9",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:731",
+              "fake": true,
+              "field": "i_ifAlias",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "9",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:724",
+              "field": "ifOperStatus_flaps",
+              "id": "9",
+              "meta": {},
+              "pipelineVariables": [
+                {
+                  "name": "var1",
+                  "pipelineAgg": "12"
+                }
+              ],
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "_exists_:ifOperStatus_flaps AND hostFormatDeviceIp:$fullName AND i_ifName:$ifName AND nameFormatGroupId:$deviceGroup  AND i_ifType:$ifType AND nameFormatLinkGroupId:$linkGroup AND deviceIp:$deviceIp",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Top Links with Highest Flaps",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true
+            },
+            "indexByName": {
+              "Sum": 3,
+              "deviceIp": 1,
+              "hostFormatDeviceIp": 0,
+              "i_ifAlias": 4,
+              "i_ifName": 2,
+              "nameFormatGroupId": 6,
+              "nameFormatLinkGroupId": 5
+            },
+            "renameByName": {
+              "Bucket Script": "Total Errors",
+              "Sum": "#Flaps",
+              "Sum i_ifInDiscards": "InPktDrops",
+              "Sum i_ifInErrors": "InErrors",
+              "Sum i_ifOutDiscards": "OutPktDrops",
+              "Sum i_ifOutErrors": "OutErrors",
+              "deviceIp": "DeviceIp",
+              "hostFormatDeviceIp": "HostIP-Name",
+              "i_ifAlias": "LinkName",
+              "i_ifName": "Port",
+              "nameFormatGroupId": "DeviceGroup",
+              "nameFormatLinkGroupId": "LinkGroup",
+              "params.var1+params.var2": "TotalErrors",
+              "params.var3+params.var4": "TotalPktDrops"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": "TD-mib-ifxentry",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "filterable": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OutageTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "OnlineTime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DownDuration"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "HostName"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 91
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceIp"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 104
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Link"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 98
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alias"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 121
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "LinkGroup"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 86
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DeviceGroup"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 223
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 13
+      },
+      "id": 6,
+      "options": {
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [
+            {
+              "$$hashKey": "object:654",
+              "fake": true,
+              "field": "i_ifName",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "500"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:655",
+              "fake": true,
+              "field": "deviceIp",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:656",
+              "fake": true,
+              "field": "i_ifAlias",
+              "id": "6",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:657",
+              "fake": true,
+              "field": "nameFormatLinkGroupId",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:658",
+              "fake": true,
+              "field": "hostFormatDeviceIp",
+              "id": "8",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:659",
+              "fake": true,
+              "field": "nameFormatGroupId",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:660",
+              "fake": true,
+              "field": "d_outage_time",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "$$hashKey": "object:661",
+              "fake": true,
+              "field": "d_boot_time",
+              "id": "5",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "metrics": [
+            {
+              "$$hashKey": "object:652",
+              "field": "i_duration",
+              "id": "1",
+              "meta": {},
+              "settings": {},
+              "type": "sum"
+            }
+          ],
+          "query": "_exists_:i_duration AND deviceIp:$deviceIp AND hostFormatDeviceIp:$fullName AND nameFormatGroupId:$deviceGroup AND i_ifName:$ifName AND nameFormatLinkGroupId:$linkGroup AND i_ifAlias:$ifAlias AND i_ifType:$ifType",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Recent Network Link Outage History",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "Sum": 5,
+              "d_boot_time": 7,
+              "d_outage_time": 6,
+              "deviceIp": 1,
+              "hostFormatDeviceIp": 0,
+              "i_ifAlias": 3,
+              "i_ifName": 2,
+              "nameFormatGroupId": 8,
+              "nameFormatLinkGroupId": 4
+            },
+            "renameByName": {
+              "Sum": "DownDuration",
+              "d_boot_time": "OnlineTime",
+              "d_outage_time": "OutageTime",
+              "deviceIp": "DeviceIp",
+              "hostFormatDeviceIp": "HostName",
+              "i_ifAlias": "Alias",
+              "i_ifName": "Link",
+              "i_sub_entity": "Link",
+              "nameFormatGroupId": "DeviceGroup",
+              "nameFormatLinkGroupId": "LinkGroup"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "datasource": "TD-mib-ifxentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"hostFormatDeviceIp\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "HostName",
+        "multi": true,
+        "name": "fullName",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"hostFormatDeviceIp\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "datasource": "TD-mib-ifxentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"nameFormatLinkGroupId:$linkGroup\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "DeviceIp",
+        "multi": true,
+        "name": "deviceIp",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"deviceIp\", \"query\": \"nameFormatLinkGroupId:$linkGroup\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "datasource": "TD-mib-ifxentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_ifName\", \"query\": \"nameFormatLinkGroupId:$linkGroup AND deviceIp:$deviceIp\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Link",
+        "multi": true,
+        "name": "ifName",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_ifName\", \"query\": \"nameFormatLinkGroupId:$linkGroup AND deviceIp:$deviceIp\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "datasource": "TD-mib-ifxentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_ifAlias\", \"query\": \"nameFormatLinkGroupId:$linkGroup AND deviceIp:$deviceIp\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Alias",
+        "multi": true,
+        "name": "ifAlias",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_ifAlias\", \"query\": \"nameFormatLinkGroupId:$linkGroup AND deviceIp:$deviceIp\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": "TD-mib-ifxentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"nameFormatLinkGroupId\", \"query\": \"\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "LinkGroup",
+        "multi": false,
+        "name": "linkGroup",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"nameFormatLinkGroupId\", \"query\": \"\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "datasource": "TD-mib-ifxentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"nameFormatGroupId\", \"query\": \"nameFormatGroupId:$linkGroup\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "DeviceGroup",
+        "multi": true,
+        "name": "deviceGroup",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"nameFormatGroupId\", \"query\": \"nameFormatGroupId:$linkGroup\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "allValue": "*",
+        "current": {
+          "selected": false,
+          "text": "ethernetCsmacd",
+          "value": "ethernetCsmacd"
+        },
+        "datasource": "TD-mib-ifxentry",
+        "definition": "{\"find\": \"terms\", \"field\": \"i_ifType\", \"query\": \"deviceIp:$deviceIp\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "InterfaceType",
+        "multi": false,
+        "name": "ifType",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"i_ifType\", \"query\": \"deviceIp:$deviceIp\"}",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tags": [],
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Link Availability Reports",
+  "uid": "link-availability-reports",
+  "version": 21
+}

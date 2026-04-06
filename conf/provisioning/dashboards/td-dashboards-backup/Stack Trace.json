@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "slug": "stack-trace",
+    "url": "/d/stack-trace/stack-trace",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2022-11-29T06:53:54Z",
+    "updated": "2022-11-30T08:57:25Z",
+    "updatedBy": "admin",
+    "createdBy": "admin",
+    "version": 11,
+    "hasAcl": false,
+    "isFolder": false,
+    "folderId": 0,
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": ""
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": false,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": 2123,
+  "iteration": 1669793902837,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "THREAD-DUMP-RAW",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 29,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 6,
+      "options": {
+        "SVGBaseFix": true,
+        "add100Percentage": true,
+        "centerAlignContent": false,
+        "codeData": "{\n  \"text\": \"Random text\"\n}",
+        "css": "* {\n  font-family: Open Sans;\n}\n\n.box {\n  border: solid #555 2px;\n  border-radius: 10px;\n  padding: 10px 20px;\n}\n\nul {\n  margin-top: 0;\n  margin-bottom: 0;\n  list-style-type: none;\n}\n\n.switch {\n  position: absolute;\n  display: inline-block;\n  width: 30px;\n  height: 17px;\n  top: 20px;\n  right: 30px;\n}\n\n.switch input { \n  opacity: 0;\n  width: 0;\n  height: 0;\n}\n\n.slider {\n  position: absolute;\n  cursor: pointer;\n  top: 0;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  background-color: rgb(82, 82, 82);\n  -webkit-transition: .4s;\n  transition: .4s;\n  border-radius: 17px;\n}\n\n.slider:before {\n  position: absolute;\n  content: \"\";\n  height: 13px;\n  width: 13px;\n  left: 2px;\n  bottom: 2px;\n  background-color: rgb(21, 21, 21);\n  -webkit-transition: .4s;\n  transition: .4s;\n  border-radius: 50%;\n}\n\ninput:checked + .slider {\n  background-color: #2196F3;\n}\n\ninput:focus + .slider {\n  box-shadow: 0 0 1px #2196F3;\n}\n\ninput:checked + .slider:before {\n  -webkit-transform: translateX(13px);\n  -ms-transform: translateX(13px);\n  transform: translateX(13px);\n}\n\n.btn {\n  font-size:22px;\n  border-radius: 20%; \n  border-style: none;\n  background-color:rgba(0, 0, 0, 0.5);\n}\n\n.btn {\n  font-size:22px;\n  border-radius: 20%; \n  border-style: none;\n  color:rgb(139, 154, 166);\n}\n.btn :hover {\n  color: #2196F3;\n}",
+        "dynamicData": true,
+        "html": "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css\">\n<div style=\"text-align: left;\">\n\t<label class=\"switch\" id=\"switch\">\n\t\t<input type=\"checkbox\" id=\"toggleStack\">\n        <span class=\"slider round\"></span>\n\t\t<button class=\"btn\" id=\"download\">\n\t\t\t<i class=\"fa fa-download\"></i>\n\t\t</button>\n\t</label>\n\t<div class=\"box\" id=\"htmlgraphics-value\"></div>\n</div>",
+        "onInit": "// Sets the text from customProperties\nconst htmlgraphicsText = htmlNode.getElementById('htmlgraphics-text');\n\nif (htmlgraphicsText) {\n  htmlgraphicsText.textContent = customProperties.text;\n\n  // Change the text color based on the theme\n  if (theme.isDark) {\n    htmlgraphicsText.style.color = 'green';\n  } else {\n    htmlgraphicsText.style.color = 'red';\n  }\n}\n",
+        "onRender": "// Sets the value from the first series on every refresh\nconst htmlgraphicsValue = htmlNode.getElementById('htmlgraphics-value');\n\nif (htmlgraphicsValue) {\n  var values = \"\";\n  data.series[0].fields[0].values.get(0).forEach(x => {\n    values += x;\n  });\n  // htmlgraphicsValue.textContent = data.series[0].fields[0].values.get(0);\n  htmlgraphicsValue.innerHTML = values;\n  // htmlgraphicsValue.\n}\n\nconst switchT = htmlNode.getElementById('switch');\nvar open = false;\nif (switchT) {\n  var element = htmlNode.getElementById('toggleStack');\n  element.checked = open;\n  element.onclick = function () {\n    open = !open;\n    // Fetch all the details element.\n    const details = htmlNode.querySelectorAll(\"details\");\n    if (details) {\n      details.forEach((detail) => {\n        detail.open = open;\n     });\n    }\n  };\n}\n\nconst download = htmlNode.getElementById('download');\n\nif (download) {\n  download.onclick = function() {getdump()};\n}\n\nfunction getdump() {\n  let dump = \"\";\n  data.series[0].fields[0].values.get(0).forEach(data => {\n    dump += data.replace(/<(.|\\n)*?>/g, '') + \"\\n\";\n  });\n  downloadDump(\"data.txt\", dump);\n}\n\nfunction downloadDump(filename, text) {\n  var element = document.createElement('a');\n  element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));\n  element.setAttribute('download', filename);\n  element.style.display = 'none';\n  document.body.appendChild(element);\n  element.click();\n  document.body.removeChild(element);\n}",
+        "overflow": "scroll",
+        "panelupdateOnMount": true,
+        "renderOnMount": true
+      },
+      "pluginVersion": "7.2.1",
+      "targets": [
+        {
+          "bucketAggs": [],
+          "metrics": [
+            {
+              "$$hashKey": "object:331",
+              "field": "select field",
+              "id": "1",
+              "meta": {},
+              "settings": {
+                "size": 1
+              },
+              "type": "raw_data"
+            }
+          ],
+          "query": "_id:$id",
+          "refId": "A",
+          "timeField": "ts"
+        }
+      ],
+      "timeFrom": null,
+      "timeShift": null,
+      "title": "Stack",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "_id": true,
+              "_index": true,
+              "_source": true,
+              "_type": true,
+              "deviceIp": true,
+              "i_event_type": true,
+              "i_pattern": true,
+              "i_pid": true,
+              "ts": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "gapit-htmlgraphics-panel"
+    }
+  ],
+  "refresh": false,
+  "schemaVersion": 26,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "datasource": "THREAD-DUMP-RAW",
+        "filters": [],
+        "hide": 0,
+        "label": "",
+        "name": "Filters",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "",
+          "value": ""
+        },
+        "hide": 2,
+        "label": null,
+        "name": "id",
+        "options": [
+          {
+            "selected": false,
+            "text": "",
+            "value": ""
+          }
+        ],
+        "query": "",
+        "skipUrlSync": false,
+        "type": "constant"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Stack Trace",
+  "uid": "stack-trace",
+  "version": 11
+}
