@@ -821,6 +821,72 @@ export function setupAngularRoutes($routeProvider: route.IRouteProvider, $locati
           ),
       },
     })
+    .when('/ncm-config', {
+      template: '<react-container />',
+      resolve: {
+        component: () =>
+          SafeDynamicImport(import(/* webpackChunkName: "NCMConfigPage" */ 'app/features/ncm-config/NCMConfigPage')),
+      },
+    })
+    .when('/ncm-config/compliance/policy-reports/new', {
+      template: '<react-container />',
+      resolve: {
+        component: () =>
+          SafeDynamicImport(
+            import(
+              /* webpackChunkName: "NewPolicyReportPage" */ 'app/features/ncm-config/components/NewPolicyReportPage'
+            )
+          ),
+      },
+    })
+    .when('/ncm-config/compliance/policies/new', {
+      template: '<react-container />',
+      resolve: {
+        component: () =>
+          SafeDynamicImport(
+            import(/* webpackChunkName: "NewPolicyPage" */ 'app/features/ncm-config/components/NewPolicyPage')
+          ),
+      },
+    })
+    .when('/ncm-config/compliance/rules/new', {
+      template: '<react-container />',
+      resolve: {
+        component: () =>
+          SafeDynamicImport(
+            import(/* webpackChunkName: "NewRulePage" */ 'app/features/ncm-config/components/NewRulePage')
+          ),
+      },
+    })
+    .when('/ncm-config/compliance/policy-reports/:id/edit', {
+      template: '<react-container />',
+      resolve: {
+        component: () =>
+          SafeDynamicImport(
+            import(
+              /* webpackChunkName: "EditPolicyReportPage" */ 'app/features/ncm-config/components/EditPolicyReportPage'
+            )
+          ),
+      },
+    })
+    .when('/ncm-config/compliance/policies/:id/edit', {
+      template: '<react-container />',
+      resolve: {
+        component: () =>
+          SafeDynamicImport(
+            import(/* webpackChunkName: "EditPolicyPage" */ 'app/features/ncm-config/components/EditPolicyPage')
+          ),
+      },
+    })
+    .when('/ncm-config/compliance/rules/:id/edit', {
+      template: '<react-container />',
+      resolve: {
+        component: () =>
+          SafeDynamicImport(
+            import(/* webpackChunkName: "EditRulePage" */ 'app/features/ncm-config/components/EditRulePage')
+          ),
+      },
+    })
+
     // .when('/documentation', {
     //   template: '<react-container />',
     //   resolve: {

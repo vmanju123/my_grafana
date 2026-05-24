@@ -35,6 +35,7 @@ func (hs *HTTPServer) registerRoutes() {
 	r.Get("/login", hs.LoginView)
 	r.Get("/invite/:code", hs.Index)
 	r.Get("/report", hs.Index)
+	r.Get("/ncm-config", reqOrgAdmin, hs.Index) //ncm config page
 
 	// authed views
 	r.Get("/profile/", reqSignedIn, hs.Index)
@@ -140,6 +141,27 @@ func (hs *HTTPServer) registerRoutes() {
 	r.Get("/face/open-packet-download", reqSignedIn, hs.FaceReverseProxy)
 	r.Get("/api/td-ncm/diff-download", reqSignedIn, ncmDiffDownload)
 	r.Get("/api/td-ncm/cfg-download", reqSignedIn, ncmCfgDownload)
+	r.Get("/api/configs/ncm/policy-reports", reqSignedIn, Wrap(GetNcmPolicyReports))
+	r.Post("/api/configs/ncm/policy-reports", reqSignedIn, Wrap(CreateNcmPolicyReport))
+	r.Get("/api/configs/ncm/policy-reports/:id", reqSignedIn, Wrap(GetNcmPolicyReport))
+	r.Put("/api/configs/ncm/policy-reports/:id", reqSignedIn, Wrap(UpdateNcmPolicyReport))
+	r.Delete("/api/configs/ncm/policy-reports/:id", reqSignedIn, Wrap(DeleteNcmPolicyReport))
+	r.Get("/api/configs/ncm/policy-reports/:id/policies", reqSignedIn, Wrap(GetNcmPolicyReportPolicies))
+	r.Post("/api/configs/ncm/policy-reports/:id/policies", reqSignedIn, Wrap(AttachPolicyToReport))
+	r.Delete("/api/configs/ncm/policy-reports/:id/policies/:policyId", reqSignedIn, Wrap(DetachPolicyFromReport))
+	r.Get("/api/configs/ncm/policies", reqSignedIn, Wrap(GetNcmPolicies))
+	r.Post("/api/configs/ncm/policies", reqSignedIn, Wrap(CreateNcmPolicy))
+	r.Get("/api/configs/ncm/policies/:id", reqSignedIn, Wrap(GetNcmPolicy))
+	r.Put("/api/configs/ncm/policies/:id", reqSignedIn, Wrap(UpdateNcmPolicy))
+	r.Delete("/api/configs/ncm/policies/:id", reqSignedIn, Wrap(DeleteNcmPolicy))
+	r.Get("/api/configs/ncm/policies/:id/rules", reqSignedIn, Wrap(GetNcmPolicyRules))
+	r.Post("/api/configs/ncm/policies/:id/rules", reqSignedIn, Wrap(AttachRuleToPolicy))
+	r.Delete("/api/configs/ncm/policies/:id/rules/:ruleId", reqSignedIn, Wrap(DetachRuleFromPolicy))
+	r.Get("/api/configs/ncm/rules", reqSignedIn, Wrap(GetNcmRules))
+	r.Post("/api/configs/ncm/rules", reqSignedIn, Wrap(CreateNcmRule))
+	r.Get("/api/configs/ncm/rules/:id", reqSignedIn, Wrap(GetNcmRule))
+	r.Put("/api/configs/ncm/rules/:id", reqSignedIn, Wrap(UpdateNcmRule))
+	r.Delete("/api/configs/ncm/rules/:id", reqSignedIn, Wrap(DeleteNcmRule))
 
 	// authed api
 	r.Group("/api", func(apiRoute routing.RouteRegister) {

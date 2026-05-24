@@ -322,6 +322,15 @@ func (hs *HTTPServer) getNavTree(c *models.ReqContext, hasEditPerm bool) ([]*dto
 		}
 
 		configNodes = append(configNodes, &dtos.NavLink{
+			Text:        "NCM Configuration",
+			Id:          "ncmcnf",
+			Description: "Manage NCM Configurations",
+			Icon:        "key-td-sitedef",
+			Url:         setting.AppSubUrl + "/ncm-config",
+			// Children:    serverConfigNodes,
+		})
+
+		configNodes = append(configNodes, &dtos.NavLink{
 			Text:        "Entity Configuration",
 			Id:          "entitycnf",
 			Description: "Manage Entity Configurations",
